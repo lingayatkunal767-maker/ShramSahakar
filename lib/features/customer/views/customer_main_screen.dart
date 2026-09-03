@@ -27,15 +27,15 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
       body: _screens[_currentIndex],
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          // Open services
+          // Voice search / navigation mock
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Opening Services Menu...')),
+            const SnackBar(content: Text('Listening for voice commands...')),
           );
         },
         backgroundColor: const Color(0xFF3812A6), // Premium purple
         elevation: 4,
         shape: const CircleBorder(),
-        child: const Icon(Icons.add, color: Colors.white, size: 28),
+        child: const Icon(Icons.mic_rounded, color: Colors.white, size: 28),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: BottomAppBar(
@@ -66,7 +66,7 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
                 children: [
                   const SizedBox(height: 28),
                   Text(
-                    'Book Now',
+                    'Voice',
                     style: GoogleFonts.inter(
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
