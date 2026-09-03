@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'invoice_screen.dart';
+import 'manual_final_payment_screen.dart';
 
 class FinalBillScreen extends StatefulWidget {
   const FinalBillScreen({super.key});
@@ -337,7 +337,7 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: _reviewConfirmed
-                    ? () => Navigator.push(context, MaterialPageRoute(builder: (_) => const InvoiceScreen()))
+                    ? () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ManualFinalPaymentScreen()))
                     : () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please confirm you have reviewed the bill first.'))),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _reviewConfirmed ? const Color(0xFF4B2183) : const Color(0xFF9CA3AF),
