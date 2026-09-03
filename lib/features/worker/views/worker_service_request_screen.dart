@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'worker_enroute_screen.dart';
 
 class WorkerServiceRequestScreen extends StatelessWidget {
   const WorkerServiceRequestScreen({super.key});
@@ -386,6 +387,10 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Request Accepted!')),
+                  );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const WorkerEnrouteScreen()),
                   );
                 },
                 style: ElevatedButton.styleFrom(
