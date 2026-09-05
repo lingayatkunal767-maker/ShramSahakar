@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../home/views/worker_home_screen.dart';
+
 
 class WorkerLoginOtpScreen extends StatefulWidget {
   final String mobileNumber;
@@ -368,7 +370,13 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      // Login verification goes here -> Home screen
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const WorkerHomeScreen(),
+                        ),
+                        (route) => false,
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: purpleColor,
