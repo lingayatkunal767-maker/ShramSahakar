@@ -183,7 +183,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 
                 // --- Availability Card ---
                 Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
@@ -195,33 +195,55 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                       ),
                     ],
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
+                          Container(
+                            width: 8,
+                            height: 8,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFF059669),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Container(
-                                width: 10,
-                                height: 10,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFF059669),
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              const SizedBox(width: 10),
                               Text(
                                 'Your Availability',
                                 style: GoogleFonts.inter(
-                                  fontSize: 18,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w700,
                                   color: const Color(0xFF111827),
                                 ),
                               ),
+                              if (_isAvailable)
+                                Text(
+                                  'Online & Accepting Jobs',
+                                  style: GoogleFonts.inter(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                    color: const Color(0xFF059669),
+                                  ),
+                                )
+                              else
+                                Text(
+                                  'Offline',
+                                  style: GoogleFonts.inter(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                    color: const Color(0xFF9CA3AF),
+                                  ),
+                                ),
                             ],
                           ),
+                        ],
+                      ),
+                      Row(
+                        children: [
                           Switch(
                             value: _isAvailable,
                             onChanged: (val) {
@@ -233,44 +255,10 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                             activeTrackColor: const Color(0xFF059669),
                             inactiveThumbColor: Colors.white,
                             inactiveTrackColor: const Color(0xFFD1D5DB),
+                            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
                         ],
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'You can receive new service opportunities in your assigned society zones.',
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          color: const Color(0xFF6B7280),
-                          height: 1.5,
-                        ),
-                      ),
-                      if (_isAvailable) ...[
-                        const SizedBox(height: 16),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF0FDF4),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: const Color(0xFFD1FAE5)),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(Icons.wifi, color: Color(0xFF059669), size: 14),
-                              const SizedBox(width: 6),
-                              Text(
-                                'Online & Accepting Jobs',
-                                style: GoogleFonts.inter(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: const Color(0xFF059669),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                 ),
@@ -820,7 +808,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   ),
                 ),
                 
-                const SizedBox(height: 40),
+                const SizedBox(height: 24),
               ],
             ),
           ),
