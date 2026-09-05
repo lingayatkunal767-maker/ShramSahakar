@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'worker_otp_verification_screen.dart';
+import 'worker_login_otp_screen.dart';
 
 class WorkerLoginScreen extends StatefulWidget {
   const WorkerLoginScreen({super.key});
@@ -43,7 +43,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => WorkerOtpVerificationScreen(
+            builder: (context) => WorkerLoginOtpScreen(
               mobileNumber: _mobileController.text,
             ),
           ),
@@ -188,7 +188,8 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     // Badge
-                    Align(
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
