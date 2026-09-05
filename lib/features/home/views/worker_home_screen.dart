@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class WorkerHomeScreen extends StatefulWidget {
   const WorkerHomeScreen({super.key});
@@ -25,11 +24,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 
                 // --- Top App Bar Area ---
                 Row(
@@ -145,7 +144,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   ],
                 ),
                 
-                const SizedBox(height: 32),
+                const SizedBox(height: 16),
                 
                 // --- Greeting ---
                 Text(
@@ -180,11 +179,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   ),
                 ),
                 
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 
                 // --- Availability Card ---
                 Container(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
@@ -276,7 +275,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   ),
                 ),
                 
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 
                 // --- Today's Summary ---
                 Row(
@@ -308,7 +307,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                     Expanded(
                       flex: 3,
                       child: Container(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
@@ -342,7 +341,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                     Expanded(
                       flex: 3,
                       child: Container(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
@@ -376,7 +375,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                     Expanded(
                       flex: 4,
                       child: Container(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
@@ -421,7 +420,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   ],
                 ),
                 
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 
                 // --- Current Job ---
                 Row(
@@ -461,7 +460,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 const SizedBox(height: 12),
                 
                 Container(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
@@ -645,7 +644,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   ),
                 ),
                 
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 
                 // --- New Service Request ---
                 Row(
@@ -698,7 +697,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 const SizedBox(height: 12),
                 
                 Container(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),

@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'worker_account_created_screen.dart';
+import 'package:go_router/go_router.dart';
 
 class WorkerOtpVerificationScreen extends StatefulWidget {
   final String mobileNumber;
@@ -433,13 +433,7 @@ class _WorkerOtpVerificationScreenState extends State<WorkerOtpVerificationScree
               // Continue Button
               ElevatedButton(
                 onPressed: () {
-                  Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const WorkerAccountCreatedScreen(),
-                    ),
-                    (route) => false,
-                  );
+                  context.go('/worker-account-created');
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: purpleColor,

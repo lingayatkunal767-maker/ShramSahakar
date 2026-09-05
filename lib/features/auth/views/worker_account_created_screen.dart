@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:go_router/go_router.dart';
 import 'login_screen.dart';
 
 class WorkerAccountCreatedScreen extends StatelessWidget {
@@ -344,11 +345,7 @@ class WorkerAccountCreatedScreen extends StatelessWidget {
               ElevatedButton(
                 onPressed: () {
                   // Navigate to worker dashboard/status screen
-                  Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(builder: (context) => const LoginScreen()), // Placeholder: Should go to status/dashboard
-                    (route) => false,
-                  );
+                  context.go('/worker-home');
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: purpleColor,
