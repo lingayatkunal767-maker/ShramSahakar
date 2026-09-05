@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'manual_confirm_visit_screen.dart';
+import '../../worker/views/worker_service_request_screen.dart';
 
 class ManualRequestSentScreen extends StatefulWidget {
   final Map<String, dynamic> worker;
@@ -20,262 +22,380 @@ class ManualRequestSentScreen extends StatefulWidget {
   State<ManualRequestSentScreen> createState() => _ManualRequestSentScreenState();
 }
 
-class _ManualRequestSentScreenState extends State<ManualRequestSentScreen>
-    with TickerProviderStateMixin {
-  late AnimationController _pulseController;
-  late Animation<double> _pulseAnimation;
-  bool _workerAccepted = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _pulseController = AnimationController(vsync: this, duration: const Duration(seconds: 1))..repeat(reverse: true);
-    _pulseAnimation = Tween<double>(begin: 0.85, end: 1.0).animate(CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut));
-  }
-
-  @override
-  void dispose() {
-    _pulseController.dispose();
-    super.dispose();
-  }
-
-  Map<String, dynamic> get w => widget.worker;
+class _ManualRequestSentScreenState extends State<ManualRequestSentScreen> {
+  bool _notifyMe = true;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAFAFA),
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)), onPressed: () => Navigator.pop(context)),
-        title: Text('Request Sent', style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Color(0xFF111827)),
+          onPressed: () => Navigator.pop(context),
+        ),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: [
-            _buildStatusCard(),
-            const SizedBox(height: 20),
+            const SizedBox(height: 10),
+            _buildSuccessHeader(),
+            const SizedBox(height: 24),
             _buildWorkerCard(),
             const SizedBox(height: 16),
-            _buildBookingDetailsCard(),
+            _buildTimelineCard(),
             const SizedBox(height: 16),
-            _buildWhatsNextCard(),
+            _buildRequestSummaryCard(),
+            const SizedBox(height: 16),
+            _buildChargeCard(),
+            const SizedBox(height: 16),
+            _buildNotifyToggle(),
+            const SizedBox(height: 20),
+            Text(
+              'Waiting for ${widget.worker['name'].split(' ')[0]} to respond... Once the worker accepts, you\'ll be notified to confirm the visit.',
+              textAlign: TextAlign.center,
+              style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280), height: 1.4),
+            ),
             const SizedBox(height: 24),
-            if (!_workerAccepted) _buildDemoAcceptButton(context),
-            const SizedBox(height: 32),
+            _buildCancelButton(),
+            const SizedBox(height: 40),
+            _buildDevSimulateButton(context),
+            const SizedBox(height: 40),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildStatusCard() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [(w['color'] as Color).withOpacity(0.9), (w['color'] as Color)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+  Widget _buildSuccessHeader() {
+    return Column(
+      children: [
+        Container(
+          width: 64,
+          height: 64,
+          decoration: const BoxDecoration(
+            color: Color(0xFF86EFAC), // Light green
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(Icons.check_circle, color: Color(0xFF166534), size: 32),
         ),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        children: [
-          if (!_workerAccepted)
-            ScaleTransition(
-              scale: _pulseAnimation,
-              child: Container(
-                width: 70, height: 70,
-                decoration: BoxDecoration(color: Colors.white.withOpacity(0.2), shape: BoxShape.circle),
-                child: const Icon(Icons.schedule_send_rounded, color: Colors.white, size: 34),
-              ),
-            )
-          else
-            Container(
-              width: 70, height: 70,
-              decoration: const BoxDecoration(color: Color(0x3316A34A), shape: BoxShape.circle),
-              child: const Icon(Icons.check_circle, color: Colors.white, size: 40),
-            ),
-          const SizedBox(height: 16),
-          Text(
-            _workerAccepted ? 'Request Accepted!' : 'Request Sent!',
-            style: GoogleFonts.inter(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            _workerAccepted
-                ? '${w['name']} accepted your request.\nProceed to confirm the visit.'
-                : 'Waiting for ${w['name']} to accept your request...',
-            style: GoogleFonts.inter(fontSize: 13, color: Colors.white70, height: 1.4),
-            textAlign: TextAlign.center,
-          ),
-          if (_workerAccepted) ...[
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => ManualConfirmVisitScreen(worker: w, scheduledDate: widget.scheduledDate, scheduledTime: widget.scheduledTime)),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: w['color'] as Color,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                ),
-                child: Text('Confirm Visit & Pay ₹${w['visitCharge']}', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700)),
-              ),
-            ),
-          ],
-        ],
-      ),
+        const SizedBox(height: 16),
+        Text(
+          'Request Sent Successfully!',
+          style: GoogleFonts.inter(fontSize: 20, fontWeight: FontWeight.w700, color: const Color(0xFF111827)),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Your service request has been sent to ${widget.worker['name']}.',
+          style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563)),
+        ),
+      ],
     );
   }
 
   Widget _buildWorkerCard() {
     return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFFE5E7EB))),
-      child: Row(children: [
-        CircleAvatar(
-          radius: 26,
-          backgroundColor: (w['color'] as Color).withOpacity(0.15),
-          child: Text(w['initials'] as String, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: w['color'] as Color)),
-        ),
-        const SizedBox(width: 12),
-        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(w['name'] as String, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
-          Text(w['category'] as String, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
-          Text(w['society'] as String, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)), overflow: TextOverflow.ellipsis),
-        ])),
-        Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Row(children: [
-            const Icon(Icons.star, color: Color(0xFFF59E0B), size: 14),
-            const SizedBox(width: 4),
-            Text('${w['rating']}', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600)),
-          ]),
-          Text(w['distance'] as String, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
-        ]),
-      ]),
-    );
-  }
-
-  Widget _buildBookingDetailsCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFFE5E7EB))),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Booking Details', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
-          const Divider(height: 20, color: Color(0xFFE5E7EB)),
-          _detailRow(Icons.build_outlined, 'Service', w['category'] as String),
-          const SizedBox(height: 8),
-          _detailRow(Icons.warning_amber_outlined, 'Problem', widget.problem),
-          const SizedBox(height: 8),
-          _detailRow(Icons.calendar_today_outlined, 'Date', widget.scheduledDate),
-          const SizedBox(height: 8),
-          _detailRow(Icons.access_time, 'Time', widget.scheduledTime),
-          const SizedBox(height: 8),
-          _detailRow(Icons.currency_rupee, 'Visit Charge', '₹${w['visitCharge']}'),
-          const SizedBox(height: 8),
-          _detailRow(Icons.receipt_outlined, 'Est. Service', '₹${w['serviceCharge']}'),
-        ],
-      ),
-    );
-  }
-
-  Widget _detailRow(IconData icon, String label, String value) {
-    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Icon(icon, size: 16, color: const Color(0xFF6B7280)),
-      const SizedBox(width: 10),
-      SizedBox(width: 90, child: Text(label, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280)))),
-      Expanded(child: Text(value, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w500, color: const Color(0xFF111827)))),
-    ]);
-  }
-
-  Widget _buildWhatsNextCard() {
-    final steps = [
-      {'done': true, 'label': 'Request sent to ${w['name']}'},
-      {'done': _workerAccepted, 'label': 'Worker accepts your request'},
-      {'done': false, 'label': 'Pay ₹${w['visitCharge']} visiting charge'},
-      {'done': false, 'label': 'Worker arrives & inspects'},
-      {'done': false, 'label': 'Get estimate, approve & work begins'},
-      {'done': false, 'label': 'Work complete — pay final bill'},
-    ];
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFFE5E7EB))),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text("What's Next", style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
-          const SizedBox(height: 12),
-          ...List.generate(steps.length, (i) {
-            final isDone = steps[i]['done'] as bool;
-            final isLast = i == steps.length - 1;
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Column(children: [
-                  Container(
-                    width: 20, height: 20,
-                    decoration: BoxDecoration(
-                      color: isDone ? const Color(0xFF16A34A) : const Color(0xFFF3F4F6),
-                      shape: BoxShape.circle,
-                    ),
-                    child: isDone ? const Icon(Icons.check, color: Colors.white, size: 12) : null,
-                  ),
-                  if (!isLast) Container(width: 2, height: 22, color: isDone ? const Color(0xFF16A34A) : const Color(0xFFE5E7EB)),
-                ]),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: Text(steps[i]['label'] as String, style: GoogleFonts.inter(fontSize: 13, color: isDone ? const Color(0xFF111827) : const Color(0xFF9CA3AF), fontWeight: isDone ? FontWeight.w600 : FontWeight.w400)),
-                  ),
-                ),
-              ],
-            );
-          }),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDemoAcceptButton(BuildContext context) {
-    return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFFCD34D)),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
       ),
-      child: Column(
+      child: Row(
         children: [
-          const Row(children: [
-            Icon(Icons.developer_mode, color: Color(0xFF92400E), size: 14),
-            SizedBox(width: 6),
-            Text('Demo Mode – Simulate Worker Accept', style: TextStyle(fontSize: 12, color: Color(0xFF92400E), fontWeight: FontWeight.w600)),
-          ]),
-          const SizedBox(height: 8),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () => setState(() => _workerAccepted = true),
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF59E0B), foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
-              child: const Text('Simulate: Worker Accepted Request'),
+          CircleAvatar(
+            radius: 22,
+            backgroundColor: widget.worker['color'] as Color,
+            child: Text(widget.worker['initials'] as String, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${widget.worker['name']} (${widget.worker['category']})',
+                        style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827)),
+                      ),
+                    ),
+                    const Icon(Icons.star, color: Color(0xFF16A34A), size: 14),
+                    const SizedBox(width: 2),
+                    Text('${widget.worker['rating']}', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF16A34A))),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(widget.worker['society'] as String, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                const SizedBox(height: 6),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(color: const Color(0xFFDBEAFE), borderRadius: BorderRadius.circular(12)),
+                  child: Text('Waiting for worker response', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF1E3A8A))),
+                ),
+              ],
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildTimelineCard() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
+      ),
+      child: Column(
+        children: [
+          _timelineStep(1, '1. Request Sent', isCompleted: true),
+          _timelineStep(2, '2. Waiting for Worker', isActive: true),
+          _timelineStep(3, '3. Worker Accepted', isPending: true),
+          _timelineStep(4, '4. Visit Confirmed', isPending: true, isLast: true),
+        ],
+      ),
+    );
+  }
+
+  Widget _timelineStep(int step, String label, {bool isCompleted = false, bool isActive = false, bool isPending = false, bool isLast = false}) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Column(
+          children: [
+            if (isCompleted)
+              const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 20)
+            else if (isActive)
+              const Icon(Icons.schedule, color: Color(0xFF0F172A), size: 20)
+            else
+              Container(
+                width: 20, height: 20,
+                decoration: const BoxDecoration(color: Color(0xFFF3F4F6), shape: BoxShape.circle),
+                child: Center(child: Text('$step', style: GoogleFonts.inter(fontSize: 10, color: const Color(0xFF9CA3AF), fontWeight: FontWeight.w600))),
+              ),
+            if (!isLast)
+              Container(width: 1, height: 20, color: isCompleted || isActive ? const Color(0xFFE5E7EB) : const Color(0xFFF3F4F6)),
+          ],
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 2, bottom: 16),
+            child: Text(
+              label,
+              style: GoogleFonts.inter(
+                fontSize: 13,
+                fontWeight: isActive ? FontWeight.w700 : (isCompleted ? FontWeight.w600 : FontWeight.w500),
+                color: isPending ? const Color(0xFF9CA3AF) : const Color(0xFF111827),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRequestSummaryCard() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('YOUR REQUEST SUMMARY', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.5, color: const Color(0xFF374151))),
+          const SizedBox(height: 12),
+          const Divider(height: 1, color: Color(0xFFE5E7EB)),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 2,
+                child: Text('Service', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
+              ),
+              Expanded(
+                flex: 5,
+                child: Text('Plumbing', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 2,
+                child: Text('Problem', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
+              ),
+              Expanded(
+                flex: 3,
+                child: Text(widget.problem, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF111827), height: 1.4)),
+              ),
+              Expanded(
+                flex: 2,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: Image.asset(
+                    'assets/images/plumbing_issue.jpg',
+                    height: 40,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      height: 40, color: Colors.grey[300],
+                      child: const Icon(Icons.image, color: Colors.grey, size: 20),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 2,
+                child: Text('Time', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
+              ),
+              Expanded(
+                flex: 5,
+                child: Text('${widget.scheduledDate}, ${widget.scheduledTime}', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF111827))),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 2,
+                child: Text('Location', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
+              ),
+              Expanded(
+                flex: 5,
+                child: Text('Ahmednagar, Maharashtra', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF111827))),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildChargeCard() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Visiting / Inspection Charge', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
+              Text('₹100', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              const Icon(Icons.info_outline, color: Color(0xFF6B7280), size: 14),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(color: const Color(0xFFF3F4F6), borderRadius: BorderRadius.circular(12)),
+                child: Text('Not Paid Yet', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF4B5563))),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'You will be asked to pay ₹100 only if the worker accepts your request.',
+            style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280), height: 1.4),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNotifyToggle() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Text(
+              'Notify me when the worker responds',
+              style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF111827)),
+            ),
+          ),
+          Switch(
+            value: _notifyMe,
+            onChanged: (val) => setState(() => _notifyMe = val),
+            activeColor: Colors.white,
+            activeTrackColor: const Color(0xFF0F172A),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCancelButton() {
+    return SizedBox(
+      width: 200,
+      height: 40,
+      child: OutlinedButton(
+        onPressed: () {
+          // Cancel flow
+          Navigator.pop(context);
+        },
+        style: OutlinedButton.styleFrom(
+          foregroundColor: const Color(0xFFDC2626),
+          side: const BorderSide(color: Color(0xFFDC2626)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+        child: Text('Cancel Request', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600)),
+      ),
+    );
+  }
+
+  Widget _buildDevSimulateButton(BuildContext context) {
+    return TextButton.icon(
+      onPressed: () {
+        // Go to Worker's view of the request
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => WorkerServiceRequestScreen(
+              worker: widget.worker,
+              scheduledDate: widget.scheduledDate,
+              scheduledTime: widget.scheduledTime,
+              problem: widget.problem,
+            ),
+          ),
+        );
+      },
+      icon: const Icon(Icons.developer_mode, size: 16, color: Colors.grey),
+      label: Text('Simulate Worker View ->', style: GoogleFonts.inter(fontSize: 12, color: Colors.grey, decoration: TextDecoration.underline)),
     );
   }
 }

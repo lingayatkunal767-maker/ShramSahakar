@@ -3,6 +3,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'browse_services_screen.dart';
 import 'choose_worker_screen.dart';
 import 'ai_worker_matching_screen.dart';
+import '../../booking/views/select_cooperative_society_screen.dart';
+import '../../booking/views/work_purpose_screen.dart';
+import '../../booking/views/emergency_service_screen.dart';
 
 class CustomerHomeScreen extends StatelessWidget {
   const CustomerHomeScreen({super.key});
@@ -23,7 +26,7 @@ class CustomerHomeScreen extends StatelessWidget {
               const SizedBox(height: 18),
               _buildCategories(context),
               const SizedBox(height: 18),
-              _buildEmergencyCard(),
+              _buildEmergencyCard(context),
               const SizedBox(height: 18),
               _buildFeatureCards(context),
               const SizedBox(height: 18),
@@ -497,7 +500,7 @@ class CustomerHomeScreen extends StatelessWidget {
   }
 
   // ─── Emergency Card ────────────────────────────────────────────────────────
-  Widget _buildEmergencyCard() {
+  Widget _buildEmergencyCard(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -540,7 +543,14 @@ class CustomerHomeScreen extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const EmergencyServiceScreen(),
+                    ),
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFDC2626),
                   foregroundColor: Colors.white,
@@ -573,16 +583,25 @@ class CustomerHomeScreen extends StatelessWidget {
         children: [
           // Bulk Booking
           Expanded(
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: const Color(0xFFEEF2FF), // Very soft blue
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFC7D2FE)),
-              ),
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
+            child: GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const WorkPurposeScreen(),
+                  ),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEEF2FF), // Very soft blue
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: const Color(0xFFC7D2FE)),
+                ),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -623,7 +642,14 @@ class CustomerHomeScreen extends StatelessWidget {
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const WorkPurposeScreen(),
+                              ),
+                            );
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF001489), // Deep blue for button
                             foregroundColor: Colors.white,
@@ -657,6 +683,7 @@ class CustomerHomeScreen extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
             ),
           ),
           const SizedBox(width: 12),

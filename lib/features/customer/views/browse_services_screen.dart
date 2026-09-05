@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'manual_booking_screen.dart';
-
+import 'choose_worker_screen.dart';
 class BrowseServicesScreen extends StatefulWidget {
   final int initialCategory;
   const BrowseServicesScreen({super.key, this.initialCategory = 0});
@@ -359,16 +358,10 @@ class _ServiceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        int initialCategory = 0;
-        if (service['name'] == 'Plumbing Service') initialCategory = 1;
-        else if (service['name'] == 'Electrical Service') initialCategory = 2;
-        else if (service['name'] == 'Carpentry Service') initialCategory = 3;
-        else if (service['name'] == 'Painting Service') initialCategory = 4;
-
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => ManualBookingScreen(initialCategory: initialCategory),
+            builder: (_) => ChooseWorkerScreen(service: service),
           ),
         );
       },

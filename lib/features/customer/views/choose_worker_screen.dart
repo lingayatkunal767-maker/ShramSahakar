@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'manual_worker_profile_screen.dart';
+import 'manual_booking_form_screen.dart';
+
 class ChooseWorkerScreen extends StatelessWidget {
   final Map<String, dynamic> service;
   const ChooseWorkerScreen({super.key, required this.service});
@@ -45,42 +48,29 @@ class ChooseWorkerScreen extends StatelessWidget {
                       name: 'Suresh Kumar',
                       initials: 'SK',
                       avatarColor: Color(0xFF3B2ECC),
-                      experience: '8 years',
                       rating: 4.8,
                       reviews: 320,
-                      price: '\u20B9499',
-                      time: '30 - 45 min',
+                      visitingCharge: '\u20B9100',
+                      workingCharge: '\u20B9499',
                       isTopRated: true,
                     ),
                     const _WorkerCard(
                       name: 'Ramesh Yadav',
                       initials: 'RY',
                       avatarColor: Color(0xFF1E40AF),
-                      experience: '6 years',
                       rating: 4.6,
                       reviews: 210,
-                      price: '\u20B9449',
-                      time: '45 - 60 min',
+                      visitingCharge: '\u20B9100',
+                      workingCharge: '\u20B9449',
                     ),
                     const _WorkerCard(
-                      name: 'Vikram Singh',
-                      initials: 'VS',
-                      avatarColor: Color(0xFF1D4ED8),
-                      experience: '5 years',
-                      rating: 4.5,
-                      reviews: 180,
-                      price: '\u20B9399',
-                      time: '60 - 90 min',
-                    ),
-                    const _WorkerCard(
-                      name: 'Amit Patil',
-                      initials: 'AP',
+                      name: 'Amit Jadhav',
+                      initials: 'AJ',
                       avatarColor: Color(0xFF2563EB),
-                      experience: '4 years',
-                      rating: 4.3,
-                      reviews: 150,
-                      price: '\u20B9399',
-                      time: '60 - 90 min',
+                      rating: 4.7,
+                      reviews: 180,
+                      visitingCharge: '\u20B9100',
+                      workingCharge: '\u20B9549',
                     ),
                     const SizedBox(height: 14),
                     _VerificationBanner(),
@@ -322,7 +312,7 @@ class _AutoAssignBanner extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'Assign',
+                'Auto Assign',
                 style: GoogleFonts.inter(
                     fontSize: 12, fontWeight: FontWeight.w600),
               ),
@@ -339,22 +329,20 @@ class _WorkerCard extends StatelessWidget {
   final String name;
   final String initials;
   final Color avatarColor;
-  final String experience;
   final double rating;
   final int reviews;
-  final String price;
-  final String time;
+  final String visitingCharge;
+  final String workingCharge;
   final bool isTopRated;
 
   const _WorkerCard({
     required this.name,
     required this.initials,
     required this.avatarColor,
-    required this.experience,
     required this.rating,
     required this.reviews,
-    required this.price,
-    required this.time,
+    required this.visitingCharge,
+    required this.workingCharge,
     this.isTopRated = false,
   });
 
@@ -364,12 +352,9 @@ class _WorkerCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: isTopRated ? const Color(0xFFF5F3FF) : Colors.white,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color:
-              isTopRated ? const Color(0xFFDDD6FE) : const Color(0xFFE5E7EB),
-        ),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -378,223 +363,278 @@ class _WorkerCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _WorkerAvatar(initials: initials, color: avatarColor),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Name + Badge/Price row
-                Row(
+          // Row 1: Avatar, Name, Rating, Top Rated
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _WorkerAvatar(initials: initials, color: avatarColor),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Text(
-                        name,
-                        style: GoogleFonts.inter(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFF111827),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            name,
+                            style: GoogleFonts.inter(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF111827),
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                        if (isTopRated) ...[
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 7, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFDCFCE7),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              'Top Rated',
+                              style: GoogleFonts.inter(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF15803D),
+                              ),
+                            ),
+                          ),
+                        ]
+                      ],
                     ),
-                    const SizedBox(width: 6),
-                    if (isTopRated)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 7, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFDCFCE7),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Text(
-                          'Top Rated',
+                    const SizedBox(height: 5),
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        const Icon(Icons.verified_rounded,
+                            color: Color(0xFF16A34A), size: 13),
+                        const SizedBox(width: 3),
+                        Text(
+                          'Verified',
                           style: GoogleFonts.inter(
-                            fontSize: 10,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFF15803D),
+                            color: const Color(0xFF16A34A),
                           ),
                         ),
-                      )
-                    else
-                      Text(
-                        price,
-                        style: GoogleFonts.inter(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          color: const Color(0xFF111827),
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 5),
-                // Verified
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.verified_rounded,
-                        color: Color(0xFF16A34A), size: 13),
-                    const SizedBox(width: 3),
-                    Text(
-                      'Verified',
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFF16A34A),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 5),
-                // Experience + price (top-rated) or time
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        '$experience experience',
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          color: const Color(0xFF4B5563),
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    if (isTopRated)
-                      Text(
-                        price,
-                        style: GoogleFonts.inter(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          color: const Color(0xFF111827),
-                        ),
-                      )
-                    else
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.access_time_rounded,
-                              size: 13, color: Color(0xFF6B7280)),
-                          const SizedBox(width: 3),
-                          Text(
-                            time,
-                            style: GoogleFonts.inter(
-                              fontSize: 11,
-                              color: const Color(0xFF6B7280),
-                            ),
-                          ),
-                        ],
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                // Rating + time (top-rated) or nothing
-                Row(
-                  children: [
-                    const Icon(Icons.star_rounded,
-                        color: Color(0xFFF59E0B), size: 15),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: RichText(
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: rating.toStringAsFixed(1),
-                              style: GoogleFonts.inter(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: const Color(0xFF111827),
-                              ),
-                            ),
-                            TextSpan(
-                              text: ' ($reviews reviews)',
-                              style: GoogleFonts.inter(
-                                fontSize: 11,
-                                color: const Color(0xFF6B7280),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    if (isTopRated) ...[
-                      const SizedBox(width: 8),
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.access_time_rounded,
-                              size: 13, color: Color(0xFF6B7280)),
-                          const SizedBox(width: 3),
-                          Text(
-                            time,
-                            style: GoogleFonts.inter(
-                              fontSize: 11,
-                              color: const Color(0xFF6B7280),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: 12),
-                // Button
-                if (isTopRated)
-                  SizedBox(
-                    width: double.infinity,
-                    height: 38,
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF3812A6),
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      child: Text(
-                        'Select',
-                        style: GoogleFonts.inter(
-                            fontSize: 14, fontWeight: FontWeight.w600),
-                      ),
-                    ),
-                  )
-                else
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: SizedBox(
-                      width: 110,
-                      height: 34,
-                      child: OutlinedButton(
-                        onPressed: () {},
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: const Color(0xFF3812A6),
-                          side: const BorderSide(
-                              color: Color(0xFF3812A6), width: 1.2),
-                          padding: EdgeInsets.zero,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(9),
+                        const SizedBox(width: 8),
+                        const Text(
+                          '|',
+                          style: TextStyle(
+                            color: Color(0xFFD1D5DB),
+                            fontSize: 12,
                           ),
                         ),
-                        child: Text(
-                          'Select',
+                        const SizedBox(width: 8),
+                        const Icon(Icons.star_rounded,
+                            color: Color(0xFFF59E0B), size: 15),
+                        const SizedBox(width: 4),
+                        Text(
+                          rating.toStringAsFixed(1),
                           style: GoogleFonts.inter(
-                              fontSize: 13, fontWeight: FontWeight.w600),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF111827),
+                          ),
                         ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '($reviews reviews)',
+                          style: GoogleFonts.inter(
+                            fontSize: 11,
+                            color: const Color(0xFF6B7280),
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          // Row 2: Visiting & Working Charges
+          Row(
+            children: [
+              Expanded(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF3F4F6),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Icon(Icons.two_wheeler_rounded,
+                          size: 16, color: Color(0xFF4B5563)),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  'Visiting Charge',
+                                  style: GoogleFonts.inter(
+                                    fontSize: 10,
+                                    color: const Color(0xFF6B7280),
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              const Icon(Icons.info_outline_rounded,
+                                  size: 12, color: Color(0xFF9CA3AF)),
+                            ],
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            visitingCharge,
+                            style: GoogleFonts.inter(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF111827),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Pay to book',
+                            style: GoogleFonts.inter(
+                              fontSize: 10,
+                              color: const Color(0xFF6B7280),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF3F4F6),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Icon(Icons.cases_outlined,
+                          size: 16, color: Color(0xFF4B5563)),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  'Working Charge',
+                                  style: GoogleFonts.inter(
+                                    fontSize: 10,
+                                    color: const Color(0xFF6B7280),
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              const Icon(Icons.info_outline_rounded,
+                                  size: 12, color: Color(0xFF9CA3AF)),
+                            ],
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            workingCharge,
+                            style: GoogleFonts.inter(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF111827),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Pay after work is complete',
+                            style: GoogleFonts.inter(
+                              fontSize: 10,
+                              color: const Color(0xFF6B7280),
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          // Row 3: Buttons
+          SizedBox(
+            width: double.infinity,
+            height: 38,
+            child: ElevatedButton.icon(
+              onPressed: () {
+                final dummyWorker = {
+                  'name': name,
+                  'category': 'Plumber',
+                  'initials': initials,
+                  'color': avatarColor,
+                  'rating': rating,
+                  'reviews': reviews,
+                  'jobs': 128,
+                  'experience': '5+ Years',
+                  'visitCharge': 100,
+                  'serviceCharge': int.tryParse(workingCharge.replaceAll(RegExp(r'[^0-9]'), '')) ?? 400,
+                  'distance': '2.4 km',
+                  'society': 'Shivshakti Kamgar Seva Society',
+                  'available': true,
+                  'verified': true,
+                  'skills': ['Tap Repair', 'Pipe Fitting', 'Leak Repair', 'Bathroom Plumbing', 'Kitchen Plumbing'],
+                };
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => ManualWorkerProfileScreen(worker: dummyWorker),
                   ),
-              ],
+                );
+              },
+              icon: const Icon(Icons.person_outline_rounded, size: 16),
+              label: Text(
+                'Book',
+                style: GoogleFonts.inter(
+                    fontSize: 13, fontWeight: FontWeight.w600),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF3812A6),
+                foregroundColor: Colors.white,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
             ),
           ),
         ],

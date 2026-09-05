@@ -334,31 +334,6 @@ class _ManualBookingScreenState extends State<ManualBookingScreen> {
             ),
             const SizedBox(height: 12),
 
-            // Charges
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: const Color(0xFFF9FAFB), borderRadius: BorderRadius.circular(10), border: Border.all(color: const Color(0xFFE5E7EB))),
-              child: Row(children: [
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Visiting Charge', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
-                  Text('₹${worker['visitCharge']}', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF4B2183))),
-                ])),
-                Container(width: 1, height: 32, color: const Color(0xFFE5E7EB)),
-                Expanded(child: Padding(
-                  padding: const EdgeInsets.only(left: 12),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('Service Charge', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
-                    Text('₹${worker['serviceCharge']}', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
-                  ]),
-                )),
-                if (isAvailable)
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(color: const Color(0xFF4B2183), borderRadius: BorderRadius.circular(8)),
-                    child: Text('Book', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white)),
-                  ),
-              ]),
-            ),
           ],
         ),
       ),

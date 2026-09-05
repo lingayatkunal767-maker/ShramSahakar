@@ -16,8 +16,14 @@ class WelcomeView extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: Column(
-          children: [
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Column(
+                    children: [
             const Spacer(flex: 2),
             // Logo Image
             Image.asset(
@@ -69,19 +75,21 @@ class WelcomeView extends StatelessWidget {
             const Spacer(flex: 3),
             
             // Workers Illustration
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              child: Image.asset(
-                'assets/images/coopserve_workers.jpg',
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    height: 250,
-                    color: Colors.grey[100],
-                    alignment: Alignment.center,
-                    child: const Text('Illustration goes here'),
-                  );
-                },
+            Expanded(
+              flex: 8,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                child: Image.asset(
+                  'assets/images/coopserve_workers.jpg',
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      color: Colors.grey[100],
+                      alignment: Alignment.center,
+                      child: const Text('Illustration goes here'),
+                    );
+                  },
+                ),
               ),
             ),
             
@@ -135,7 +143,12 @@ class WelcomeView extends StatelessWidget {
             ),
             
             const SizedBox(height: 32),
-          ],
+                  ],
+                ),
+              ),
+            ),
+          );
+          },
         ),
       ),
     );
