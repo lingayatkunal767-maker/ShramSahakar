@@ -3,7 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'browse_services_screen.dart';
 import 'choose_worker_screen.dart';
 import 'ai_worker_matching_screen.dart';
-import '../../booking/views/select_cooperative_society_screen.dart';
 import '../../booking/views/work_purpose_screen.dart';
 import '../../booking/views/emergency_service_screen.dart';
 
