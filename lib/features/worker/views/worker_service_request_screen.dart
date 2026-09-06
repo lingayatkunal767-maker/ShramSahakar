@@ -79,7 +79,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF7F9FB).withOpacity(0.95),
+        color: const Color(0xFFF7F9FB).withValues(alpha: 0.95),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -92,7 +92,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 2,
                   offset: const Offset(0, 1),
                 ),
@@ -155,7 +155,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 2,
                       offset: const Offset(0, 1),
                     ),
@@ -189,7 +189,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 2,
             offset: const Offset(0, 1),
           ),
@@ -245,7 +245,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFDAD6).withOpacity(0.4),
+              color: const Color(0xFFFFDAD6).withValues(alpha: 0.4),
               borderRadius: BorderRadius.circular(9999),
             ),
             child: Row(
@@ -274,7 +274,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFDAD6).withOpacity(0.4),
+        color: const Color(0xFFFFDAD6).withValues(alpha: 0.4),
         border: Border.all(color: const Color(0xFFFFDAD6)),
         borderRadius: BorderRadius.circular(12),
       ),
@@ -356,7 +356,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 2,
             offset: const Offset(0, 1),
           ),
@@ -495,7 +495,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFFDAD6).withOpacity(0.4),
+                              color: const Color(0xFFFFDAD6).withValues(alpha: 0.4),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Row(
@@ -626,9 +626,9 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                             begin: Alignment.bottomCenter,
                             end: Alignment.topCenter,
                             colors: [
-                              const Color(0xFF191C1E).withOpacity(0.8),
-                              const Color(0xFF191C1E).withOpacity(0),
-                              const Color(0xFF191C1E).withOpacity(0),
+                              const Color(0xFF191C1E).withValues(alpha: 0.8),
+                              const Color(0xFF191C1E).withValues(alpha: 0),
+                              const Color(0xFF191C1E).withValues(alpha: 0),
                             ],
                           ),
                         ),
@@ -690,9 +690,9 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                             begin: Alignment.bottomCenter,
                             end: Alignment.topCenter,
                             colors: [
-                              const Color(0xFF191C1E).withOpacity(0.8),
-                              const Color(0xFF191C1E).withOpacity(0),
-                              const Color(0xFF191C1E).withOpacity(0),
+                              const Color(0xFF191C1E).withValues(alpha: 0.8),
+                              const Color(0xFF191C1E).withValues(alpha: 0),
+                              const Color(0xFF191C1E).withValues(alpha: 0),
                             ],
                           ),
                         ),
@@ -704,11 +704,11 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.9),
+                          color: Colors.white.withValues(alpha: 0.9),
                           borderRadius: BorderRadius.circular(4),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.05),
+                              color: Colors.black.withValues(alpha: 0.05),
                               blurRadius: 2,
                               offset: const Offset(0, 1),
                             ),
@@ -771,7 +771,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 2,
             offset: const Offset(0, 1),
           ),
