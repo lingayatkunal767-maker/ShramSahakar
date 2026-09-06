@@ -263,7 +263,7 @@ class _EmergencyWorkInProgressScreenState extends State<EmergencyWorkInProgressS
         border: Border.all(color: const Color(0xFFE5E7EB)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -702,7 +702,7 @@ class _EmergencyWorkInProgressScreenState extends State<EmergencyWorkInProgressS
                           Container(
                             width: 40, height: 40,
                             decoration: BoxDecoration(
-                              color: const Color(0xFF4C1D95).withOpacity(0.2),
+                              color: const Color(0xFF4C1D95).withValues(alpha: 0.2),
                               shape: BoxShape.circle,
                             ),
                           ),
