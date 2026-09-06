@@ -259,10 +259,13 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
             ],
           ),
           const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: 8,
             children: [
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   const Icon(Icons.access_time, size: 14, color: Color(0xFF005049)),
                   const SizedBox(width: 6),
@@ -273,6 +276,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
                 child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(Icons.timer_outlined, size: 12, color: Color(0xFF006A61)),
                     const SizedBox(width: 4),
@@ -298,8 +302,10 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: 8,
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -310,6 +316,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(color: const Color(0xFF89F5E7), borderRadius: BorderRadius.circular(12)),
                 child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(Icons.check_circle_outline, size: 12, color: Color(0xFF006A61)),
                     const SizedBox(width: 4),
@@ -389,10 +396,13 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  runSpacing: 4,
                   children: [
                     Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(Icons.lock_outline, size: 12, color: Color(0xFF006A61)),
                         const SizedBox(width: 4),
@@ -430,15 +440,19 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Work Progress', style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
-                const SizedBox(height: 4),
-                Text('Follow guild standard repair & safety procedure', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Work Progress', style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  const SizedBox(height: 4),
+                  Text('Follow guild standard repair & safety procedure', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                ],
+              ),
             ),
+            const SizedBox(width: 8),
             Text('1 of 4 completed', style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
           ],
         ),
@@ -514,15 +528,19 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Service Evidence', style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
-                const SizedBox(height: 4),
-                Text('Tamper-proof photos for 90-day cooperative warranty', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Service Evidence', style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  const SizedBox(height: 4),
+                  Text('Tamper-proof photos for 90-day cooperative warranty', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                ],
+              ),
             ),
+            const SizedBox(width: 8),
             Container(
               width: 32,
               height: 32,
