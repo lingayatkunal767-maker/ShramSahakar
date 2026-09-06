@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../worker/views/worker_service_request_screen.dart';
+import '../../worker/views/worker_enroute_screen.dart';
+
 class WorkerHomeScreen extends StatefulWidget {
   const WorkerHomeScreen({super.key});
 
@@ -492,7 +495,12 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: ElevatedButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (_) => const WorkerEnrouteScreen()),
+                                );
+                              },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: primaryPurple,
                                 foregroundColor: Colors.white,
@@ -507,8 +515,6 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                                     'View Job',
                                     style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: 0.15),
                                   ),
-                                  const SizedBox(width: 6),
-                                  const Icon(Icons.arrow_forward_rounded, size: 16),
                                 ],
                               ),
                             ),
@@ -649,22 +655,33 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                           ),
                           const SizedBox(width: 8),
                           GestureDetector(
-                            onTap: () {},
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const WorkerServiceRequestScreen(
+                                    worker: {
+                                      'name': 'Amit Sharma',
+                                      'rating': 4.8,
+                                      'color': Color(0xFF6B21A8),
+                                      'initials': 'AS',
+                                    },
+                                    scheduledDate: 'Today',
+                                    scheduledTime: '10:30 AM',
+                                    problem: 'Kitchen tap is leaking constantly and water pressure is fluctuating. Needs urgent inspection and replacement if required.',
+                                  ),
+                                ),
+                              );
+                            },
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                               decoration: BoxDecoration(
                                 color: const Color(0xFFE6E8EA),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: Row(
-                                children: [
-                                  Text(
-                                    'View Request',
-                                    style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E), letterSpacing: 0.13),
-                                  ),
-                                  const SizedBox(width: 4),
-                                  const Icon(Icons.chevron_right_rounded, size: 16, color: Color(0xFF191C1E)),
-                                ],
+                              child: Text(
+                                'View Request',
+                                style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E), letterSpacing: 0.13),
                               ),
                             ),
                           ),

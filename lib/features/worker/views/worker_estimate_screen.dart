@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'worker_estimate_approval_screen.dart';
 
 class WorkerEstimateScreen extends StatefulWidget {
   const WorkerEstimateScreen({super.key});
@@ -971,7 +972,14 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                   child: SizedBox(
                     height: 48,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const WorkerEstimateApprovalScreen(),
+                          ),
+                        );
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF6B21A8),
                         elevation: 0,
