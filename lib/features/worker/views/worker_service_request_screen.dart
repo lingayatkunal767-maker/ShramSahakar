@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../customer/views/manual_confirm_visit_screen.dart';
+import '../../home/views/worker_home_screen.dart';
+import 'worker_decline_request_screen.dart';
 
 class WorkerServiceRequestScreen extends StatelessWidget {
   final Map<String, dynamic> worker;
@@ -17,38 +18,251 @@ class WorkerServiceRequestScreen extends StatelessWidget {
     required this.problem,
   });
 
+  // Changed to GoogleFonts.inter to match the rest of the app and fix ₹ symbol rendering.
+  TextStyle _appText({
+    double? fontSize,
+    FontWeight? fontWeight,
+    Color? color,
+    double? letterSpacing,
+    double? height,
+    FontStyle? fontStyle,
+  }) {
+    return GoogleFonts.inter(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      letterSpacing: letterSpacing,
+      height: height,
+      fontStyle: fontStyle,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          _buildTopBanner(context),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 20),
-                  _buildProfileCard(),
-                  const SizedBox(height: 24),
-                  _buildSectionTitle('SERVICE DETAILS'),
-                  const SizedBox(height: 12),
-                  _buildServiceDetailsCard(),
-                  const SizedBox(height: 24),
-                  _buildSectionTitle('VISIT DETAILS'),
-                  const SizedBox(height: 12),
-                  _buildVisitDetailsCard(),
-                  const SizedBox(height: 24),
-                  _buildAiMatchedBanner(),
-                  const SizedBox(height: 24),
-                  _buildChargeCard(),
-                  const SizedBox(height: 40),
-                  _buildActionButtons(context),
-                  const SizedBox(height: 40),
-                ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildAppBar(context),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 16),
+                    _buildTopTags(),
+                    const SizedBox(height: 16),
+                    _buildScheduleConflictCard(),
+                    const SizedBox(height: 16),
+                    _buildServiceHeaderCard(),
+                    const SizedBox(height: 24),
+                    _buildCustomerRequestSection(),
+                    const SizedBox(height: 24),
+                    _buildVisitingFeeCard(),
+                    const SizedBox(height: 16),
+                    _buildAdvisoryNote(),
+                    const SizedBox(height: 32),
+                    _buildBottomDock(context),
+                    const SizedBox(height: 32),
+                  ],
+                ),
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAppBar(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF7F9FB).withOpacity(0.95),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 2,
+                  offset: const Offset(0, 1),
+                ),
+              ],
+            ),
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back_ios_new, size: 16, color: Color(0xFF191C1E)),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ),
+          Expanded(
+            child: Column(
+              children: [
+                Text(
+                  'New Request',
+                  style: _appText(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF191C1E),
+                    letterSpacing: -0.45,
+                  ),
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF006A61),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      'Co-op Dispatch #8492',
+                      style: _appText(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF4C4452),
+                        letterSpacing: 0.44,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Stack(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.05),
+                      blurRadius: 2,
+                      offset: const Offset(0, 1),
+                    ),
+                  ],
+                ),
+                child: const Icon(Icons.notifications_none, size: 24, color: Color(0xFF191C1E)),
+              ),
+              Positioned(
+                right: 12,
+                top: 12,
+                child: Container(
+                  width: 8,
+                  height: 8,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF6B21A8),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTopTags() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 2,
+            offset: const Offset(0, 1),
+          ),
+        ],
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF1DBFF),
+                    borderRadius: BorderRadius.circular(9999),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.flash_on, size: 11, color: Color(0xFF2D0050)),
+                      const SizedBox(width: 4),
+                      Text(
+                        'NEW CALL',
+                        style: _appText(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF2D0050),
+                          letterSpacing: 0.275,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Text(
+                  "Rec'd 3m ago",
+                  style: _appText(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: const Color(0xFF4C4452),
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFDAD6).withOpacity(0.4),
+              borderRadius: BorderRadius.circular(9999),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.timer_outlined, size: 11, color: Color(0xFFBA1A1A)),
+                const SizedBox(width: 4),
+                Text(
+                  'Expires in 11:41',
+                  style: _appText(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFFBA1A1A),
+                    letterSpacing: 0.13,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -56,65 +270,202 @@ class WorkerServiceRequestScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTopBanner(BuildContext context) {
+  Widget _buildScheduleConflictCard() {
     return Container(
-      width: double.infinity,
-      color: const Color(0xFF003060), // Dark deep blue
-      padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top + 16, bottom: 20, left: 16, right: 16),
-      child: Column(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFDAD6).withOpacity(0.4),
+        border: Border.all(color: const Color(0xFFFFDAD6)),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('New Service Request', style: GoogleFonts.inter(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white)),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(color: Colors.white.withOpacity(0.15), borderRadius: BorderRadius.circular(12)),
-                child: Text('Just now', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: Colors.white)),
-              ),
-            ],
+          const Padding(
+            padding: EdgeInsets.only(top: 2.0),
+            child: Icon(Icons.warning_amber_rounded, size: 16, color: Color(0xFFBA1A1A)),
           ),
-          const SizedBox(height: 6),
-          Text('A customer has requested your service.', style: GoogleFonts.inter(fontSize: 14, color: Colors.white70)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      'SCHEDULE CONFLICT',
+                      style: _appText(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFFBA1A1A),
+                        letterSpacing: 0.325,
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFBA1A1A),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Text(
+                        'Overlap',
+                        style: _appText(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                          letterSpacing: 0.44,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                RichText(
+                  text: TextSpan(
+                    style: _appText(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: const Color(0xFF191C1E),
+                      height: 1.5,
+                    ),
+                    children: [
+                      const TextSpan(text: 'You already have an active booking scheduled for '),
+                      TextSpan(
+                        text: '10:00 AM – 11:15 AM',
+                        style: _appText(fontWeight: FontWeight.w700),
+                      ),
+                      const TextSpan(text: ' (Booking #7921 at Sector 12). Accepting this request may cause overlap or delay.'),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildProfileCard() {
+  Widget _buildServiceHeaderCard() {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          CircleAvatar(
-            radius: 30,
-            backgroundColor: worker['color'] as Color,
-            child: Text(worker['initials'] as String, style: GoogleFonts.inter(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 2,
+            offset: const Offset(0, 1),
           ),
-          const SizedBox(width: 16),
-          Expanded(
+        ],
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF1DBFF),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(Icons.plumbing, color: Color(0xFF6B21A8), size: 20),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Plumbing Service',
+                      style: _appText(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF191C1E),
+                      ),
+                    ),
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        const Icon(Icons.verified, size: 11, color: Color(0xFF006A61)),
+                        const SizedBox(width: 4),
+                        Text(
+                          'STANDARD CO-OP DISPATCH',
+                          style: _appText(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: const Color(0xFF006A61),
+                            letterSpacing: 0.55,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF86F2E4),
+                  borderRadius: BorderRadius.circular(9999),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.near_me, size: 11, color: Color(0xFF006F66)),
+                    const SizedBox(width: 4),
+                    Text(
+                      '2.4 km',
+                      style: _appText(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF006F66),
+                        letterSpacing: 0.44,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF2F4F6),
+              borderRadius: BorderRadius.circular(8),
+            ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(worker['name'] as String, style: GoogleFonts.inter(fontSize: 20, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(color: const Color(0xFFF3F4F6), borderRadius: BorderRadius.circular(12)),
+                    Row(
+                      children: [
+                        const Icon(Icons.person_outline, size: 13, color: Color(0xFF4C4452)),
+                        const SizedBox(width: 6),
+                        Text('Customer', style: _appText(fontSize: 12, color: const Color(0xFF4C4452))),
+                      ],
+                    ),
+                    Expanded(
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          Text('${worker['rating']}', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                          Flexible(
+                            child: Text(
+                              'Amit Sharma',
+                              style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                           const SizedBox(width: 4),
-                          const Icon(Icons.star, color: Color(0xFFF59E0B), size: 14),
+                          const Icon(Icons.verified, size: 11, color: Color(0xFF006A61)),
                         ],
                       ),
                     ),
@@ -122,11 +473,68 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.location_on_outlined, size: 16, color: Color(0xFF6B7280)),
-                    const SizedBox(width: 4),
+                    Row(
+                      children: [
+                        const Icon(Icons.access_time, size: 13, color: Color(0xFF4C4452)),
+                        const SizedBox(width: 6),
+                        Text('Schedule', style: _appText(fontSize: 12, color: const Color(0xFF4C4452))),
+                      ],
+                    ),
+                    const SizedBox(width: 16),
                     Expanded(
-                      child: Text('Ahmednagar,\nMaharashtra', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280), height: 1.3)),
+                      child: Wrap(
+                        alignment: WrapAlignment.end,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 4,
+                        runSpacing: 4,
+                        children: [
+                          Text('Today, 10:30 AM', style: _appText(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFFBA1A1A)), textAlign: TextAlign.right),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFFDAD6).withOpacity(0.4),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.info_outline, size: 11, color: Color(0xFFBA1A1A)),
+                                const SizedBox(width: 2),
+                                Text('Conflict', style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFFBA1A1A))),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.location_on_outlined, size: 13, color: Color(0xFF4C4452)),
+                        const SizedBox(width: 6),
+                        Text('Location', style: _appText(fontSize: 12, color: const Color(0xFF4C4452))),
+                      ],
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Text(
+                        'Greenwood Heights, Flat 402, Satara Central',
+                        textAlign: TextAlign.right,
+                        style: _appText(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: const Color(0xFF191C1E),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -138,13 +546,236 @@ class WorkerServiceRequestScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildServiceDetailsCard() {
+  Widget _buildCustomerRequestSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                'Customer Request',
+                style: _appText(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF191C1E),
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            Text(
+              'Reported issue',
+              style: _appText(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF500088),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF2F4F6),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            '“Kitchen tap is leaking constantly and water pressure is fluctuating. Needs urgent inspection and replacement if required.”',
+            style: _appText(
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              color: const Color(0xFF191C1E),
+              height: 1.62,
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: Container(
+                height: 112,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFECEEF0),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Stack(
+                  children: [
+                    // A fallback container to prevent missing asset errors
+                    Positioned.fill(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.grey[300],
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Center(
+                          child: Icon(Icons.image, color: Colors.grey, size: 32),
+                        ),
+                      ),
+                    ),
+                    Positioned.fill(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          gradient: LinearGradient(
+                            begin: Alignment.bottomCenter,
+                            end: Alignment.topCenter,
+                            colors: [
+                              const Color(0xFF191C1E).withOpacity(0.8),
+                              const Color(0xFF191C1E).withOpacity(0),
+                              const Color(0xFF191C1E).withOpacity(0),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      bottom: 8,
+                      left: 8,
+                      right: 8,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'Photo (1)',
+                              style: _appText(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const Icon(Icons.zoom_in, size: 13, color: Colors.white),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Container(
+                height: 112,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFECEEF0),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Stack(
+                  children: [
+                    // A fallback layout map preview
+                    Positioned.fill(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFD6E4E2),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Center(
+                          child: Icon(Icons.map_outlined, color: Colors.blueGrey, size: 32),
+                        ),
+                      ),
+                    ),
+                    Positioned.fill(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          gradient: LinearGradient(
+                            begin: Alignment.bottomCenter,
+                            end: Alignment.topCenter,
+                            colors: [
+                              const Color(0xFF191C1E).withOpacity(0.8),
+                              const Color(0xFF191C1E).withOpacity(0),
+                              const Color(0xFF191C1E).withOpacity(0),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 8,
+                      left: 8,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.9),
+                          borderRadius: BorderRadius.circular(4),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.05),
+                              blurRadius: 2,
+                              offset: const Offset(0, 1),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.directions_car, size: 11, color: Color(0xFF006A61)),
+                            const SizedBox(width: 4),
+                            Text(
+                              '~8 mins',
+                              style: _appText(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF191C1E),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      bottom: 8,
+                      left: 8,
+                      right: 8,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'View on Map',
+                              style: _appText(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const Icon(Icons.open_in_new, size: 13, color: Colors.white),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildVisitingFeeCard() {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: const Color(0xFFF9F5FF),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 2,
+            offset: const Offset(0, 1),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,28 +783,72 @@ class WorkerServiceRequestScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Service', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
-              Text('Plumbing', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+              Expanded(
+                child: Text(
+                  'UPFRONT VISITING FEE',
+                  style: _appText(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF661AA3),
+                    letterSpacing: 0.65,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE9D5FF),
+                  borderRadius: BorderRadius.circular(9999),
+                ),
+                child: Text(
+                  'Pre-authorized',
+                  style: _appText(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF500088),
+                  ),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 12),
-          const Divider(height: 1, color: Color(0xFFE5E7EB)),
-          const SizedBox(height: 12),
-          Text('Problem Description', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
-          const SizedBox(height: 6),
-          Text(problem, style: GoogleFonts.inter(fontSize: 15, color: const Color(0xFF111827))),
-          const SizedBox(height: 16),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: Image.asset(
-              'assets/images/plumbing_issue.jpg',
-              width: double.infinity,
-              height: 200,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Container(
-                width: double.infinity, height: 200, color: Colors.grey[200],
-                child: const Icon(Icons.image, color: Colors.grey, size: 40),
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.end,
+            children: [
+              Text(
+                '₹100',
+                style: _appText(
+                  fontSize: 36,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF500088),
+                  letterSpacing: -0.72,
+                  height: 1,
+                ),
               ),
+              const SizedBox(width: 8),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6.0),
+                child: Text(
+                  'Inspection & diagnosis',
+                  style: _appText(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFF4C4452),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'If you accept, Amit Sharma will immediately pay this ₹100 fee upfront through escrow to lock and confirm your shift.',
+            style: _appText(
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+              color: const Color(0xFF4C4452),
+              height: 1.5,
             ),
           ),
         ],
@@ -181,88 +856,39 @@ class WorkerServiceRequestScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildVisitDetailsCard() {
+  Widget _buildAdvisoryNote() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
-      child: Column(
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 44, height: 44,
-                decoration: const BoxDecoration(color: Color(0xFFF3F4F6), shape: BoxShape.circle),
-                child: const Icon(Icons.calendar_today_outlined, color: Color(0xFF4B5563), size: 20),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Date & Time', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
-                    const SizedBox(height: 4),
-                    Text('$scheduledDate, $scheduledTime', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          const Divider(height: 1, color: Color(0xFFE5E7EB)),
-          const SizedBox(height: 16),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 44, height: 44,
-                decoration: const BoxDecoration(color: Color(0xFFF3F4F6), shape: BoxShape.circle),
-                child: const Icon(Icons.location_on_outlined, color: Color(0xFF4B5563), size: 20),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Location', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
-                    const SizedBox(height: 4),
-                    Text('Ahmednagar,\nMaharashtra', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
-                  ],
-                ),
-              ),
-              Text('View Location', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF003060))),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAiMatchedBanner() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFFDBEAFE),
+        color: const Color(0xFFECEEF0),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.auto_awesome, color: Color(0xFF1E3A8A), size: 24),
+          const Icon(Icons.info, size: 16, color: Color(0xFF006A61)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('AI Matched Request', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF1E3A8A))),
+                Text(
+                  'Final service amount',
+                  style: _appText(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF191C1E),
+                  ),
+                ),
                 const SizedBox(height: 4),
                 Text(
-                  'This customer request was matched with you based on your skills, availability and location.',
-                  style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF1E3A8A), height: 1.4),
+                  'The final repair quotation is calculated solely on-site using your cooperative standard rate card after your diagnostic assessment.',
+                  style: _appText(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    color: const Color(0xFF4C4452),
+                    height: 1.62,
+                  ),
                 ),
               ],
             ),
@@ -272,84 +898,112 @@ class WorkerServiceRequestScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildChargeCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Visiting / Inspection Charge', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
-                const SizedBox(height: 4),
-                Text('Customer will pay after you accept.', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF1E3A8A))),
-              ],
-            ),
-          ),
-          Text('₹100', style: GoogleFonts.inter(fontSize: 28, fontWeight: FontWeight.w800, color: const Color(0xFF111827))),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSectionTitle(String title) {
-    return Text(title, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 0.5, color: const Color(0xFF4B5563)));
-  }
-
-  Widget _buildActionButtons(BuildContext context) {
-    return Row(
+  Widget _buildBottomDock(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
-          child: SizedBox(
-            height: 50,
-            child: OutlinedButton(
-              onPressed: () => Navigator.pop(context),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFF6B7280),
-                side: const BorderSide(color: Color(0xFFE5E7EB)),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-              ),
-              child: Text('Reject', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600)),
-            ),
-          ),
-        ),
-        const SizedBox(width: 16),
-        Expanded(
-          flex: 2,
-          child: SizedBox(
-            height: 50,
-            child: ElevatedButton(
-              onPressed: () {
-                // Return to Customer app flow (Worker Accepted Request screen)
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => ManualConfirmVisitScreen(
-                      worker: worker,
-                      scheduledDate: scheduledDate,
-                      scheduledTime: scheduledTime,
+        Row(
+          children: [
+            Expanded(
+              flex: 1,
+              child: SizedBox(
+                height: 48,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => WorkerDeclineRequestScreen(
+                          worker: worker,
+                          serviceName: 'AC Repair & Servicing',
+                          requestId: 'SR-4092',
+                        ),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFE6E8EA),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-                  (route) => route.isFirst,
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF16A34A),
-                foregroundColor: Colors.white,
-                elevation: 0,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                  child: Text(
+                    'Decline',
+                    style: _appText(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF191C1E),
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ),
-              child: Text('Accept Request', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
             ),
-          ),
+            const SizedBox(width: 12),
+            Expanded(
+              flex: 2,
+              child: SizedBox(
+                height: 48,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const WorkerHomeScreen(),
+                      ),
+                      (route) => false,
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF6B21A8),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          'Accept Request',
+                          style: _appText(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.lock, size: 11, color: Color(0xFF006A61)),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(
+                'Accepting notifies customer to pay ₹100 fee to confirm shift.',
+                style: _appText(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w400,
+                  color: const Color(0xFF4C4452),
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+              ),
+            ),
+          ],
         ),
       ],
     );
