@@ -218,7 +218,7 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: const Color(0xFF1C003D).withOpacity(0.08),
+                    color: const Color(0xFF1C003D).withValues(alpha: 0.08),
                     blurRadius: 8,
                     offset: const Offset(0, 4),
                   )
@@ -301,17 +301,17 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
                         height: 1.4,
                       ),
                       children: [
-                        TextSpan(
+                        const TextSpan(
                           text: 'Examples: ',
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF1C003D),
+                            color: Color(0xFF1C003D),
                           ),
                         ),
                         TextSpan(
                           text: purpose['examples'],
-                          style: TextStyle(
-                            color: const Color(0xFF6B7280),
+                          style: const TextStyle(
+                            color: Color(0xFF6B7280),
                           ),
                         ),
                       ],

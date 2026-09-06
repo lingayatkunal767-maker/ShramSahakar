@@ -291,7 +291,7 @@ class _SelectCooperativeSocietyScreenState
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: const Color(0xFF1C003D).withOpacity(0.08),
+                    color: const Color(0xFF1C003D).withValues(alpha: 0.08),
                     blurRadius: 8,
                     offset: const Offset(0, 4),
                   )
@@ -303,8 +303,8 @@ class _SelectCooperativeSocietyScreenState
             Container(
               width: 50,
               height: 50,
-              decoration: BoxDecoration(
-                color: const Color(0xFFF5F3FF),
+              decoration: const BoxDecoration(
+                color: Color(0xFFF5F3FF),
                 shape: BoxShape.circle,
               ),
               child: const Center(
