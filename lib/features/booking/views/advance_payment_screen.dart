@@ -109,8 +109,8 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
                     borderRadius: BorderRadius.circular(10),
                     color: Colors.white,
                   ),
-                  child: Center(
-                    child: Icon(Icons.security, color: const Color(0xFF1C003D), size: 20),
+                  child: const Center(
+                    child: Icon(Icons.security, color: Color(0xFF1C003D), size: 20),
                   ),
                 ),
                 // Credit card mock

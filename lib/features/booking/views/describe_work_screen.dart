@@ -19,11 +19,10 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
   final TextEditingController _descController = TextEditingController();
   final TextEditingController _instructionsController = TextEditingController();
 
-  List<File> _photos = [];
+  final List<File> _photos = [];
   final ImagePicker _picker = ImagePicker();
 
-  String _selectedDate = '20 May 2025';
-  String _selectedTime = '10:00 AM - 01:00 PM';
+  final String _selectedDate = '20 May 2025';
 
   @override
   void dispose() {
@@ -402,7 +401,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

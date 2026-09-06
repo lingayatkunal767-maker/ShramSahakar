@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_login_screen.dart';
 import 'worker_personal_details_screen.dart';
-import 'login_screen.dart';
 
 class WorkerMembershipVerificationScreen extends StatefulWidget {
   const WorkerMembershipVerificationScreen({super.key});
