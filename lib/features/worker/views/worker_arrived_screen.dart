@@ -229,7 +229,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.6),
+              color: Colors.white.withValues(alpha: 0.6),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
@@ -849,7 +849,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                             gradient: LinearGradient(
                               begin: Alignment.bottomCenter,
                               end: Alignment.topCenter,
-                              colors: [Colors.black.withOpacity(0.7), Colors.transparent],
+                              colors: [Colors.black.withValues(alpha: 0.7), Colors.transparent],
                             ),
                             borderRadius: const BorderRadius.only(
                               bottomLeft: Radius.circular(12),
@@ -1025,7 +1025,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
-                    BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 4, offset: const Offset(0, 2)),
+                    BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 4, offset: const Offset(0, 2)),
                   ],
                 ),
                 child: Row(
@@ -1057,7 +1057,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),

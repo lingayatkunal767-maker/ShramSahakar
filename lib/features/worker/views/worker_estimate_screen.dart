@@ -56,11 +56,12 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                     const SizedBox(height: 24),
                     _buildApprovalProtocolSection(),
                     const SizedBox(height: 32),
+                    _buildBottomDock(context),
+                    const SizedBox(height: 32),
                   ],
                 ),
               ),
             ),
-            _buildBottomDock(context),
           ],
         ),
       ),
@@ -96,7 +97,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                   children: [
                     Text(
                       'Service Estimate',
-                      style: _appText(
+                      style: GoogleFonts.ptSerif(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: const Color(0xFF191C1E),
@@ -265,7 +266,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                         const TextSpan(text: 'Inspection complete. Review transparent rate card estimate before sending to '),
                         TextSpan(
                           text: 'Amit Sharma',
-                          style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+                          style: GoogleFonts.ptSerif(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                         ),
                         const TextSpan(text: ' for digital sign-off.'),
                       ],
@@ -412,7 +413,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                   children: [
                     Text(
                       'Amit Sharma',
-                      style: _appText(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF4C4452)),
+                      style: GoogleFonts.ptSerif(fontSize: 14, fontWeight: FontWeight.w500, color: const Color(0xFF4C4452)),
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -455,17 +456,14 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
               crossAxisAlignment: WrapCrossAlignment.center,
               runSpacing: 4,
               children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     const Icon(Icons.check_circle_outline, size: 14, color: Color(0xFF006A61)),
                     const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        'Inspection Record Locked',
-                        style: _appText(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF006A61)),
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                    Text(
+                      'Inspection Record Locked',
+                      style: _appText(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF006A61)),
                     ),
                   ],
                 ),
@@ -491,7 +489,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
           children: [
             Text(
               'Labour Cost',
-              style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+              style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -798,7 +796,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
           children: [
             Text(
               'Cost Summary',
-              style: _appText(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+              style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
             ),
             Text(
               'Rate ID: #RT-SAT-2024',
@@ -836,7 +834,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
               children: [
                 Text(
                   'Total Estimate',
-                  style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+                  style: GoogleFonts.ptSerif(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -931,15 +929,9 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
   Widget _buildBottomDock(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, -5),
-          ),
-        ],
+        border: Border(top: BorderSide(color: Color(0xFFF2F4F6), width: 1)),
       ),
       child: SafeArea(
         top: false,

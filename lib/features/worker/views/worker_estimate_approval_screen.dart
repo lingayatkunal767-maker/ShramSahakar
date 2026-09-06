@@ -56,11 +56,12 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                           _buildEstimateSummaryCard(),
                           const SizedBox(height: 16),
                           _buildInspectionEvidenceCard(),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 32),
+                          _buildBottomDock(context),
+                          const SizedBox(height: 32),
                         ],
                       ),
                     ),
-                    _buildActionFooter(),
                   ],
                 ),
               ),
@@ -93,7 +94,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
               children: [
                 Text(
                   'Estimate Approval',
-                  style: _appText(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
+                  style: GoogleFonts.ptSerif(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
                 ),
                 const SizedBox(height: 2),
                 Wrap(
@@ -132,7 +133,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2, offset: const Offset(0, 1))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 2, offset: const Offset(0, 1))],
       ),
       child: Column(
         children: [
@@ -243,7 +244,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
           colors: [Color(0xFFF9F0FF), Colors.white],
         ),
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2, offset: const Offset(0, 1))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 2, offset: const Offset(0, 1))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -259,7 +260,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                     decoration: BoxDecoration(
                       color: const Color(0xFFF1DBFF),
                       borderRadius: BorderRadius.circular(16),
-                      boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2)],
+                      boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 2)],
                     ),
                     child: const Icon(Icons.hourglass_top, color: Color(0xFF500088), size: 24),
                   ),
@@ -294,7 +295,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                     const SizedBox(height: 8),
                     Text(
                       'Waiting for Customer Approval',
-                      style: _appText(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
+                      style: GoogleFonts.ptSerif(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
                     ),
                   ],
                 ),
@@ -307,7 +308,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
               style: _appText(fontSize: 14, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452), height: 1.4),
               children: [
                 const TextSpan(text: 'The estimate has been dispatched directly to '),
-                TextSpan(text: 'Amit Sharma', style: _appText(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+                TextSpan(text: 'Amit Sharma', style: GoogleFonts.ptSerif(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
                 const TextSpan(text: '\'s resident app and verified SMS. Please wait for their digital sign-off before starting physical repair.'),
               ],
             ),
@@ -348,7 +349,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: const Color(0xFFE0F8F5).withOpacity(0.5), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: const Color(0xFFE0F8F5).withValues(alpha: 0.5), borderRadius: BorderRadius.circular(12)),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -382,7 +383,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2, offset: const Offset(0, 1))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 2, offset: const Offset(0, 1))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -392,12 +393,9 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
             crossAxisAlignment: WrapCrossAlignment.center,
             runSpacing: 8,
             children: [
-              Flexible(
-                child: Text(
-                  'Customer Decision Flow',
-                  style: _appText(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
-                  overflow: TextOverflow.ellipsis,
-                ),
+              Text(
+                'Customer Decision Flow',
+                style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
               ),
               const SizedBox(width: 8),
               Row(
@@ -405,12 +403,9 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                 children: [
                   Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFF500088), shape: BoxShape.circle)),
                   const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      'Awaiting response',
-                      style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF500088)),
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                  Text(
+                    'Awaiting response',
+                    style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF500088)),
                   ),
                 ],
               ),
@@ -428,7 +423,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: const Color(0xFFE0F8F5).withOpacity(0.5), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: const Color(0xFFE0F8F5).withValues(alpha: 0.5), borderRadius: BorderRadius.circular(12)),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -498,7 +493,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2, offset: const Offset(0, 1))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 2, offset: const Offset(0, 1))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -515,12 +510,9 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                       children: [
                         const Icon(Icons.plumbing, size: 16, color: Color(0xFF500088)),
                         const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            'Plumbing Service',
-                            style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                        Text(
+                          'Plumbing Service',
+                          style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                         ),
                       ],
                     ),
@@ -559,7 +551,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Amit Sharma', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+                      Text('Amit Sharma', style: GoogleFonts.ptSerif(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
                       const SizedBox(height: 2),
                       Text('Flat 402, Greenwood Heights, Sector 14', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
                     ],
@@ -591,7 +583,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2)]),
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 2)]),
                   child: Row(
                     children: [
                       const Icon(Icons.shield_outlined, size: 14, color: Color(0xFF500088)),
@@ -606,7 +598,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: const Color(0xFFE0F8F5).withOpacity(0.5), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: const Color(0xFFE0F8F5).withValues(alpha: 0.5), borderRadius: BorderRadius.circular(12)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -615,12 +607,12 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                   crossAxisAlignment: WrapCrossAlignment.center,
                   runSpacing: 8,
                   children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         const Icon(Icons.check_circle, size: 14, color: Color(0xFF006A61)),
                         const SizedBox(width: 6),
-                        Flexible(child: Text('Visiting & Diagnostic Fee: ₹100.00', style: _appText(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)))),
+                        Text('Visiting & Diagnostic Fee: ₹100.00', style: _appText(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
                       ],
                     ),
                     Container(
@@ -705,7 +697,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2, offset: const Offset(0, 1))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 2, offset: const Offset(0, 1))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -720,7 +712,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                 children: [
                   const Icon(Icons.camera_alt_outlined, size: 16, color: Color(0xFF500088)),
                   const SizedBox(width: 8),
-                  Text('Inspection Evidence', style: _appText(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+                  Text('Inspection Evidence', style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
                 ],
               ),
               Row(
@@ -774,12 +766,12 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
     );
   }
 
-  Widget _buildActionFooter() {
+  Widget _buildBottomDock(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      decoration: const BoxDecoration(
         color: Colors.white,
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, -5))],
+        border: Border(top: BorderSide(color: Color(0xFFF2F4F6), width: 1)),
       ),
       child: SafeArea(
         top: false,
