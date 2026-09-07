@@ -63,12 +63,12 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
             icon: const Icon(Icons.notifications_none_rounded, color: Color(0xFF374151)),
             onPressed: () {},
           ),
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0),
+          const Padding(
+            padding: EdgeInsets.only(right: 16.0),
             child: CircleAvatar(
               radius: 16,
-              backgroundColor: const Color(0xFF3812A6),
-              child: const Icon(Icons.person, color: Colors.white, size: 20),
+              backgroundColor: Color(0xFF3812A6),
+              child: Icon(Icons.person, color: Colors.white, size: 20),
             ),
           ),
         ],
@@ -282,7 +282,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           )
@@ -503,7 +503,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
           border: Border.all(color: const Color(0xFFF3F4F6)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.01),
+              color: Colors.black.withValues(alpha: 0.01),
               blurRadius: 4,
               offset: const Offset(0, 2),
             )
@@ -569,7 +569,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
               CupertinoSwitch(
                 value: toggleValue,
                 onChanged: onToggle,
-                activeColor: const Color(0xFF3812A6),
+                activeTrackColor: const Color(0xFF3812A6),
               )
             else
               const Icon(Icons.chevron_right_rounded, color: Color(0xFF9CA3AF), size: 20),

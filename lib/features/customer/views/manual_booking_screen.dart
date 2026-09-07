@@ -34,21 +34,21 @@ class _ManualBookingScreenState extends State<ManualBookingScreen> {
   final List<Map<String, dynamic>> _allWorkers = [
     // Plumbers
     {
-      'name': 'Ramesh Patil', 'category': 'Plumber', 'initials': 'RP', 'color': Color(0xFF3B0764),
+      'name': 'Ramesh Patil', 'category': 'Plumber', 'initials': 'RP', 'color': const Color(0xFF3B0764),
       'rating': 4.8, 'reviews': 128, 'jobs': 320, 'experience': '7 years',
       'visitCharge': 100, 'serviceCharge': 400, 'distance': '2.4 km',
       'society': 'Shivshakti Kamgar Seva Society', 'available': true, 'verified': true,
       'skills': ['Pipe Repair', 'Leakage Fix', 'Tap Installation'],
     },
     {
-      'name': 'Suresh Kumar', 'category': 'Plumber', 'initials': 'SK', 'color': Color(0xFF1E40AF),
+      'name': 'Suresh Kumar', 'category': 'Plumber', 'initials': 'SK', 'color': const Color(0xFF1E40AF),
       'rating': 4.6, 'reviews': 98, 'jobs': 210, 'experience': '5 years',
       'visitCharge': 100, 'serviceCharge': 350, 'distance': '3.1 km',
       'society': 'Pune Workers Cooperative', 'available': true, 'verified': true,
       'skills': ['Drainage', 'Bathroom Fitting', 'Water Heater'],
     },
     {
-      'name': 'Anil Sharma', 'category': 'Plumber', 'initials': 'AS', 'color': Color(0xFF0D4F8A),
+      'name': 'Anil Sharma', 'category': 'Plumber', 'initials': 'AS', 'color': const Color(0xFF0D4F8A),
       'rating': 4.3, 'reviews': 65, 'jobs': 120, 'experience': '3 years',
       'visitCharge': 100, 'serviceCharge': 300, 'distance': '5.0 km',
       'society': 'Maharashtra Seva Mandal', 'available': false, 'verified': true,
@@ -56,14 +56,14 @@ class _ManualBookingScreenState extends State<ManualBookingScreen> {
     },
     // Electricians
     {
-      'name': 'Vikram Singh', 'category': 'Electrician', 'initials': 'VS', 'color': Color(0xFF92400E),
+      'name': 'Vikram Singh', 'category': 'Electrician', 'initials': 'VS', 'color': const Color(0xFF92400E),
       'rating': 4.7, 'reviews': 142, 'jobs': 280, 'experience': '8 years',
       'visitCharge': 100, 'serviceCharge': 450, 'distance': '1.8 km',
       'society': 'Shivshakti Kamgar Seva Society', 'available': true, 'verified': true,
       'skills': ['Wiring', 'Fan Installation', 'Switch Board'],
     },
     {
-      'name': 'Manoj Patel', 'category': 'Electrician', 'initials': 'MP', 'color': Color(0xFF713F12),
+      'name': 'Manoj Patel', 'category': 'Electrician', 'initials': 'MP', 'color': const Color(0xFF713F12),
       'rating': 4.5, 'reviews': 88, 'jobs': 190, 'experience': '6 years',
       'visitCharge': 100, 'serviceCharge': 400, 'distance': '4.0 km',
       'society': 'Nashik Workers Union', 'available': true, 'verified': false,
@@ -71,14 +71,14 @@ class _ManualBookingScreenState extends State<ManualBookingScreen> {
     },
     // Carpenters
     {
-      'name': 'Deepak Nair', 'category': 'Carpenter', 'initials': 'DN', 'color': Color(0xFF166534),
+      'name': 'Deepak Nair', 'category': 'Carpenter', 'initials': 'DN', 'color': const Color(0xFF166534),
       'rating': 4.9, 'reviews': 200, 'jobs': 410, 'experience': '12 years',
       'visitCharge': 100, 'serviceCharge': 500, 'distance': '2.2 km',
       'society': 'Shivshakti Kamgar Seva Society', 'available': true, 'verified': true,
       'skills': ['Furniture Repair', 'Door Fitting', 'Wood Polish'],
     },
     {
-      'name': 'Rohit Desai', 'category': 'Carpenter', 'initials': 'RD', 'color': Color(0xFF065F46),
+      'name': 'Rohit Desai', 'category': 'Carpenter', 'initials': 'RD', 'color': const Color(0xFF065F46),
       'rating': 4.4, 'reviews': 77, 'jobs': 155, 'experience': '4 years',
       'visitCharge': 100, 'serviceCharge': 380, 'distance': '6.5 km',
       'society': 'Pune Karigar Mandal', 'available': true, 'verified': false,
@@ -86,7 +86,7 @@ class _ManualBookingScreenState extends State<ManualBookingScreen> {
     },
     // Painters
     {
-      'name': 'Rajan Gupta', 'category': 'Painter', 'initials': 'RG', 'color': Color(0xFF991B1B),
+      'name': 'Rajan Gupta', 'category': 'Painter', 'initials': 'RG', 'color': const Color(0xFF991B1B),
       'rating': 4.6, 'reviews': 115, 'jobs': 245, 'experience': '9 years',
       'visitCharge': 100, 'serviceCharge': 420, 'distance': '3.5 km',
       'society': 'Maharashtra Painters Association', 'available': true, 'verified': true,
@@ -94,7 +94,7 @@ class _ManualBookingScreenState extends State<ManualBookingScreen> {
     },
     // AC Repair
     {
-      'name': 'Santosh More', 'category': 'AC Repair', 'initials': 'SM', 'color': Color(0xFF1D4ED8),
+      'name': 'Santosh More', 'category': 'AC Repair', 'initials': 'SM', 'color': const Color(0xFF1D4ED8),
       'rating': 4.5, 'reviews': 93, 'jobs': 180, 'experience': '6 years',
       'visitCharge': 100, 'serviceCharge': 500, 'distance': '4.8 km',
       'society': 'Cooling Tech Workers', 'available': true, 'verified': true,
@@ -102,7 +102,7 @@ class _ManualBookingScreenState extends State<ManualBookingScreen> {
     },
     // Cleaning
     {
-      'name': 'Priya Jadhav', 'category': 'Cleaning', 'initials': 'PJ', 'color': Color(0xFF6D28D9),
+      'name': 'Priya Jadhav', 'category': 'Cleaning', 'initials': 'PJ', 'color': const Color(0xFF6D28D9),
       'rating': 4.7, 'reviews': 160, 'jobs': 350, 'experience': '5 years',
       'visitCharge': 100, 'serviceCharge': 300, 'distance': '2.0 km',
       'society': 'Clean Home Services', 'available': true, 'verified': true,
@@ -252,7 +252,7 @@ class _ManualBookingScreenState extends State<ManualBookingScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: isAvailable ? const Color(0xFFE5E7EB) : const Color(0xFFF3F4F6)),
-          boxShadow: isAvailable ? [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 8, offset: const Offset(0, 2))] : [],
+          boxShadow: isAvailable ? [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 8, offset: const Offset(0, 2))] : [],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -265,7 +265,7 @@ class _ManualBookingScreenState extends State<ManualBookingScreen> {
                   children: [
                     CircleAvatar(
                       radius: 28,
-                      backgroundColor: (worker['color'] as Color).withOpacity(0.15),
+                      backgroundColor: (worker['color'] as Color).withValues(alpha: 0.15),
                       child: Text(worker['initials'] as String, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: worker['color'] as Color)),
                     ),
                     if (isAvailable)

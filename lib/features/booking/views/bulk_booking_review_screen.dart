@@ -231,7 +231,7 @@ class _BulkBookingReviewScreenState extends State<BulkBookingReviewScreen> {
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 10,
               offset: const Offset(0, -5),
             ),
@@ -247,9 +247,7 @@ class _BulkBookingReviewScreenState extends State<BulkBookingReviewScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => BulkBookingSuccessScreen(
-                            societyName: widget.societyName,
-                          ),
+                          builder: (context) => const BulkBookingSuccessScreen(),
                         ),
                       );
                     }

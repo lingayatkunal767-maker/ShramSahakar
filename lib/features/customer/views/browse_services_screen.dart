@@ -30,8 +30,8 @@ class _BrowseServicesScreenState extends State<BrowseServicesScreen> {
   final List<Map<String, dynamic>> _services = [
     {
       'icon': Icons.plumbing_rounded,
-      'bg': Color(0xFFEBF0FF),
-      'iconColor': Color(0xFF3812A6),
+      'bg': const Color(0xFFEBF0FF),
+      'iconColor': const Color(0xFF3812A6),
       'name': 'Plumbing Service',
       'desc': 'Pipe repair, installation, leakage fixing and more.',
       'rating': '4.7',
@@ -40,8 +40,8 @@ class _BrowseServicesScreenState extends State<BrowseServicesScreen> {
     },
     {
       'icon': Icons.bolt_rounded,
-      'bg': Color(0xFFFFFBEB),
-      'iconColor': Color(0xFFF59E0B),
+      'bg': const Color(0xFFFFFBEB),
+      'iconColor': const Color(0xFFF59E0B),
       'name': 'Electrical Service',
       'desc': 'Wiring, installation, repair of fans, lights, switches and more.',
       'rating': '4.6',
@@ -50,8 +50,8 @@ class _BrowseServicesScreenState extends State<BrowseServicesScreen> {
     },
     {
       'icon': Icons.handyman_rounded,
-      'bg': Color(0xFFF0FDF4),
-      'iconColor': Color(0xFF16A34A),
+      'bg': const Color(0xFFF0FDF4),
+      'iconColor': const Color(0xFF16A34A),
       'name': 'Carpentry Service',
       'desc': 'Furniture repair, installation, wood work and more.',
       'rating': '4.6',
@@ -60,8 +60,8 @@ class _BrowseServicesScreenState extends State<BrowseServicesScreen> {
     },
     {
       'icon': Icons.format_paint_rounded,
-      'bg': Color(0xFFF3E8FF),
-      'iconColor': Color(0xFF7C3AED),
+      'bg': const Color(0xFFF3E8FF),
+      'iconColor': const Color(0xFF7C3AED),
       'name': 'Painting Service',
       'desc': 'Wall painting, texture, polish and more.',
       'rating': '4.5',
@@ -106,7 +106,7 @@ class _BrowseServicesScreenState extends State<BrowseServicesScreen> {
                     const SizedBox(height: 14),
                     ..._filteredServices
                         .map((s) => _ServiceCard(service: s))
-                        .toList(),
+                        ,
                     const SizedBox(height: 16),
                     _buildTrustBanner(),
                     const SizedBox(height: 30),

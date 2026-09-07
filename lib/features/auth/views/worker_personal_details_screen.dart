@@ -249,7 +249,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Row(
-                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.end,
                             children: [
                               const Icon(Icons.shield_outlined, color: Color(0xFF4B5563), size: 14),
                               const SizedBox(width: 4),
@@ -273,7 +273,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Row(
-                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.end,
                               children: [
                                 const Icon(Icons.badge_outlined, color: greenColor, size: 14),
                                 const SizedBox(width: 6),
@@ -456,6 +456,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
           ),
           if (rightText != null)
             Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 if (rightIcon != null) ...[
                   Icon(rightIcon, size: 12, color: isVerified ? const Color(0xFF047857) : const Color(0xFF6B7280)),

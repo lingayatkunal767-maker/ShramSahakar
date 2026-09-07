@@ -314,8 +314,8 @@ class _EmergencyFindingWorkersScreenState extends State<EmergencyFindingWorkersS
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: const Color(0xFF8B5CF6).withOpacity(opacity), width: 2),
-        color: const Color(0xFFDDD6FE).withOpacity(opacity * 0.5),
+        border: Border.all(color: const Color(0xFF8B5CF6).withValues(alpha: opacity), width: 2),
+        color: const Color(0xFFDDD6FE).withValues(alpha: opacity * 0.5),
       ),
     );
   }
@@ -337,7 +337,7 @@ class _EmergencyFindingWorkersScreenState extends State<EmergencyFindingWorkersS
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.9),
+            color: Colors.white.withValues(alpha: 0.9),
             borderRadius: BorderRadius.circular(4),
           ),
           child: Text(

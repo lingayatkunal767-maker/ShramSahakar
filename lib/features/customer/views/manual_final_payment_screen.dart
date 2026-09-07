@@ -104,7 +104,7 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(color: Colors.white.withOpacity(0.1), borderRadius: BorderRadius.circular(6)),
+            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(6)),
             child: Text('Payment Pending', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFFFCD34D))),
           ),
         ],
@@ -228,7 +228,9 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
                 Expanded(child: Text(method['label'] as String, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w500, color: const Color(0xFF111827)))),
                 Radio<String>(
                   value: method['id'] as String,
+                  // ignore: deprecated_member_use
                   groupValue: _selectedPayment,
+                  // ignore: deprecated_member_use
                   onChanged: (v) => setState(() => _selectedPayment = v!),
                   activeColor: const Color(0xFF4B2183),
                 ),

@@ -13,7 +13,7 @@ class _EmergencyServiceScreenState extends State<EmergencyServiceScreen> {
   String? _selectedService;
   final TextEditingController _problemController = TextEditingController();
   bool _isLocationSet = false;
-  List<String> _photos = [];
+  final List<String> _photos = [];
   bool _isListening = false;
 
   final List<String> _services = [

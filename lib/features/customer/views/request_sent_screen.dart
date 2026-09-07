@@ -370,7 +370,7 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
                 _notifyMe = val;
               });
             },
-            activeColor: Colors.white,
+            activeThumbColor: Colors.white,
             activeTrackColor: const Color(0xFF1E3A8A),
           ),
         ],

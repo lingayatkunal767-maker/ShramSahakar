@@ -256,7 +256,7 @@ class _EmergencyWorkerAssignedScreenState extends State<EmergencyWorkerAssignedS
         border: Border.all(color: const Color(0xFFE5E7EB)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -269,10 +269,10 @@ class _EmergencyWorkerAssignedScreenState extends State<EmergencyWorkerAssignedS
             children: [
               Column(
                 children: [
-                  CircleAvatar(
+                  const CircleAvatar(
                     radius: 28,
-                    backgroundColor: const Color(0xFFE5E7EB),
-                    child: const Icon(Icons.person, color: Color(0xFF9CA3AF), size: 36),
+                    backgroundColor: Color(0xFFE5E7EB),
+                    child: Icon(Icons.person, color: Color(0xFF9CA3AF), size: 36),
                   ),
                   const SizedBox(height: 6),
                   Container(

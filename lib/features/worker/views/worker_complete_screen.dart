@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:image_picker/image_picker.dart';
-import 'dart:io';
+import 'package:sih_app/features/worker/views/worker_job_success_screen.dart';
 
 class WorkerCompleteScreen extends StatefulWidget {
   const WorkerCompleteScreen({super.key});
@@ -11,126 +10,650 @@ class WorkerCompleteScreen extends StatefulWidget {
 }
 
 class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
-  XFile? _beforePhoto;
-  XFile? _afterPhoto;
-  final _workSummaryController = TextEditingController(
-    text: 'Replaced damaged pipe under kitchen sink, installed new PVC pipe, tested for leaks, cleaned up work area.',
-  );
-  bool _confirmed = false;
-  final ImagePicker _picker = ImagePicker();
-
-  @override
-  void dispose() {
-    _workSummaryController.dispose();
-    super.dispose();
+  TextStyle _appText({
+    double? fontSize,
+    FontWeight? fontWeight,
+    Color? color,
+    double? letterSpacing,
+    double? height,
+  }) {
+    return GoogleFonts.inter(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      letterSpacing: letterSpacing,
+      height: height,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
-      appBar: _buildAppBar(context),
-      body: Column(
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildAppBar(context),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 16),
+                    _buildStepper(),
+                    const SizedBox(height: 24),
+                    _buildCustomerJobCard(),
+                    const SizedBox(height: 32),
+                    _buildAfterServiceEvidenceSection(),
+                    const SizedBox(height: 32),
+                    _buildTechnicianNoteSection(),
+                    const SizedBox(height: 32),
+                    _buildQuickVerificationSection(),
+                    const SizedBox(height: 32),
+                    _buildWhatHappensNextSection(),
+                    const SizedBox(height: 32), 
+                    _buildBottomDock(),
+                    const SizedBox(height: 32),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAppBar(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
         children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: const BoxDecoration(
+              color: Color(0xFFF2F4F6),
+              shape: BoxShape.circle,
+            ),
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back, size: 20, color: Color(0xFF191C1E)),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ),
+          const SizedBox(width: 12),
           Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Complete Service',
+                        style: GoogleFonts.ptSerif(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF3E8FF), // Light purple
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        'In Progress',
+                        style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF500088)),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Dispatch #8492 • Work Submission',
+                  style: _appText(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.more_vert, color: Color(0xFF191C1E)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStepper() {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFF2F4F6)),
+      ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            _buildStep(label: 'Request', isCompleted: true, isLast: false),
+            _buildStepLine(isCompleted: true),
+            _buildStep(label: 'Paid', isCompleted: true, isLast: false),
+            _buildStepLine(isCompleted: true),
+            _buildStep(label: 'Inspection', isCompleted: true, isLast: false),
+            _buildStepLine(isCompleted: true),
+            _buildStep(label: 'Repair', isCompleted: true, isLast: false),
+            _buildStepLine(isCompleted: true),
+            _buildCurrentStep(label: 'Submit\nFinal'),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStep({required String label, required bool isCompleted, required bool isLast}) {
+    return Row(
+      children: [
+        Container(
+          width: 16,
+          height: 16,
+          decoration: BoxDecoration(
+            color: isCompleted ? const Color(0xFF006A61) : const Color(0xFFE5E7EB),
+            shape: BoxShape.circle,
+          ),
+          child: isCompleted ? const Icon(Icons.check, size: 10, color: Colors.white) : null,
+        ),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: _appText(
+            fontSize: 10,
+            fontWeight: isCompleted ? FontWeight.w700 : FontWeight.w500,
+            color: isCompleted ? const Color(0xFF191C1E) : const Color(0xFF9CA3AF),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStepLine({required bool isCompleted}) {
+    return Container(
+      width: 16,
+      height: 1,
+      color: isCompleted ? const Color(0xFF006A61) : const Color(0xFFE5E7EB),
+      margin: const EdgeInsets.symmetric(horizontal: 4),
+    );
+  }
+
+  Widget _buildCurrentStep({required String label}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3E8FF),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 6,
+            height: 6,
+            decoration: const BoxDecoration(
+              color: Color(0xFF500088),
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: _appText(
+              fontSize: 9,
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF500088),
+              height: 1.1,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCustomerJobCard() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFF2F4F6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Row(
+                  children: [
+                    Container(
+                      width: 32,
+                      height: 32,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFF3E8FF),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.build_circle, color: Color(0xFF500088), size: 20),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'PLUMBING SERVICE',
+                            style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF500088), letterSpacing: 0.5),
+                          ),
+                          Text(
+                            'Amit Sharma',
+                            style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE5E7EB),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Text('Fixed Tariff', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              const Icon(Icons.location_on_outlined, size: 14, color: Color(0xFF4C4452)),
+              const SizedBox(width: 4),
+              Expanded(child: Text('Flat 402, Greenwood Heights, Sector 14', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)))),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF8F9FA),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Approved Job Total', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        const Icon(Icons.check_circle_outline, size: 12, color: Color(0xFF006A61)),
+                        const SizedBox(width: 4),
+                        Expanded(child: Text('Customer-approved estimate', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)))),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text('₹490.00', style: _appText(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                      const SizedBox(height: 2),
+                      Text('₹100 visiting fee pre-settled', style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)), textAlign: TextAlign.right),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAfterServiceEvidenceSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildInfoBanner(),
-                  const SizedBox(height: 16),
-                  _buildJobSummaryCard(),
-                  const SizedBox(height: 16),
-                  _buildPhotosCard(),
-                  const SizedBox(height: 16),
-                  _buildWorkSummaryCard(),
-                  const SizedBox(height: 16),
-                  _buildEarningsSummaryCard(),
-                  const SizedBox(height: 16),
-                  _buildConfirmCheckbox(),
-                  const SizedBox(height: 24),
+                  Text('After-Service Evidence', style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  const SizedBox(height: 2),
+                  Text('Upload photo to activate 90-day cooperative warranty.', style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: const Color(0xFF90F2E2),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text('Mandatory', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(child: _buildBeforePhotoCard()),
+            const SizedBox(width: 12),
+            Expanded(child: _buildAfterPhotoCard()),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBeforePhotoCard() {
+    return Container(
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFF2F4F6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            height: 110,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              color: Colors.grey[300],
+            ),
+            // Placeholder for an actual image
+            clipBehavior: Clip.antiAlias,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.network(
+                  'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=300&auto=format&fit=crop', // plumbing placeholder
+                  fit: BoxFit.cover,
+                ),
+                Positioned(
+                  bottom: 8,
+                  left: 8,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.6),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.access_time, size: 10, color: Colors.white),
+                        const SizedBox(width: 4),
+                        Text('10:28 AM', style: _appText(fontSize: 9, fontWeight: FontWeight.w400, color: Colors.white)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(child: Text('Before Service', style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)))),
+              const Icon(Icons.check_circle_outline, size: 14, color: Color(0xFF006A61)),
+            ],
+          ),
+          const SizedBox(height: 2),
+          Text('Diagnosed fixture leak', style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAfterPhotoCard() {
+    return Container(
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            height: 110,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              color: const Color(0xFFF2F4F6),
+            ),
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF6B21A8),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.camera_alt, color: Colors.white, size: 20),
+                  ),
+                  const SizedBox(height: 8),
+                  Text('Take After Photo', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  Text('Fixed mixer in position', style: _appText(fontSize: 9, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
                 ],
               ),
             ),
           ),
-          _buildFooter(context),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(child: Text('After Service', style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)))),
+              Text('+ Attach', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF500088))),
+            ],
+          ),
+          const SizedBox(height: 2),
+          Text('Ready for capture', style: _appText(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF006A61))),
         ],
       ),
-      bottomNavigationBar: _buildBottomNav(context),
     );
   }
 
-  PreferredSizeWidget _buildAppBar(BuildContext context) {
-    return AppBar(
-      backgroundColor: Colors.white,
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      leading: IconButton(icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)), onPressed: () => Navigator.pop(context)),
-      title: Text('Complete Job', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
+  Widget _buildTechnicianNoteSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Technician Note', style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+            Text('Optional', style: _appText(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF4C4452))),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFFF2F4F6)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                height: 80,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF2F4F6),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: const EdgeInsets.all(12),
+                child: TextField(
+                  maxLines: null,
+                  decoration: InputDecoration(
+                    border: InputBorder.none,
+                    hintText: 'e.g., Replaced 35mm ceramic cartridge, verified water pressure for 5 mins, workspace cleaned.',
+                    hintStyle: _appText(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF6B7280), height: 1.5),
+                    isDense: true,
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                  style: _appText(fontSize: 13, fontWeight: FontWeight.w400, color: const Color(0xFF191C1E)),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Recorded in mutual audit log', style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                  Text('0/120 chars', style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
-  Widget _buildInfoBanner() {
+  Widget _buildQuickVerificationSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Quick Verification', style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFFF2F4F6)),
+          ),
+          child: Column(
+            children: [
+              _buildVerificationItem(
+                title: 'Approved repair work complete',
+                icon: Icons.check,
+                iconColor: Colors.white,
+                iconBgColor: const Color(0xFF006A61),
+                status: 'Done',
+                statusColor: const Color(0xFF006A61),
+                bgColor: const Color(0xFFF2F4F6),
+              ),
+              const SizedBox(height: 12),
+              _buildVerificationItem(
+                title: 'Line tested & verified leak-free',
+                icon: Icons.check,
+                iconColor: Colors.white,
+                iconBgColor: const Color(0xFF006A61),
+                status: 'Tested',
+                statusColor: const Color(0xFF006A61),
+                bgColor: const Color(0xFFF2F4F6),
+              ),
+              const SizedBox(height: 12),
+              _buildVerificationItem(
+                title: 'After-service photo documented',
+                icon: Icons.camera_alt,
+                iconColor: Colors.white,
+                iconBgColor: const Color(0xFF500088),
+                status: 'Required',
+                statusColor: const Color(0xFF500088),
+                bgColor: const Color(0xFFF3E8FF), // Light purple bg
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildVerificationItem({
+    required String title,
+    required IconData icon,
+    required Color iconColor,
+    required Color iconBgColor,
+    required String status,
+    required Color statusColor,
+    required Color bgColor,
+  }) {
     return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: const Color(0xFFFEF3C7), borderRadius: BorderRadius.circular(8), border: Border.all(color: const Color(0xFFF59E0B))),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(8),
+      ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.info_outline, color: Color(0xFF92400E), size: 18),
-          const SizedBox(width: 10),
-          Expanded(child: Text('Upload before & after photos and fill in your work summary. The customer will receive the final bill once you submit.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF92400E), height: 1.4))),
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: iconBgColor,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 14, color: iconColor),
+          ),
+          const SizedBox(width: 12),
+          Expanded(child: Text(title, style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)))),
+          const SizedBox(width: 8),
+          Text(status, style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: statusColor)),
         ],
       ),
     );
   }
 
-  Widget _buildJobSummaryCard() {
+  Widget _buildWhatHappensNextSection() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFFE5E7EB))),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Job Summary', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
-          const Divider(height: 16, color: Color(0xFFE5E7EB)),
-          _row(Icons.build_outlined, 'Service', 'Plumbing'),
-          const SizedBox(height: 6),
-          _row(Icons.warning_amber_outlined, 'Problem', 'Kitchen sink is leaking.'),
-          const SizedBox(height: 6),
-          _row(Icons.person_outline, 'Customer', 'Rahul Sharma'),
-          const SizedBox(height: 6),
-          _row(Icons.access_time, 'Started', 'Today · 6:20 PM'),
-        ],
+      decoration: BoxDecoration(
+        color: const Color(0xFF90F2E2),
+        borderRadius: BorderRadius.circular(16),
       ),
-    );
-  }
-
-  Widget _row(IconData icon, String label, String value) {
-    return Row(children: [
-      Icon(icon, size: 14, color: const Color(0xFF6B7280)),
-      const SizedBox(width: 8),
-      SizedBox(width: 70, child: Text(label, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280)))),
-      Expanded(child: Text(value, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500, color: const Color(0xFF111827)))),
-    ]);
-  }
-
-  Widget _buildPhotosCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFFE5E7EB))),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Work Photos', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
-          Text('Upload before & after to share with the customer.', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF9CA3AF))),
-          const SizedBox(height: 14),
           Row(
             children: [
-              Expanded(child: _photoSlot('Before', _beforePhoto, () => _pickPhoto(true))),
-              const SizedBox(width: 12),
-              Expanded(child: _photoSlot('After', _afterPhoto, () => _pickPhoto(false))),
+              const Icon(Icons.info_outline, size: 18, color: Color(0xFF006A61)),
+              const SizedBox(width: 8),
+              Text('What happens next?', style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Resident Amit Sharma receives an instant prompt to inspect work and release the remaining ₹390 balance directly from their phone. No cash collection or paper invoicing needed.',
+            style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF006A61), height: 1.5),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.shield_outlined, size: 14, color: Color(0xFF006A61)),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  'Escrow releases automatically upon resident approval.',
+                  style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61), height: 1.4),
+                ),
+              ),
             ],
           ),
         ],
@@ -138,214 +661,61 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
     );
   }
 
-  Widget _photoSlot(String label, XFile? photo, VoidCallback onTap) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
-        const SizedBox(height: 6),
-        GestureDetector(
-          onTap: onTap,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: photo != null
-                ? Stack(
-                    children: [
-                      Image.file(File(photo.path), height: 110, width: double.infinity, fit: BoxFit.cover),
-                      Positioned(
-                        top: 4, right: 4,
-                        child: GestureDetector(
-                          onTap: () => setState(() { if (label == 'Before') _beforePhoto = null; else _afterPhoto = null; }),
-                          child: Container(
-                            padding: const EdgeInsets.all(4),
-                            decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                            child: const Icon(Icons.close, size: 14, color: Colors.red),
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
-                : Container(
-                    height: 110, width: double.infinity,
-                    decoration: BoxDecoration(color: const Color(0xFFF3F4F6), borderRadius: BorderRadius.circular(8), border: Border.all(color: const Color(0xFFD1D5DB), style: BorderStyle.solid)),
-                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      const Icon(Icons.add_photo_alternate_outlined, color: Color(0xFF9CA3AF), size: 28),
-                      const SizedBox(height: 4),
-                      Text('Tap to upload', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF9CA3AF))),
-                    ]),
-                  ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Future<void> _pickPhoto(bool isBefore) async {
-    final result = await showModalBottomSheet<ImageSource>(
-      context: context,
-      builder: (_) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(leading: const Icon(Icons.camera_alt_outlined), title: const Text('Take Photo'), onTap: () => Navigator.pop(context, ImageSource.camera)),
-          ListTile(leading: const Icon(Icons.photo_library_outlined), title: const Text('Choose from Gallery'), onTap: () => Navigator.pop(context, ImageSource.gallery)),
-        ]),
-      ),
-    );
-    if (result != null) {
-      final img = await _picker.pickImage(source: result);
-      if (img != null) setState(() { if (isBefore) _beforePhoto = img; else _afterPhoto = img; });
-    }
-  }
-
-  Widget _buildWorkSummaryCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFFE5E7EB))),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Work Summary', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
-          const SizedBox(height: 8),
-          Text('Describe the work you did (visible to customer in invoice).', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF9CA3AF))),
-          const SizedBox(height: 10),
-          TextField(
-            controller: _workSummaryController,
-            maxLines: 4,
-            style: GoogleFonts.inter(fontSize: 13),
-            decoration: InputDecoration(
-              contentPadding: const EdgeInsets.all(12),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
-              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFF4B2183))),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEarningsSummaryCard() {
+  Widget _buildBottomDock() {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F3FF),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFDDD6FE)),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFF2F4F6)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Your Earnings Summary', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B2183))),
-          const Divider(height: 16, color: Color(0xFFDDD6FE)),
-          _earningRow('Visiting / Inspection', '₹100', paid: true),
-          const SizedBox(height: 8),
-          _earningRow('Service (from customer payment)', '₹550', paid: false),
-          const Divider(height: 16, color: Color(0xFFDDD6FE)),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('Total', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF4B2183))),
-            Text('₹650', style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.w800, color: const Color(0xFF4B2183))),
-          ]),
-        ],
-      ),
-    );
-  }
-
-  Widget _earningRow(String label, String value, {required bool paid}) {
-    return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      Expanded(child: Text(label, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563)))),
-      if (paid) Row(children: [
-        const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 12),
-        const SizedBox(width: 4),
-        Text(value, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF16A34A))),
-      ]) else
-        Text(value, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF9CA3AF))),
-    ]);
-  }
-
-  Widget _buildConfirmCheckbox() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Checkbox(
-          value: _confirmed,
-          onChanged: (v) => setState(() => _confirmed = v ?? false),
-          activeColor: const Color(0xFF4B2183),
-        ),
-        Expanded(
-          child: GestureDetector(
-            onTap: () => setState(() => _confirmed = !_confirmed),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 14),
-              child: Text('I confirm that the work is completed as per the approved estimate and the customer is satisfied.', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF374151), height: 1.4)),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildFooter(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-      decoration: const BoxDecoration(color: Colors.white, border: Border(top: BorderSide(color: Color(0xFFE5E7EB)))),
       child: SafeArea(
-        child: SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            onPressed: _confirmed
-                ? () => showDialog(
-                    context: context,
-                    builder: (_) => AlertDialog(
-                      title: const Text('Work Submitted!'),
-                      content: const Text('The customer has been notified. The final bill of ₹550 has been sent to them for payment.'),
-                      actions: [
-                        ElevatedButton(
-                          onPressed: () {
-                            Navigator.pop(context);
-                            Navigator.of(context).popUntil((route) => route.isFirst);
-                          },
-                          style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF4B2183)),
-                          child: const Text('Back to Home', style: TextStyle(color: Colors.white)),
-                        ),
-                      ],
-                    ),
-                  )
-                : () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please confirm the work is complete first.'))),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _confirmed ? const Color(0xFF16A34A) : const Color(0xFF9CA3AF),
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-            ),
-            child: Text('Submit & Notify Customer', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBottomNav(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      decoration: const BoxDecoration(color: Colors.white, border: Border(top: BorderSide(color: Color(0xFFE5E7EB)))),
-      child: SafeArea(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            _navItem(Icons.home_outlined, 'Home', false),
-            _navItem(Icons.calendar_today_outlined, 'Jobs', true),
-            Container(padding: const EdgeInsets.all(14), decoration: const BoxDecoration(color: Color(0xFF4B2183), shape: BoxShape.circle), child: const Icon(Icons.mic, color: Colors.white, size: 24)),
-            _navItem(Icons.location_on_outlined, 'Tracking', false),
-            _navItem(Icons.person_outline, 'Profile', false),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const WorkerJobSuccessScreen(),
+                    ),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF500088),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text('Submit Completed Job', style: _appText(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
+                    const SizedBox(width: 8),
+                    const Icon(Icons.arrow_forward, size: 18, color: Colors.white),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            RichText(
+              textAlign: TextAlign.center,
+              text: TextSpan(
+                style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)),
+                children: [
+                  const TextSpan(text: 'Notifies customer '),
+                  TextSpan(text: 'Amit Sharma', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  const TextSpan(text: ' to inspect & release escrow.'),
+                ],
+              ),
+            ),
           ],
         ),
       ),
     );
-  }
-
-  Widget _navItem(IconData icon, String label, bool active) {
-    return Column(mainAxisSize: MainAxisSize.min, children: [
-      Icon(icon, color: active ? const Color(0xFF4B2183) : const Color(0xFF9CA3AF), size: 22),
-      const SizedBox(height: 4),
-      Text(label, style: GoogleFonts.inter(fontSize: 10, color: active ? const Color(0xFF4B2183) : const Color(0xFF9CA3AF), fontWeight: active ? FontWeight.w600 : FontWeight.w400)),
-    ]);
   }
 }

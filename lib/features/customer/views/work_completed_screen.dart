@@ -329,7 +329,7 @@ class WorkCompletedScreen extends StatelessWidget {
 
   Widget _buildStatusBar() {
     final steps = ['Req Sent', 'Worker Arrived', 'Work Complete', 'Final Bill', 'Invoice'];
-    final doneUpTo = 2; // 0-indexed
+    const doneUpTo = 2; // 0-indexed
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

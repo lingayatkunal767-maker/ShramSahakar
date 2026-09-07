@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'manual_final_payment_screen.dart'; // Or redirect to home after payment
+// Or redirect to home after payment
 
 class ManualConfirmVisitScreen extends StatefulWidget {
   final Map<String, dynamic> worker;

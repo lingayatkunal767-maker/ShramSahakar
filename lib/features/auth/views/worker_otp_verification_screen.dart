@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:go_router/go_router.dart';
 
 class WorkerOtpVerificationScreen extends StatefulWidget {
   final String mobileNumber;
@@ -261,27 +262,32 @@ class _WorkerOtpVerificationScreenState extends State<WorkerOtpVerificationScree
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFF3E8FF),
-                                borderRadius: BorderRadius.circular(8),
+                        Expanded(
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFF3E8FF),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: const Icon(Icons.phone_iphone_outlined, color: purpleColor, size: 20),
                               ),
-                              child: const Icon(Icons.phone_iphone_outlined, color: purpleColor, size: 20),
-                            ),
-                            const SizedBox(width: 12),
-                            Text(
-                              '+91 ••••••3210',
-                              style: GoogleFonts.inter(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: const Color(0xFF111827),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  '+91 ••••••3210',
+                                  style: GoogleFonts.inter(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    color: const Color(0xFF111827),
+                                  ),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
+                        const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
@@ -318,12 +324,14 @@ class _WorkerOtpVerificationScreenState extends State<WorkerOtpVerificationScree
                       children: [
                         const Icon(Icons.verified_user_outlined, color: greenColor, size: 16),
                         const SizedBox(width: 8),
-                        Text(
-                          'Satara Labour Co-op (SOC-45821)',
-                          style: GoogleFonts.inter(
-                            fontSize: 12,
-                            color: const Color(0xFF4B5563),
-                            fontWeight: FontWeight.w500,
+                        Expanded(
+                          child: Text(
+                            'Satara Labour Co-op (SOC-45821)',
+                            style: GoogleFonts.inter(
+                              fontSize: 12,
+                              color: const Color(0xFF4B5563),
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
                       ],
@@ -425,7 +433,7 @@ class _WorkerOtpVerificationScreenState extends State<WorkerOtpVerificationScree
               // Continue Button
               ElevatedButton(
                 onPressed: () {
-                  // Final verification -> Dashboard
+                  context.go('/worker-account-created');
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: purpleColor,
@@ -512,12 +520,15 @@ class _WorkerOtpVerificationScreenState extends State<WorkerOtpVerificationScree
                     children: [
                       const Icon(Icons.support_agent_outlined, color: greenColor, size: 18),
                       const SizedBox(width: 6),
-                      Text(
-                        'Need help? Contact your Cooperative Society',
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: greenColor,
+                      Flexible(
+                        child: Text(
+                          'Need help? Contact your Cooperative Society',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.inter(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: greenColor,
+                          ),
                         ),
                       ),
                     ],

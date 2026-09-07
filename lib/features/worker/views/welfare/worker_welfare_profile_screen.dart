@@ -1,0 +1,239 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class WorkerWelfareProfileScreen extends StatelessWidget {
+  const WorkerWelfareProfileScreen({super.key});
+
+  static const Color primaryPurple = Color(0xFF5B1FA8);
+  static const Color bgGray = Color(0xFFF9FAFB);
+  static const Color textDark = Color(0xFF191C1E);
+  static const Color textGray = Color(0xFF6B7280);
+  static const Color cardShadow = Color(0x0A000000);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: bgGray,
+      appBar: AppBar(
+        backgroundColor: bgGray,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: textDark),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: Text(
+          'Welfare',
+          style: GoogleFonts.inter(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: textDark,
+          ),
+        ),
+        centerTitle: false,
+      ),
+      body: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            // Profile Header
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: const [BoxShadow(color: cardShadow, blurRadius: 8, offset: Offset(0, 2))],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: primaryPurple,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: const Icon(Icons.person_outline_rounded, color: Colors.white, size: 32),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Worker Welfare Profile',
+                          style: GoogleFonts.inter(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: textDark,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Your registered details',
+                          style: GoogleFonts.inter(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: textGray,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            
+            // Details List
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: const [BoxShadow(color: cardShadow, blurRadius: 8, offset: Offset(0, 2))],
+              ),
+              child: Column(
+                children: [
+                  _buildDetailRow('Name', 'Ramesh Kumar'),
+                  const Divider(color: Color(0xFFF3F4F6), height: 1),
+                  _buildDetailRow('Member ID', 'LCW202500123'),
+                  const Divider(color: Color(0xFFF3F4F6), height: 1),
+                  _buildDetailRow('Cooperative', 'Delhi Trades Co-op'),
+                  const Divider(color: Color(0xFFF3F4F6), height: 1),
+                  _buildDetailRow('Registration Date', '12 Jan 2025'),
+                  const Divider(color: Color(0xFFF3F4F6), height: 1),
+                  _buildDetailRow('Contact Number', '+91 98765 43210'),
+                  const Divider(color: Color(0xFFF3F4F6), height: 1),
+                  _buildDetailRow('Address', 'Greenwood Heights, Flat 402,\nDelhi - 110042'),
+                  const Divider(color: Color(0xFFF3F4F6), height: 1),
+                  // Update Profile Button
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.edit_outlined, color: primaryPurple, size: 20),
+                        const SizedBox(width: 12),
+                        Text(
+                          'Update Profile',
+                          style: GoogleFonts.inter(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: textDark,
+                          ),
+                        ),
+                        const Spacer(),
+                        const Icon(Icons.chevron_right_rounded, color: textGray, size: 20),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+
+            // Need Help
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF1DBFF),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.headset_mic_rounded, color: primaryPurple, size: 24),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Need Help?',
+                              style: GoogleFonts.inter(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: textDark,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'For any welfare related queries, contact your cooperative office.',
+                              style: GoogleFonts.inter(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: const Color(0xFF4C4452),
+                                height: 1.4,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  GestureDetector(
+                    onTap: () {
+                      // Call action
+                    },
+                    child: Row(
+                      children: [
+                        const Icon(Icons.call_rounded, color: primaryPurple, size: 18),
+                        const SizedBox(width: 8),
+                        Text(
+                          'Call Support',
+                          style: GoogleFonts.inter(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: primaryPurple,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDetailRow(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 2,
+            child: Text(
+              label,
+              style: GoogleFonts.inter(
+                fontSize: 13,
+                fontWeight: FontWeight.w400,
+                color: textGray,
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: Text(
+              value,
+              style: GoogleFonts.inter(
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+                color: textDark,
+                height: 1.4,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

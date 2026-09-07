@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'manual_confirm_visit_screen.dart';
 import '../../worker/views/worker_service_request_screen.dart';
 
 class ManualRequestSentScreen extends StatefulWidget {
@@ -351,7 +350,7 @@ class _ManualRequestSentScreenState extends State<ManualRequestSentScreen> {
           Switch(
             value: _notifyMe,
             onChanged: (val) => setState(() => _notifyMe = val),
-            activeColor: Colors.white,
+            activeThumbColor: Colors.white,
             activeTrackColor: const Color(0xFF0F172A),
           ),
         ],

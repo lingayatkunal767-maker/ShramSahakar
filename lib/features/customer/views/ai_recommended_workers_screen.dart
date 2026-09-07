@@ -246,7 +246,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
             border: Border.all(color: const Color(0xFF22C55E), width: 1.5), // Green border for Best Match
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: Colors.black.withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -386,7 +386,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
             border: Border.all(color: const Color(0xFFD1D5DB)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: Colors.black.withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),

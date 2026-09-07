@@ -233,7 +233,7 @@ class _EmergencySelectPaymentScreenState extends State<EmergencySelectPaymentScr
         border: Border.all(color: const Color(0xFFE5E7EB)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -578,7 +578,7 @@ class _EmergencySelectPaymentScreenState extends State<EmergencySelectPaymentScr
             width: isSelected ? 2 : 1,
           ),
           boxShadow: isSelected
-              ? [BoxShadow(color: const Color(0xFF4C1D95).withOpacity(0.05), blurRadius: 4, offset: const Offset(0, 2))]
+              ? [BoxShadow(color: const Color(0xFF4C1D95).withValues(alpha: 0.05), blurRadius: 4, offset: const Offset(0, 2))]
               : null,
         ),
         child: Row(
