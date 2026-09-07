@@ -32,9 +32,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       backgroundColor: bgGray,
       body: _currentIndex == 4
           ? const WorkerProfileScreen()
-          : _currentIndex == 2
-              ? const WorkerEarningsScreen()
-              : SafeArea(
+          : SafeArea(
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 child: Padding(
@@ -924,7 +922,13 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   Widget _buildNavItem(int index, IconData icon, String label) {
     final isSelected = _currentIndex == index;
     return GestureDetector(
-      onTap: () => setState(() => _currentIndex = index),
+      onTap: () {
+        if (index == 2) {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerEarningsScreen()));
+        } else {
+          setState(() => _currentIndex = index);
+        }
+      },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
