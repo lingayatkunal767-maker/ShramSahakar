@@ -22,8 +22,8 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
   File? _image;
   final ImagePicker _picker = ImagePicker();
 
-  String _selectedDate = 'Today';
-  String _selectedTime = '6:00 PM';
+  final String _selectedDate = 'Today';
+  final String _selectedTime = '6:00 PM';
 
   @override
   void dispose() {
@@ -291,7 +291,7 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
         border: Border(top: BorderSide(color: Colors.grey.shade200)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             offset: const Offset(0, -4),
             blurRadius: 10,
           ),
