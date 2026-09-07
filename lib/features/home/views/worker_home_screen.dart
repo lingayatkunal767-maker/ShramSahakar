@@ -6,6 +6,7 @@ import '../../worker/views/worker_enroute_screen.dart';
 import '../../worker/views/worker_emergency_request_screen.dart';
 import '../../worker/views/worker_earnings_screen.dart';
 import '../../profile/views/worker_profile_screen.dart';
+import '../../worker/views/welfare/worker_welfare_screen.dart';
 
 class WorkerHomeScreen extends StatefulWidget {
   const WorkerHomeScreen({super.key});
@@ -32,7 +33,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       backgroundColor: bgGray,
       body: _currentIndex == 4
           ? const WorkerProfileScreen()
-          : SafeArea(
+          : _currentIndex == 3
+              ? WorkerWelfareScreen(
+                  onBack: () => setState(() => _currentIndex = 0),
+                )
+              : SafeArea(
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 child: Padding(
