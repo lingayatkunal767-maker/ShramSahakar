@@ -1,0 +1,361 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../widgets/job_request_card.dart';
+import '../widgets/active_job_card.dart';
+import 'worker_service_request_screen.dart';
+import 'worker_reschedule_screen.dart';
+import 'worker_job_details_screen.dart';
+
+class WorkerJobsScreen extends StatefulWidget {
+  const WorkerJobsScreen({super.key});
+
+  @override
+  State<WorkerJobsScreen> createState() => _WorkerJobsScreenState();
+}
+
+class _WorkerJobsScreenState extends State<WorkerJobsScreen> {
+  static const Color primaryPurple = Color(0xFF5B1FA8);
+  static const Color bgGray = Color(0xFFF4F6F9);
+
+  void _acceptJob(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Job Accepted', style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
+        content: Text(
+          'Waiting for the customer to pay ₹100 visiting charges to confirm the booking.',
+          style: GoogleFonts.inter(),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text('OK', style: GoogleFonts.inter(color: primaryPurple, fontWeight: FontWeight.w700)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _rescheduleJob(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const WorkerRescheduleScreen()),
+    );
+  }
+
+  void _viewDetails(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const WorkerServiceRequestScreen(
+          worker: {
+            'name': 'Amit Sharma',
+            'rating': 4.9,
+            'color': Color(0xFF5B1FA8),
+            'initials': 'AS',
+          },
+          scheduledDate: 'Today',
+          scheduledTime: '10:45 AM',
+          problem: 'Pipe leak repair & inspection.',
+        ),
+      ),
+    );
+  }
+
+  void _viewActiveJobDetails(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const WorkerJobDetailsScreen()),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 3,
+      child: SafeArea(
+        child: Column(
+          children: [
+            // Custom App Bar Area
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              color: bgGray,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Jobs',
+                    style: GoogleFonts.inter(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF191C1E),
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.search_rounded, color: Color(0xFF191C1E)),
+                        onPressed: () {},
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.filter_list_rounded, color: Color(0xFF191C1E)),
+                        onPressed: () {},
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            
+            // Tab Bar
+            Container(
+              color: bgGray,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(999),
+                  boxShadow: const [BoxShadow(color: Color(0x0A000000), blurRadius: 4, offset: Offset(0, 2))],
+                ),
+                child: TabBar(
+                  indicator: BoxDecoration(
+                    color: primaryPurple,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  labelColor: Colors.white,
+                  unselectedLabelColor: const Color(0xFF6B7280),
+                  labelStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700),
+                  unselectedLabelStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600),
+                  dividerColor: Colors.transparent,
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  tabs: const [
+                    Tab(text: 'Upcoming'),
+                    Tab(text: 'Active'),
+                    Tab(text: 'Completed'),
+                  ],
+                ),
+              ),
+            ),
+            
+            const SizedBox(height: 16),
+            
+            // Tab Views
+            Expanded(
+              child: TabBarView(
+                children: [
+                  _buildUpcomingTab(),
+                  _buildActiveTab(),
+                  _buildCompletedTab(),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUpcomingTab() {
+    return Container(
+      color: bgGray,
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          // Banner
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF1DBFF),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.assignment_ind_rounded, color: primaryPurple, size: 20),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'New job requests from customers',
+                        style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF2D0050)),
+                      ),
+                      Text(
+                        'Check the details, accept the job and get started!',
+                        style: GoogleFonts.inter(fontSize: 10, color: const Color(0xFF4C4452)),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right_rounded, color: primaryPurple, size: 18),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Job Requests (3)',
+                style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+              ),
+              Row(
+                children: [
+                  Text(
+                    'Sort by: Latest',
+                    style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)),
+                  ),
+                  const Icon(Icons.keyboard_arrow_down_rounded, size: 14, color: Color(0xFF6B7280)),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          
+          JobRequestCard(
+            isUrgent: true,
+            timeText: 'Today · 10:45 AM',
+            serviceIcon: Icons.plumbing_rounded,
+            iconColor: primaryPurple,
+            iconBgColor: const Color(0xFFF1DBFF),
+            serviceName: 'Plumbing Service',
+            serviceDesc: 'Pipe Leak Repair & Inspection',
+            priceRange: '₹450 - ₹800',
+            location: 'Greenwood Heights, Flat 402',
+            distance: '4 km',
+            customerName: 'Amit Sharma',
+            rating: 4.9,
+            totalJobs: 32,
+            duration: '2 hrs',
+            flexibility: 'Flexible',
+            onAccept: () => _acceptJob(context),
+            onReschedule: () => _rescheduleJob(context),
+            onViewDetails: () => _viewDetails(context),
+          ),
+          
+          JobRequestCard(
+            isUrgent: false,
+            timeText: 'Today · 09:20 AM',
+            serviceIcon: Icons.electrical_services_rounded,
+            iconColor: const Color(0xFF0284C7),
+            iconBgColor: const Color(0xFFE0F2FE),
+            serviceName: 'Electrical Service',
+            serviceDesc: 'Fan Installation & Wiring',
+            priceRange: '₹350 - ₹600',
+            location: 'Sunrise Apartments, Block B',
+            distance: '1 km',
+            customerName: 'Priya Sharma',
+            rating: 4.7,
+            totalJobs: 18,
+            duration: '2.5 hrs',
+            flexibility: 'Flexible',
+            onAccept: () => _acceptJob(context),
+            onReschedule: () => _rescheduleJob(context),
+            onViewDetails: () => _viewDetails(context),
+          ),
+          
+          JobRequestCard(
+            isUrgent: false,
+            timeText: 'Today · 08:15 AM',
+            serviceIcon: Icons.cleaning_services_rounded,
+            iconColor: const Color(0xFF059669),
+            iconBgColor: const Color(0xFFD1FAE5),
+            serviceName: 'Cleaning Service',
+            serviceDesc: 'Home Deep Cleaning',
+            priceRange: '₹400 - ₹750',
+            location: 'Hillside Apartments, Block C',
+            distance: '8 km',
+            customerName: 'Neha Gupta',
+            rating: 4.8,
+            totalJobs: 27,
+            duration: '3 hrs',
+            flexibility: 'Flexible',
+            onAccept: () => _acceptJob(context),
+            onReschedule: () => _rescheduleJob(context),
+            onViewDetails: () => _viewDetails(context),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActiveTab() {
+    return Container(
+      color: bgGray,
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Active Jobs (2)',
+                style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+              ),
+              Row(
+                children: [
+                  Text(
+                    'Sort by: Nearest first',
+                    style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)),
+                  ),
+                  const Icon(Icons.keyboard_arrow_down_rounded, size: 14, color: Color(0xFF6B7280)),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          ActiveJobCard(
+            status: 'In Progress',
+            startedTime: '09:15 AM',
+            serviceIcon: Icons.plumbing_rounded,
+            serviceName: 'Plumbing Service',
+            serviceDesc: 'Pipe Leak Repair & Inspection',
+            address: 'Greenwood Heights, Flat 402',
+            distance: '2.4 km',
+            customerName: 'Amit Sharma',
+            rating: 4.9,
+            totalJobs: 32,
+            startTime: '09:00 AM',
+            endTime: '12:00 PM',
+            timeElapsed: '02:15:32',
+            customerNote: 'Customer requested to fix the water leakage in kitchen sink. Please bring necessary tools and materials.',
+            workDetailsPreview: 'pipe leak repair, inspection, testing',
+            onViewDetails: () => _viewActiveJobDetails(context),
+            onMap: () {},
+            onCall: () {},
+            onChat: () {},
+          ),
+          ActiveJobCard(
+            status: 'In Progress',
+            startedTime: '10:20 AM',
+            serviceIcon: Icons.electrical_services_rounded,
+            serviceName: 'Electrical Service',
+            serviceDesc: 'Fan Installation & Wiring',
+            address: 'Sunrise Apartments, Block B',
+            distance: '1 km',
+            customerName: 'Priya Sharma',
+            rating: 4.7,
+            totalJobs: 18,
+            startTime: '10:00 AM',
+            endTime: '01:00 PM',
+            timeElapsed: '01:04:12',
+            customerNote: 'Please use good quality material and ensure proper fitting. Customer is available at home.',
+            workDetailsPreview: 'Fan installation (2), switch board fixing',
+            onViewDetails: () => _viewActiveJobDetails(context),
+            onMap: () {},
+            onCall: () {},
+            onChat: () {},
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCompletedTab() {
+    return Center(
+      child: Text('Completed Jobs - To be implemented', style: GoogleFonts.inter(color: const Color(0xFF6B7280))),
+    );
+  }
+}

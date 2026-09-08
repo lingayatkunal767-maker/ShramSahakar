@@ -5,6 +5,7 @@ import '../../worker/views/worker_service_request_screen.dart';
 import '../../worker/views/worker_enroute_screen.dart';
 import '../../worker/views/worker_emergency_request_screen.dart';
 import '../../worker/views/worker_earnings_screen.dart';
+import '../../worker/views/worker_jobs_screen.dart';
 import '../../profile/views/worker_profile_screen.dart';
 import '../../worker/views/welfare/worker_welfare_screen.dart';
 
@@ -37,7 +38,9 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               ? WorkerWelfareScreen(
                   onBack: () => setState(() => _currentIndex = 0),
                 )
-              : SafeArea(
+              : _currentIndex == 1
+                  ? const WorkerJobsScreen()
+                  : SafeArea(
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 child: Padding(
