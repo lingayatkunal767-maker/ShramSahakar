@@ -3,9 +3,11 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../widgets/job_request_card.dart';
 import '../widgets/active_job_card.dart';
+import '../widgets/completed_job_card.dart';
 import 'worker_service_request_screen.dart';
 import 'worker_reschedule_screen.dart';
 import 'worker_job_details_screen.dart';
+import 'worker_completed_job_details_screen.dart';
 
 class WorkerJobsScreen extends StatefulWidget {
   const WorkerJobsScreen({super.key});
@@ -67,6 +69,13 @@ class _WorkerJobsScreenState extends State<WorkerJobsScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const WorkerJobDetailsScreen()),
+    );
+  }
+
+  void _viewCompletedJobDetails(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const WorkerCompletedJobDetailsScreen()),
     );
   }
 
@@ -354,8 +363,89 @@ class _WorkerJobsScreenState extends State<WorkerJobsScreen> {
   }
 
   Widget _buildCompletedTab() {
-    return Center(
-      child: Text('Completed Jobs - To be implemented', style: GoogleFonts.inter(color: const Color(0xFF6B7280))),
+    return Container(
+      color: bgGray,
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Completed Jobs (12)',
+                style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+              ),
+              Row(
+                children: [
+                  Text(
+                    'Sort by: Latest',
+                    style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)),
+                  ),
+                  const Icon(Icons.keyboard_arrow_down_rounded, size: 14, color: Color(0xFF6B7280)),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          CompletedJobCard(
+            dateText: '12 Sep 2025 • 04:30 PM',
+            serviceIcon: Icons.plumbing_rounded,
+            serviceName: 'Plumbing Service',
+            serviceDesc: 'Pipe Leak Repair & Inspection',
+            finalPrice: '₹600',
+            address: 'Greenwood Heights, Flat 402',
+            distance: '2.4 km',
+            customerName: 'Amit Sharma',
+            rating: 4.9,
+            totalJobs: 32,
+            totalTime: '2.5 hrs',
+            materialsCost: '₹150',
+            serviceCharge: '₹450',
+            paymentReceivedText: '₹600',
+            paymentMethodText: 'Paid via UPI - 12 Sep 2025, 06:10 PM',
+            onViewDetails: () => _viewCompletedJobDetails(context),
+            onMap: () {},
+          ),
+          CompletedJobCard(
+            dateText: '10 Sep 2025 • 11:20 AM',
+            serviceIcon: Icons.electrical_services_rounded,
+            serviceName: 'Electrical Service',
+            serviceDesc: 'Fan Installation & Wiring',
+            finalPrice: '₹750',
+            address: 'Sunrise Apartments, Block B',
+            distance: '1 km',
+            customerName: 'Priya Sharma',
+            rating: 4.7,
+            totalJobs: 18,
+            totalTime: '3 hrs',
+            materialsCost: '₹200',
+            serviceCharge: '₹550',
+            paymentReceivedText: '₹750',
+            paymentMethodText: 'Paid via UPI - 10 Sep 2025, 01:45 PM',
+            onViewDetails: () => _viewCompletedJobDetails(context),
+            onMap: () {},
+          ),
+          CompletedJobCard(
+            dateText: '08 Sep 2025 • 09:10 AM',
+            serviceIcon: Icons.cleaning_services_rounded,
+            serviceName: 'Cleaning Service',
+            serviceDesc: 'Home Deep Cleaning',
+            finalPrice: '₹550',
+            address: 'Hillside Apartments, Block C',
+            distance: '5.8 km',
+            customerName: 'Neha Gupta',
+            rating: 4.8,
+            totalJobs: 27,
+            totalTime: '4 hrs',
+            materialsCost: '₹50',
+            serviceCharge: '₹500',
+            paymentReceivedText: '₹550',
+            paymentMethodText: 'Paid via Cash - 08 Sep 2025, 01:30 PM',
+            onViewDetails: () => _viewCompletedJobDetails(context),
+            onMap: () {},
+          ),
+        ],
+      ),
     );
   }
 }
