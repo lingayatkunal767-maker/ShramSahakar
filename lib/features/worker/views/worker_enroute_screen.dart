@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_arrived_screen.dart'; // Just keeping the import in case we navigate
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerEnrouteScreen extends StatelessWidget {
   const WorkerEnrouteScreen({super.key});
@@ -23,6 +25,16 @@ class WorkerEnrouteScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -82,7 +94,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                   children: [
                     Flexible(
                       child: Text(
-                        'On The Way',
+                        languageProvider.strings.onTheWay,
                         style: _appText(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -458,7 +470,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Plumbing Service',
+                        languageProvider.strings.plumbingService,
                         style: _appText(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -786,7 +798,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Message Customer',
+                      languageProvider.strings.messageCustomer,
                       style: _appText(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -795,7 +807,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'In-app chat',
+                      languageProvider.strings.messageCustomerInApp,
                       style: _appText(
                         fontSize: 10,
                         fontWeight: FontWeight.w400,
@@ -827,7 +839,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Call Customer',
+                      languageProvider.strings.callCustomer,
                       style: _appText(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -836,7 +848,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Masked Co-op Line',
+                      languageProvider.strings.maskedLine,
                       style: _appText(
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
@@ -914,15 +926,15 @@ class WorkerEnrouteScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildTimelineStep(title: 'Accepted', state: 'done'),
+              _buildTimelineStep(title: languageProvider.strings.statusAccepted, state: 'done'),
               _buildTimelineLine(active: true),
               _buildTimelineStep(title: '₹100 Paid', state: 'done'),
               _buildTimelineLine(active: true),
-              _buildTimelineStep(title: 'On Route', state: 'current'),
+              _buildTimelineStep(title: languageProvider.strings.statusOnRoute, state: 'current'),
               _buildTimelineLine(active: false),
-              _buildTimelineStep(title: 'Arrived', state: 'pending', num: '4'),
+              _buildTimelineStep(title: languageProvider.strings.arrivedStatus, state: 'pending', num: '4'),
               _buildTimelineLine(active: false),
-              _buildTimelineStep(title: 'Inspect', state: 'pending', num: '5'),
+              _buildTimelineStep(title: languageProvider.strings.inspect, state: 'pending', num: '5'),
             ],
           ),
           const SizedBox(height: 24),
@@ -939,7 +951,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Next step: Safety inspection & on-site transparent rate estimate after arrival.',
+                    languageProvider.strings.nextStepEnroute,
                     style: _appText(
                       fontSize: 11,
                       fontWeight: FontWeight.w500,

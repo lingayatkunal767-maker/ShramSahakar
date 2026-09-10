@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_active_service_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerEstimateApprovalScreen extends StatefulWidget {
   const WorkerEstimateApprovalScreen({super.key});
@@ -32,6 +34,16 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -93,7 +105,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Estimate Approval',
+                  languageProvider.strings.estimateApproval,
                   style: GoogleFonts.ptSerif(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
                 ),
                 const SizedBox(height: 2),
@@ -163,7 +175,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(color: const Color(0xFFF1DBFF), borderRadius: BorderRadius.circular(12)),
                 child: Text(
-                  'Pending Decision',
+                  languageProvider.strings.pendingDecision,
                   style: _appText(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF2D0050)),
                 ),
               ),
@@ -174,19 +186,19 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                _buildStepperItem('Request', done: true),
+                _buildStepperItem(languageProvider.strings.request, done: true),
                 _buildStepperDivider(done: true),
                 _buildStepperItem('₹100 Paid', done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('On Way', done: true),
+                _buildStepperItem(languageProvider.strings.onWayStatus, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Arrived', done: true),
+                _buildStepperItem(languageProvider.strings.arrivedStatus, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Inspect', done: true),
+                _buildStepperItem(languageProvider.strings.inspect, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Est.', active: true),
+                _buildStepperItem(languageProvider.strings.est, active: true),
                 _buildStepperDivider(),
-                _buildStepperItem('Work', pending: true),
+                _buildStepperItem(languageProvider.strings.work, pending: true),
               ],
             ),
           ),
@@ -288,13 +300,13 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                       decoration: BoxDecoration(color: const Color(0xFFF1DBFF), borderRadius: BorderRadius.circular(12)),
                       child: Text(
-                        'Pending Customer Review',
+                        languageProvider.strings.pendingCustomerReview,
                         style: _appText(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF2D0050)),
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Waiting for Customer Approval',
+                      languageProvider.strings.waitingForApproval,
                       style: GoogleFonts.ptSerif(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
                     ),
                   ],
@@ -394,7 +406,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
             runSpacing: 8,
             children: [
               Text(
-                'Customer Decision Flow',
+                languageProvider.strings.customerDecisionFlow,
                 style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
               ),
               const SizedBox(width: 8),
@@ -404,7 +416,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                   Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFF500088), shape: BoxShape.circle)),
                   const SizedBox(width: 6),
                   Text(
-                    'Awaiting response',
+                    languageProvider.strings.awaitingResponse,
                     style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF500088)),
                   ),
                 ],
@@ -433,7 +445,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('If Approved', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+                      Text(languageProvider.strings.ifApproved, style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
                       const SizedBox(height: 4),
                       RichText(
                         text: TextSpan(
@@ -511,7 +523,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
                         const Icon(Icons.plumbing, size: 16, color: Color(0xFF500088)),
                         const SizedBox(width: 8),
                         Text(
-                          'Plumbing Service',
+                          languageProvider.strings.plumbingService,
                           style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                         ),
                       ],
@@ -561,7 +573,7 @@ class _WorkerEstimateApprovalScreenState extends State<WorkerEstimateApprovalScr
             ),
           ),
           const SizedBox(height: 16),
-          _buildCostRow('Labour Charges', 'Standard Overhaul & Tap Cartridge Assembly', '₹250.00'),
+          _buildCostRow(languageProvider.strings.laborCharges, 'Standard Overhaul & Tap Cartridge Assembly', '₹250.00'),
           const SizedBox(height: 12),
           _buildCostRow('Materials & Spares', 'Ceramic disc cartridge, silicone washers (x2), PTFE tape', '₹240.00', tag: '3 items'),
           const SizedBox(height: 16),

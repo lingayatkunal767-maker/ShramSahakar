@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerJobDetailsScreen extends StatelessWidget {
   const WorkerJobDetailsScreen({super.key});
@@ -12,15 +14,15 @@ class WorkerJobDetailsScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Job Completed', style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
-        content: Text('You have successfully marked this job as completed.', style: GoogleFonts.inter()),
+        title: Text(languageProvider.strings.jobCompleted, style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
+        content: Text(languageProvider.strings.youHaveSuccessfully, style: GoogleFonts.inter()),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               Navigator.pop(context);
             },
-            child: Text('Done', style: GoogleFonts.inter(color: primaryPurple, fontWeight: FontWeight.w700)),
+            child: Text(languageProvider.strings.done, style: GoogleFonts.inter(color: primaryPurple, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -29,6 +31,16 @@ class WorkerJobDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: bgGray,
       appBar: AppBar(
@@ -36,7 +48,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
         elevation: 0,
         iconTheme: const IconThemeData(color: Color(0xFF191C1E)),
         title: Text(
-          'Job Details',
+          languageProvider.strings.jobDetails,
           style: GoogleFonts.inter(
             color: const Color(0xFF191C1E),
             fontSize: 18,
@@ -76,7 +88,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                               const Icon(Icons.check_circle_rounded, color: greenText, size: 12),
                               const SizedBox(width: 6),
                               Text(
-                                'In Progress',
+                                languageProvider.strings.inProgress,
                                 style: GoogleFonts.inter(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
@@ -105,10 +117,10 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                           width: 46,
                           height: 46,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE0F2FE),
+                            color: const Color(0xFFF1DBFF),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: const Icon(Icons.electrical_services_rounded, color: Color(0xFF0284C7), size: 22),
+                          child: const Icon(Icons.plumbing_rounded, color: Color(0xFF5B1FA8), size: 22),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -116,12 +128,12 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Electrical Service',
+                                languageProvider.strings.plumbingService,
                                 style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                'Fan Installation & Wiring',
+                                'Pipe Leak Repair & Inspection',
                                 style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280), fontWeight: FontWeight.w400),
                               ),
                             ],
@@ -160,7 +172,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                           ),
                           icon: const Icon(Icons.directions_outlined, size: 16),
-                          label: Text('View Map', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700)),
+                          label: Text(languageProvider.strings.viewMap, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700)),
                         ),
                       ],
                     ),
@@ -187,7 +199,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                                 style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                               ),
                               Text(
-                                'Customer',
+                                languageProvider.strings.customer,
                                 style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)),
                               ),
                               Row(
@@ -237,7 +249,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
               
               // Job Schedule
               Text(
-                'Job Schedule',
+                languageProvider.strings.jobSchedule,
                 style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
               ),
               const SizedBox(height: 12),
@@ -252,8 +264,8 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: _buildScheduleItem(Icons.calendar_today_outlined, 'Start Time', '10:00 AM')),
-                        Expanded(child: _buildScheduleItem(Icons.access_time_outlined, 'End Time', '01:00 PM')),
+                        Expanded(child: _buildScheduleItem(Icons.calendar_today_outlined, languageProvider.strings.startTime, '10:00 AM')),
+                        Expanded(child: _buildScheduleItem(Icons.access_time_outlined, languageProvider.strings.endTime, '01:00 PM')),
                       ],
                     ),
                     const SizedBox(height: 16),
@@ -265,8 +277,8 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          Expanded(child: _buildScheduleItem(Icons.timer_outlined, 'Time Elapsed', '01:04:12', valueColor: primaryPurple)),
-                          Expanded(child: _buildScheduleItem(Icons.hourglass_empty_rounded, 'Estimated Duration', '3 hrs')),
+                          Expanded(child: _buildScheduleItem(Icons.timer_outlined, languageProvider.strings.timeElapsedLabel, '01:04:12', valueColor: primaryPurple)),
+                          Expanded(child: _buildScheduleItem(Icons.hourglass_empty_rounded, languageProvider.strings.estimatedDuration, '3 hrs')),
                         ],
                       ),
                     ),
@@ -281,7 +293,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                   const Icon(Icons.assignment_outlined, color: primaryPurple, size: 20),
                   const SizedBox(width: 8),
                   Text(
-                    'Work Details',
+                    languageProvider.strings.workDetails,
                     style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                   ),
                 ],
@@ -313,7 +325,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                   const Icon(Icons.sticky_note_2_outlined, color: primaryPurple, size: 20),
                   const SizedBox(width: 8),
                   Text(
-                    'Customer Notes',
+                    languageProvider.strings.customerNotes,
                     style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                   ),
                 ],
@@ -350,7 +362,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Contact Customer',
+                            languageProvider.strings.contactCustomer,
                             style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)),
                           ),
                           Text(
@@ -368,7 +380,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
                       icon: const Icon(Icons.call_outlined, size: 16),
-                      label: Text('Call', style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
+                      label: Text(languageProvider.strings.call, style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
                     ),
                   ],
                 ),
@@ -392,11 +404,11 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Need Help?',
+                            languageProvider.strings.needHelp,
                             style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                           ),
                           Text(
-                            'Facing any issue? Contact your coordinator.',
+                            languageProvider.strings.contactCoordinator,
                             style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)),
                           ),
                         ],
@@ -406,7 +418,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                       onPressed: () {},
                       style: TextButton.styleFrom(foregroundColor: primaryPurple),
                       icon: const Icon(Icons.headset_mic_rounded, size: 16),
-                      label: Text('Call Support', style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
+                      label: Text(languageProvider.strings.callSupport, style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
                     ),
                   ],
                 ),

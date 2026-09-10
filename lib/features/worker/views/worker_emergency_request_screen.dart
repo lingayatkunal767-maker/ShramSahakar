@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerEmergencyRequestScreen extends StatefulWidget {
   const WorkerEmergencyRequestScreen({super.key});
@@ -136,6 +138,16 @@ class _WorkerEmergencyRequestScreenState
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       body: SafeArea(
@@ -168,7 +180,7 @@ class _WorkerEmergencyRequestScreenState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Emergency Request',
+                          languageProvider.strings.emergencyRequest,
                           style: GoogleFonts.inter(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
@@ -288,7 +300,7 @@ class _WorkerEmergencyRequestScreenState
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Emergency Request',
+                      languageProvider.strings.emergencyRequest,
                       style: GoogleFonts.inter(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
@@ -417,7 +429,7 @@ class _WorkerEmergencyRequestScreenState
                       ],
                     ),
                     Text(
-                      'Customer',
+                      languageProvider.strings.customer,
                       style: GoogleFonts.inter(
                           fontSize: 12, color: const Color(0xFF64748B)),
                     ),
@@ -463,7 +475,7 @@ class _WorkerEmergencyRequestScreenState
             icon: Icons.location_on_rounded,
             iconColor: const Color(0xFF7E22CE),
             iconBg: const Color(0xFFF3E8FF),
-            label: 'Address',
+            label: languageProvider.strings.address,
             value:
                 'Greenwood Heights, Flat 402,\nSector 12, Mumbai - 400012',
           ),
@@ -720,7 +732,7 @@ class _WorkerEmergencyRequestScreenState
             icon: Icons.phone_rounded,
             iconBg: const Color(0xFFDCFCE7),
             iconColor: const Color(0xFF059669),
-            label: 'Call Customer',
+            label: languageProvider.strings.callCustomer,
             sub: '+91 98765 43210',
             onTap: () {},
           ),
@@ -731,7 +743,7 @@ class _WorkerEmergencyRequestScreenState
             icon: Icons.chat_bubble_outline_rounded,
             iconBg: const Color(0xFFF3E8FF),
             iconColor: const Color(0xFF7E22CE),
-            label: 'Message Customer',
+            label: languageProvider.strings.messageCustomer,
             sub: 'Quick message',
             onTap: () {},
           ),
@@ -795,7 +807,7 @@ class _WorkerEmergencyRequestScreenState
 
   // ── Important Notes ───────────────────────────────────────────────────────
   Widget _buildImportantNotes() {
-    const notes = [
+    final notes = [
       (
         Icons.warning_amber_rounded,
         Color(0xFFF59E0B),
@@ -807,15 +819,15 @@ class _WorkerEmergencyRequestScreenState
         Icons.health_and_safety_outlined,
         Color(0xFF059669),
         Color(0xFFECFDF5),
-        'Safety First',
-        'Assess hazards before entering the site. Do not rush into dangerous conditions.',
+        languageProvider.strings.safetyFirst,
+        languageProvider.strings.safetyFirstDesc,
       ),
       (
         Icons.info_outline,
         Color(0xFF2563EB),
         Color(0xFFEFF6FF),
-        'Document the job',
-        'Take before & after photos. This protects you in case of disputes.',
+        languageProvider.strings.documentJob,
+        languageProvider.strings.documentJobDesc,
       ),
     ];
 
@@ -823,7 +835,7 @@ class _WorkerEmergencyRequestScreenState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'BEFORE YOU GO',
+          languageProvider.strings.beforeYouGo,
           style: GoogleFonts.inter(
               fontSize: 12,
               fontWeight: FontWeight.w700,
@@ -908,7 +920,7 @@ class _WorkerEmergencyRequestScreenState
                         color: Color(0xFFBA1A1A), size: 20),
                     const SizedBox(width: 8),
                     Text(
-                      'Decline',
+                      languageProvider.strings.decline,
                       style: GoogleFonts.inter(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
@@ -943,7 +955,7 @@ class _WorkerEmergencyRequestScreenState
                         color: Colors.white, size: 20),
                     const SizedBox(width: 8),
                     Text(
-                      'Accept',
+                      languageProvider.strings.accept,
                       style: GoogleFonts.inter(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,

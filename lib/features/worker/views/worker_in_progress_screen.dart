@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_estimate_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerInProgressScreen extends StatefulWidget {
   const WorkerInProgressScreen({super.key});
@@ -31,6 +33,16 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -92,7 +104,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Inspection Details',
+                  languageProvider.strings.inspectionDetails,
                   style: _appText(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -173,7 +185,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'JOB TIMELINE',
+                languageProvider.strings.jobTimeline,
                 style: _appText(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -327,7 +339,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                       runSpacing: 4,
                       children: [
                         Text(
-                          'Plumbing Service',
+                          languageProvider.strings.plumbingService,
                           style: _appText(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -370,7 +382,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                             const Icon(Icons.verified, size: 12, color: Color(0xFF006A61)),
                             const SizedBox(width: 2),
                             Text(
-                              'Verified Member',
+                              languageProvider.strings.verifiedMember,
                               style: _appText(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
@@ -461,7 +473,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(
-              'What did you find?',
+              languageProvider.strings.whatDidYouFind,
               style: _appText(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -469,7 +481,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
               ),
             ),
             Text(
-              'Diagnostic Fault Log',
+              languageProvider.strings.diagnosticLog,
               style: _appText(
                 fontSize: 10,
                 fontWeight: FontWeight.w500,
@@ -572,7 +584,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(
-              'Required Work',
+              languageProvider.strings.requiredWork,
               style: _appText(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -580,7 +592,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
               ),
             ),
             Text(
-              'Select all that apply',
+              languageProvider.strings.selectAllApply,
               style: _appText(
                 fontSize: 10,
                 fontWeight: FontWeight.w500,
@@ -594,11 +606,11 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            _buildWorkChip('Repair', selected: true),
-            _buildWorkChip('Replacement', selected: true),
-            _buildWorkChip('Installation', selected: false, icon: Icons.add),
-            _buildWorkChip('Maintenance', selected: false, icon: Icons.add),
-            _buildWorkChip('Other', selected: false, icon: Icons.more_horiz),
+            _buildWorkChip(languageProvider.strings.repair, selected: true),
+            _buildWorkChip(languageProvider.strings.replacement, selected: true),
+            _buildWorkChip(languageProvider.strings.installation, selected: false, icon: Icons.add),
+            _buildWorkChip(languageProvider.strings.maintenance, selected: false, icon: Icons.add),
+            _buildWorkChip(languageProvider.strings.other, selected: false, icon: Icons.more_horiz),
           ],
         ),
       ],
@@ -639,7 +651,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Materials & Tools Required',
+          languageProvider.strings.materialsTools,
           style: _appText(
             fontSize: 16,
             fontWeight: FontWeight.w700,

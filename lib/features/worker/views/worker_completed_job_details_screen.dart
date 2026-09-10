@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerCompletedJobDetailsScreen extends StatelessWidget {
   const WorkerCompletedJobDetailsScreen({super.key});
@@ -132,6 +134,16 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: bgGray,
       appBar: AppBar(
@@ -185,7 +197,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                               const Icon(Icons.check_circle_rounded, color: greenText, size: 12),
                               const SizedBox(width: 6),
                               Text(
-                                'Completed',
+                                languageProvider.strings.completed,
                                 style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: greenText),
                               ),
                             ],
@@ -215,7 +227,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Plumbing Service',
+                                languageProvider.strings.plumbingService,
                                 style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                               ),
                               const SizedBox(height: 2),

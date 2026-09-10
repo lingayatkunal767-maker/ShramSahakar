@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerDeclineRequestScreen extends StatefulWidget {
   final Map<String, dynamic> worker;
@@ -40,6 +42,16 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -134,7 +146,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
-                              'SERVICES',
+                              languageProvider.strings.services,
                               style: _appText(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,
@@ -158,7 +170,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Decline Request',
+                        languageProvider.strings.declineRequest,
                         style: _appText(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
@@ -333,10 +345,10 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
       {'title': "I'm not available", 'subtitle': 'Personal'},
       {'title': 'Schedule conflict', 'subtitle': 'Timing'},
       {'title': 'Too far away', 'subtitle': '>8 km'},
-      {'title': 'Outside my working hours', 'subtitle': 'Shift'},
+      {'title': 'Outside my working hours', 'subtitle': languageProvider.strings.shift},
       {'title': 'Not my skill', 'subtitle': 'Trade scope'},
       {'title': 'Already assigned to another job', 'subtitle': 'Booked'},
-      {'title': 'Other', 'subtitle': 'Custom'},
+      {'title': languageProvider.strings.other, 'subtitle': 'Custom'},
     ];
 
     return Container(
@@ -594,7 +606,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                       ),
                     ),
                     const SizedBox(height: 6),
-                    _buildDropdown(_selectedDate, ['Today', 'Tomorrow', 'Day after tomorrow'], (v) {
+                    _buildDropdown(_selectedDate, [languageProvider.strings.today, 'Tomorrow', 'Day after tomorrow'], (v) {
                       if (v != null) setState(() => _selectedDate = v);
                     }),
                   ],

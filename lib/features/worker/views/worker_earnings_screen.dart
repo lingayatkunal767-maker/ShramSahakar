@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'worker_transaction_details_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerEarningsScreen extends StatefulWidget {
   const WorkerEarningsScreen({super.key});
@@ -33,6 +35,16 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: bgGray,
       appBar: AppBar(
@@ -44,7 +56,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Earnings',
+          languageProvider.strings.navEarnings,
           style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -102,7 +114,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                 Row(
                   children: [
                     Text(
-                      'SERVICES',
+                      languageProvider.strings.services,
                       style: GoogleFonts.inter(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
@@ -130,7 +142,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                   ],
                 ),
                 Text(
-                  'Society Member Co-op',
+                  languageProvider.strings.societyMember,
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     color: const Color(0xFF6B7280),
@@ -202,7 +214,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Earnings',
+              languageProvider.strings.navEarnings,
               style: GoogleFonts.inter(
                 fontSize: 26,
                 fontWeight: FontWeight.w800,
@@ -268,10 +280,10 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
         labelStyle: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600),
         unselectedLabelStyle: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w500),
         dividerColor: Colors.transparent,
-        tabs: const [
-          Tab(text: 'Today'),
-          Tab(text: 'This Week'),
-          Tab(text: 'This Month'),
+        tabs: [
+          Tab(text: languageProvider.strings.today),
+          Tab(text: languageProvider.strings.thisWeek),
+          Tab(text: languageProvider.strings.thisMonth),
         ],
       ),
     );
@@ -289,7 +301,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           const SizedBox(height: 16),
           _buildNextPayoutCard(),
           const SizedBox(height: 24),
-          _buildSectionHeader('Earnings Breakdown', onViewAll: () {}),
+          _buildSectionHeader(languageProvider.strings.earningsBreakdown, onViewAll: () {}),
           const SizedBox(height: 12),
           _buildEarningsBreakdown(),
           const SizedBox(height: 24),
@@ -413,11 +425,11 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildStatItem('Completed Jobs', '2'),
+              _buildStatItem(languageProvider.strings.completedJobs, '2'),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
               _buildStatItem('Active Hours', '4h 20m'),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
-              _buildStatItem('Avg. Per Job', '₹825'),
+              _buildStatItem(languageProvider.strings.avgPerJob, '₹825'),
             ],
           ),
         ],
@@ -549,14 +561,14 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
         children: [
           _buildBreakdownRow(
             icon: Icons.person_outline_rounded,
-            title: 'Labour Earnings',
+            title: languageProvider.strings.labourEarnings,
             subtitle: '2 verified visits @ ₹600 each',
             amount: '₹1,200',
           ),
           const Divider(color: Color(0xFFF2F4F6), height: 1, indent: 56),
           _buildBreakdownRow(
             icon: Icons.access_time_rounded,
-            title: 'Visiting / Inspection Charges',
+            title: languageProvider.strings.visitingInspectionCharges,
             subtitle: '2 visits @ ₹150 each',
             amount: '₹300',
           ),
@@ -681,11 +693,11 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
       children: [
         _buildJobCard(
           icon: Icons.plumbing_rounded,
-          title: 'Plumbing Service',
+          title: languageProvider.strings.plumbingService,
           date: '20 May 2025 · 10:30 AM',
           location: 'Greenwood Heights, Flat 402',
           amount: '₹750',
-          status: 'Completed',
+          status: languageProvider.strings.completed,
           onTap: () {
             Navigator.push(
               context,
@@ -700,7 +712,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           date: '18 May 2025 · 02:15 PM',
           location: 'Sector 12, Mumbai',
           amount: '₹900',
-          status: 'Completed',
+          status: languageProvider.strings.completed,
           onTap: () {
             Navigator.push(
               context,
@@ -824,7 +836,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
         children: [
           _buildThisWeekEarningsCard(),
           const SizedBox(height: 24),
-          _buildSectionHeader('Earnings Breakdown', onViewAll: () {}),
+          _buildSectionHeader(languageProvider.strings.earningsBreakdown, onViewAll: () {}),
           const SizedBox(height: 12),
           _buildThisWeekEarningsBreakdown(),
           const SizedBox(height: 16),
@@ -924,11 +936,11 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildStatItem('Completed Jobs', '6'),
+              _buildStatItem(languageProvider.strings.completedJobs, '6'),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
               _buildStatItem('Active Hours', '14h 20m'),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
-              _buildStatItem('Avg. Per Job', '₹1,408'),
+              _buildStatItem(languageProvider.strings.avgPerJob, '₹1,408'),
             ],
           ),
           const SizedBox(height: 24),
@@ -1106,14 +1118,14 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
         children: [
           _buildBreakdownRow(
             icon: Icons.person_outline_rounded,
-            title: 'Labour Earnings',
+            title: languageProvider.strings.labourEarnings,
             subtitle: '5 verified visits @ ₹1,120 each',
             amount: '₹5,600',
           ),
           const Divider(color: Color(0xFFF2F4F6), height: 1, indent: 56),
           _buildBreakdownRow(
             icon: Icons.access_time_rounded,
-            title: 'Visiting / Inspection Charges',
+            title: languageProvider.strings.visitingInspectionCharges,
             subtitle: '6 visits @ ₹200 each',
             amount: '₹1,200',
           ),
@@ -1314,11 +1326,11 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildStatItem('Completed Jobs', '22'),
+              _buildStatItem(languageProvider.strings.completedJobs, '22'),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
               _buildStatItem('Active Hours', '68h 30m'),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
-              _buildStatItem('Avg. Per Job', '₹839'),
+              _buildStatItem(languageProvider.strings.avgPerJob, '₹839'),
             ],
           ),
           const SizedBox(height: 24),
@@ -1471,14 +1483,14 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
         children: [
           _buildBreakdownRow(
             icon: Icons.person_outline_rounded,
-            title: 'Labour Earnings',
+            title: languageProvider.strings.labourEarnings,
             subtitle: '22 verified visits @ ₹680 each',
             amount: '₹14,950',
           ),
           const Divider(color: Color(0xFFF2F4F6), height: 1, indent: 56),
           _buildBreakdownRow(
             icon: Icons.access_time_rounded,
-            title: 'Visiting / Inspection Charges',
+            title: languageProvider.strings.visitingInspectionCharges,
             subtitle: '2 visits @ ₹150 each',
             amount: '₹2,400',
           ),

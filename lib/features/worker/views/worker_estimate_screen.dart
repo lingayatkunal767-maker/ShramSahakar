@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_estimate_approval_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerEstimateScreen extends StatefulWidget {
   const WorkerEstimateScreen({super.key});
@@ -30,6 +32,16 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -96,7 +108,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                   spacing: 8,
                   children: [
                     Text(
-                      'Service Estimate',
+                      languageProvider.strings.serviceEstimate,
                       style: GoogleFonts.ptSerif(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -110,7 +122,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        'DRAFT',
+                        languageProvider.strings.draft,
                         style: _appText(
                           fontSize: 9,
                           fontWeight: FontWeight.w700,
@@ -170,7 +182,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                         text: 'Stage 6 of 9 • ',
                         style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF6B21A8)),
                       ),
-                      const TextSpan(text: 'Estimate Prepared'),
+                      TextSpan(text: languageProvider.strings.estimatePrepared),
                     ],
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -193,7 +205,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      'Action Needed',
+                      languageProvider.strings.actionNeeded,
                       style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF0F766E)),
                     ),
                   ],
@@ -362,7 +374,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                       runSpacing: 4,
                       children: [
                         Text(
-                          'Plumbing Service',
+                          languageProvider.strings.plumbingService,
                           style: _appText(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -376,7 +388,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
-                            'Urgent',
+                            languageProvider.strings.urgent,
                             style: _appText(
                               fontSize: 9,
                               fontWeight: FontWeight.w700,
@@ -422,7 +434,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        'Verified Member',
+                        languageProvider.strings.verifiedMember,
                         style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)),
                       ),
                     ),
@@ -488,7 +500,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(
-              'Labour Cost',
+              languageProvider.strings.laborCost,
               style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
             ),
             Container(
@@ -498,7 +510,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
-                'Fixed Rate',
+                languageProvider.strings.fixedRate,
                 style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF4C4452)),
               ),
             ),
@@ -506,7 +518,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          'Standard cooperative task wage',
+          languageProvider.strings.standardTaskWage,
           style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF6B7280)),
         ),
         const SizedBox(height: 12),
@@ -575,7 +587,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                       const Icon(Icons.edit, size: 12, color: Color(0xFF6B21A8)),
                       const SizedBox(width: 4),
                       Text(
-                        'Edit',
+                        languageProvider.strings.edit,
                         style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF6B21A8)),
                       ),
                     ],
@@ -602,7 +614,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
               spacing: 8,
               children: [
                 Text(
-                  'Materials',
+                  languageProvider.strings.materials,
                   style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                 ),
                 Container(
@@ -833,7 +845,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Total Estimate',
+                  languageProvider.strings.totalEstimate,
                   style: GoogleFonts.ptSerif(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                 ),
                 const SizedBox(height: 4),
