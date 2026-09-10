@@ -20,52 +20,22 @@ class WelcomeView extends StatelessWidget {
         child: Column(
           children: [
             const Spacer(flex: 1),
-            // Logo Icon
-            // Logo Image
-            Image.asset(
-              'assets/images/app_logo.png',
-              height: 200, // Increased height to accommodate the text in the image
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) {
-                return Text(
-                  'Logo image missing\\n(assets/images/app_logo.png)',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.red),
-                );
-              },
-            ),
-            
             const Spacer(flex: 2),
-            
-            // Workers Illustration
-            Expanded(
-              flex: 12,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                child: Image.asset(
-                  'assets/images/coopserve_workers.jpg', // Placeholder for the actual image
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFF9FAFB),
-                        shape: BoxShape.circle,
-                      ),
-                      alignment: Alignment.center,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.image_outlined, size: 48, color: Colors.grey[400]),
-                          const SizedBox(height: 8),
-                          Text('Illustration Placeholder', style: GoogleFonts.inter(color: Colors.grey[500], fontSize: 12)),
-                        ],
-                      ),
-                    );
-                  },
-                ),
+            // New Logo
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40.0),
+              child: Image.asset(
+                'assets/images/shramsahakar_logo_new.png',
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Text(
+                    'Logo image missing',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.red),
+                  );
+                },
               ),
             ),
-            
             const Spacer(flex: 2),
             
             // Title Text

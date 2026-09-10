@@ -97,6 +97,13 @@ class _ManualRequestSentScreenState extends State<ManualRequestSentScreen> {
   }
 
   Widget _buildWorkerCard() {
+    final hasImage = widget.worker['image'] != null;
+    final avatarColor = widget.worker['color'] as Color? ?? const Color(0xFF4B2183);
+    final initials = widget.worker['initials'] as String? ?? (widget.worker['name'] as String? ?? 'W').substring(0, 1);
+    final subtitle = widget.worker['category'] as String?
+        ?? widget.worker['distance'] as String?
+        ?? 'Professional Worker';
+
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -108,8 +115,9 @@ class _ManualRequestSentScreenState extends State<ManualRequestSentScreen> {
         children: [
           CircleAvatar(
             radius: 22,
-            backgroundColor: widget.worker['color'] as Color,
-            child: Text(widget.worker['initials'] as String, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
+            backgroundColor: avatarColor,
+            backgroundImage: hasImage ? NetworkImage(widget.worker['image'] as String) : null,
+            child: hasImage ? null : Text(initials, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -120,17 +128,17 @@ class _ManualRequestSentScreenState extends State<ManualRequestSentScreen> {
                   children: [
                     Expanded(
                       child: Text(
-                        '${widget.worker['name']} (${widget.worker['category']})',
+                        widget.worker['name'] as String? ?? 'Worker',
                         style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827)),
                       ),
                     ),
                     const Icon(Icons.star, color: Color(0xFF16A34A), size: 14),
                     const SizedBox(width: 2),
-                    Text('${widget.worker['rating']}', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF16A34A))),
+                    Text('${widget.worker['rating'] ?? '4.8'}', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF16A34A))),
                   ],
                 ),
                 const SizedBox(height: 2),
-                Text(widget.worker['society'] as String, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                Text(subtitle, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
                 const SizedBox(height: 6),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

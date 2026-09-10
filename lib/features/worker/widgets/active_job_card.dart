@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
 
 class ActiveJobCard extends StatelessWidget {
   final String status;
@@ -219,7 +220,7 @@ class ActiveJobCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Customer',
+                      languageProvider.strings.customer,
                       style: GoogleFonts.inter(
                         fontSize: 11,
                         color: const Color(0xFF6B7280),
@@ -281,13 +282,13 @@ class ActiveJobCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _buildScheduleItem(Icons.calendar_today_outlined, 'Start Time', startTime),
+                child: _buildScheduleItem(Icons.calendar_today_outlined, languageProvider.strings.startTime, startTime),
               ),
               Expanded(
-                child: _buildScheduleItem(Icons.access_time_outlined, 'End Time', endTime),
+                child: _buildScheduleItem(Icons.access_time_outlined, languageProvider.strings.endTime, endTime),
               ),
               Expanded(
-                child: _buildScheduleItem(Icons.timer_outlined, 'Time Elapsed', timeElapsed, isGreen: true),
+                child: _buildScheduleItem(Icons.timer_outlined, languageProvider.strings.timeElapsedLabel, timeElapsed, isGreen: true),
               ),
             ],
           ),
@@ -367,7 +368,7 @@ class ActiveJobCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'View Job Details',
+                    languageProvider.strings.viewJobDetails,
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,

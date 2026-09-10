@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../l10n/language_provider.dart';
 import 'role_selection_screen.dart';
 
 class LanguageScreen extends StatefulWidget {
@@ -108,7 +109,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                   child: Column(
                     children: [
                       Image.asset(
-                        'assets/images/app_logo.png',
+                        'assets/images/shramsahakar_logo_new.png',
                         height: 100,
                         fit: BoxFit.contain,
                         errorBuilder: (context, error, stackTrace) {
@@ -251,6 +252,13 @@ class _LanguageScreenState extends State<LanguageScreen> {
                 // Continue Button
                 ElevatedButton(
                   onPressed: () {
+                    // Map display name to lang code and update the global provider
+                    final langCode = selectedLanguage == 'हिन्दी'
+                        ? 'hi'
+                        : selectedLanguage == 'मराठी'
+                            ? 'mr'
+                            : 'en';
+                    languageProvider.setLanguage(langCode);
                     Navigator.push(
                       context,
                       MaterialPageRoute(

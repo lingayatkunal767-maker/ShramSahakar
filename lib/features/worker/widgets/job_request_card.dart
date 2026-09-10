@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
 
 class JobRequestCard extends StatelessWidget {
   final bool isUrgent;
@@ -85,7 +86,7 @@ class JobRequestCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      isUrgent ? 'Urgent' : 'New',
+                      isUrgent ? languageProvider.strings.urgent : 'New',
                       style: GoogleFonts.inter(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
@@ -238,7 +239,7 @@ class JobRequestCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Customer',
+                      languageProvider.strings.customer,
                       style: GoogleFonts.inter(
                         fontSize: 11,
                         color: const Color(0xFF6B7280),
@@ -344,7 +345,7 @@ class JobRequestCard extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    'Reschedule',
+                    languageProvider.strings.reschedule,
                     style: GoogleFonts.inter(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
@@ -365,7 +366,7 @@ class JobRequestCard extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    'View Details',
+                    languageProvider.strings.viewDetails,
                     style: GoogleFonts.inter(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,

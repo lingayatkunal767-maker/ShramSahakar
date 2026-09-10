@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
 
 class WorkerEmergencyScreen extends StatefulWidget {
   const WorkerEmergencyScreen({super.key});
@@ -32,16 +33,17 @@ class _WorkerEmergencyScreenState extends State<WorkerEmergencyScreen> with Sing
   }
 
   void _triggerSos() {
+    final s = languageProvider.strings;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Row(
           children: [
             const Icon(Icons.warning_amber_rounded, color: Colors.white),
             const SizedBox(width: 8),
-            Text('EMERGENCY ALERT ACTIVATED!', style: GoogleFonts.inter(fontWeight: FontWeight.bold)),
+            Text(s.sosAlertSent, style: GoogleFonts.inter(fontWeight: FontWeight.bold)),
           ],
         ),
-        backgroundColor: const Color(0xFFFF0000), // Pure Red
+        backgroundColor: const Color(0xFFFF0000),
         duration: const Duration(seconds: 4),
         behavior: SnackBarBehavior.floating,
       ),
@@ -50,8 +52,18 @@ class _WorkerEmergencyScreenState extends State<WorkerEmergencyScreen> with Sing
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final s = languageProvider.strings;
+        return _buildPage(context, s);
+      },
+    );
+  }
+
+  Widget _buildPage(BuildContext context, s) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1E1E1E), // Dark background for contrast
+      backgroundColor: const Color(0xFF1E1E1E),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -60,7 +72,7 @@ class _WorkerEmergencyScreenState extends State<WorkerEmergencyScreen> with Sing
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Worker Safety & SOS',
+          s.workerSafety,
           style: GoogleFonts.inter(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         centerTitle: true,
@@ -70,7 +82,7 @@ class _WorkerEmergencyScreenState extends State<WorkerEmergencyScreen> with Sing
           children: [
             const SizedBox(height: 40),
             Text(
-              'TAP IN CASE OF EMERGENCY',
+              s.tapInEmergency,
               style: GoogleFonts.inter(
                 color: const Color(0xFFFF4444),
                 fontSize: 16,
@@ -141,7 +153,7 @@ class _WorkerEmergencyScreenState extends State<WorkerEmergencyScreen> with Sing
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Quick Emergency Contacts',
+                    s.quickEmergencyContacts,
                     style: GoogleFonts.inter(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -152,9 +164,9 @@ class _WorkerEmergencyScreenState extends State<WorkerEmergencyScreen> with Sing
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      _buildContactBtn(Icons.local_police_rounded, 'Police\n100', const Color(0xFF3B82F6)),
-                      _buildContactBtn(Icons.medical_services_rounded, 'Ambulance\n108', const Color(0xFFEF4444)),
-                      _buildContactBtn(Icons.shield_rounded, 'Community\nAlert', const Color(0xFFF59E0B)),
+                      _buildContactBtn(Icons.local_police_rounded, s.police, const Color(0xFF3B82F6)),
+                      _buildContactBtn(Icons.medical_services_rounded, s.ambulance, const Color(0xFFEF4444)),
+                      _buildContactBtn(Icons.shield_rounded, s.communityAlert, const Color(0xFFF59E0B)),
                     ],
                   ),
                   const SizedBox(height: 20),

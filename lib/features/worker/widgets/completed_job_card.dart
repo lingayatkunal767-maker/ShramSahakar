@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
 
 class CompletedJobCard extends StatelessWidget {
   final String dateText;
@@ -81,7 +82,7 @@ class CompletedJobCard extends StatelessWidget {
                     const Icon(Icons.check_circle_rounded, color: greenText, size: 12),
                     const SizedBox(width: 6),
                     Text(
-                      'Completed',
+                      languageProvider.strings.statusCompleted,
                       style: GoogleFonts.inter(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -204,7 +205,7 @@ class CompletedJobCard extends StatelessWidget {
                   ),
                 ),
                 icon: const Icon(Icons.directions_outlined, size: 16),
-                label: Text('View Map', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700)),
+                label: Text(languageProvider.strings.viewMap, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700)),
               ),
             ],
           ),
@@ -272,7 +273,7 @@ class CompletedJobCard extends StatelessWidget {
                 child: _buildBreakdownItem('Total Time', totalTime),
               ),
               Expanded(
-                child: _buildBreakdownItem('Materials', materialsCost),
+                child: _buildBreakdownItem(languageProvider.strings.materials, materialsCost),
               ),
               Expanded(
                 child: _buildBreakdownItem('Service Charge', serviceCharge),
@@ -300,7 +301,7 @@ class CompletedJobCard extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            'Payment Received',
+                            languageProvider.strings.paymentReceived,
                             style: GoogleFonts.inter(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -348,7 +349,7 @@ class CompletedJobCard extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'View Details',
+                languageProvider.strings.viewDetails,
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,

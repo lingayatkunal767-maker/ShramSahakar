@@ -108,6 +108,13 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
   }
 
   Widget _buildWorkerCard() {
+    final hasImage = widget.worker['image'] != null;
+    final avatarColor = widget.worker['color'] as Color? ?? const Color(0xFF4B2183);
+    final initials = widget.worker['initials'] as String? ?? (widget.worker['name'] as String? ?? 'W').substring(0, 1);
+    final subtitle = widget.worker['category'] as String?
+        ?? widget.worker['distance'] as String?
+        ?? 'Professional Worker';
+
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -119,17 +126,28 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
         children: [
           CircleAvatar(
             radius: 24,
-            backgroundColor: widget.worker['color'] as Color,
-            child: Text(widget.worker['initials'] as String, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
+            backgroundColor: avatarColor,
+            backgroundImage: hasImage ? NetworkImage(widget.worker['image'] as String) : null,
+            child: hasImage ? null : Text(initials, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.worker['name'] as String, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                Text(widget.worker['name'] as String? ?? 'Worker', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
                 const SizedBox(height: 4),
-                Text(widget.worker['category'] as String, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
+                Row(
+                  children: [
+                    if (widget.worker['rating'] != null) ...[
+                      const Icon(Icons.star_rounded, color: Color(0xFFF59E0B), size: 14),
+                      const SizedBox(width: 4),
+                      Text('${widget.worker['rating']}', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
+                      const SizedBox(width: 4),
+                    ],
+                    Text(subtitle, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
+                  ],
+                ),
               ],
             ),
           ),
@@ -238,6 +256,9 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
   }
 
   Widget _buildPricingCard() {
+    final visitCharge = widget.worker['visitCharge'] ?? '100';
+    final serviceCharge = widget.worker['serviceCharge'] ?? '400';
+
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -246,9 +267,9 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
       ),
       child: Column(
         children: [
-          _pricingRow('Visiting / Inspection', '₹${widget.worker['visitCharge']}'),
+          _pricingRow('Visiting / Inspection', '₹$visitCharge'),
           const Divider(height: 1, color: Color(0xFFE5E7EB)),
-          _pricingRow('Basic Labour', 'from ₹${widget.worker['serviceCharge']}'),
+          _pricingRow('Basic Labour', 'from ₹$serviceCharge'),
           const Divider(height: 1, color: Color(0xFFE5E7EB)),
           _pricingRow('Material', 'At cost'),
           Container(

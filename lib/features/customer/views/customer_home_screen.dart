@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'chat_screen.dart';
 import '../../customer/views/customer_my_bookings_screen.dart';
 import '../../customer/views/customer_profile_screen.dart';
 import '../../home/views/worker_home_screen.dart';
@@ -10,6 +11,7 @@ import 'ai_worker_matching_screen.dart';
 import 'booking_tracking_screen.dart';
 import '../../booking/views/work_purpose_screen.dart';
 import '../../booking/views/emergency_service_screen.dart';
+import 'select_service_screen.dart';
 
 class CustomerHomeScreen extends StatefulWidget {
   const CustomerHomeScreen({super.key});
@@ -90,7 +92,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 color: Colors.transparent,
                 child: InkWell(
                   onTap: () {
-                    debugPrint('Book a Service FAB clicked - waiting for workflow implementation');
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SelectServiceScreen(),
+                      ),
+                    );
                   },
                   borderRadius: BorderRadius.circular(30),
                   child: AnimatedContainer(
@@ -106,29 +113,35 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       ],
                     ),
                     child: ClipRect(
-                      child: OverflowBox(
-                        maxWidth: 200,
-                        alignment: Alignment.center,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            if (_isFabExpanded) ...[
-                              Text(
-                                'Book a Service',
-                                style: GoogleFonts.inter(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        physics: const NeverScrollableScrollPhysics(),
+                        child: Container(
+                          width: _isFabExpanded ? 138 : 50, // 170 - 32 padding
+                          alignment: Alignment.center,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (_isFabExpanded) ...[
+                                Text(
+                                  'Book a Service',
+                                  style: GoogleFonts.inter(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                  ),
+                                  maxLines: 1,
                                 ),
+                                const SizedBox(width: 8),
+                              ],
+                              const Icon(
+                                Icons.event_note_rounded,
+                                color: Colors.white,
+                                size: 18,
                               ),
-                              const SizedBox(width: 8),
                             ],
-                            const Icon(
-                              Icons.event_note_rounded,
-                              color: Colors.white,
-                              size: 18,
-                            ),
-                          ],
+                          ),
                         ),
                       ),
                     ),
@@ -574,7 +587,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             children: [
               _actionIconBtn(Icons.phone_outlined),
               const SizedBox(width: 10),
-              _actionIconBtn(Icons.chat_bubble_outline_rounded),
+              _actionIconBtn(Icons.chat_bubble_outline_rounded, onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen(workerName: 'Ramesh Kumar')));
+              }),
             ],
           ),
         ],
@@ -583,15 +598,18 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     );
   }
 
-  Widget _actionIconBtn(IconData icon) {
-    return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-        borderRadius: BorderRadius.circular(8),
+  Widget _actionIconBtn(IconData icon, {VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(
+          border: Border.all(color: const Color(0xFFE5E7EB)),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(icon, color: const Color(0xFF4B5563), size: 18),
       ),
-      child: Icon(icon, color: const Color(0xFF4B5563), size: 18),
     );
   }
 

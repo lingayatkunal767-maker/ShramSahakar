@@ -22,12 +22,12 @@ class RoleSelectionScreen extends StatelessWidget {
             
             // Header Logo section
             Image.asset(
-              'assets/images/app_logo.png',
+              'assets/images/shramsahakar_logo_new.png',
               height: 160, // Increased height to accommodate the text in the image
               fit: BoxFit.contain,
               errorBuilder: (context, error, stackTrace) {
-                return Text(
-                  'Logo image missing\\n(assets/images/app_logo.png)',
+                return const Text(
+                  'Logo image missing',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.red),
                 );
