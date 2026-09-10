@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sih_app/features/worker/views/worker_job_success_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerCompleteScreen extends StatefulWidget {
   const WorkerCompleteScreen({super.key});
@@ -28,6 +30,16 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -103,7 +115,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        'In Progress',
+                        languageProvider.strings.inProgress,
                         style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF500088)),
                       ),
                     ),
@@ -136,13 +148,13 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildStep(label: 'Request', isCompleted: true, isLast: false),
+            _buildStep(label: languageProvider.strings.request, isCompleted: true, isLast: false),
             _buildStepLine(isCompleted: true),
-            _buildStep(label: 'Paid', isCompleted: true, isLast: false),
+            _buildStep(label: languageProvider.strings.paid, isCompleted: true, isLast: false),
             _buildStepLine(isCompleted: true),
             _buildStep(label: 'Inspection', isCompleted: true, isLast: false),
             _buildStepLine(isCompleted: true),
-            _buildStep(label: 'Repair', isCompleted: true, isLast: false),
+            _buildStep(label: languageProvider.strings.repair, isCompleted: true, isLast: false),
             _buildStepLine(isCompleted: true),
             _buildCurrentStep(label: 'Submit\nFinal'),
           ],
@@ -555,7 +567,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                 icon: Icons.check,
                 iconColor: Colors.white,
                 iconBgColor: const Color(0xFF006A61),
-                status: 'Done',
+                status: languageProvider.strings.done,
                 statusColor: const Color(0xFF006A61),
                 bgColor: const Color(0xFFF2F4F6),
               ),

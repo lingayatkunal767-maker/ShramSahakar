@@ -1,11 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class MembershipPaymentsScreen extends StatelessWidget {
   const MembershipPaymentsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     const Color primaryPurple = Color(0xFF7E22CE); // Deep purple
     const Color lightPurple = Color(0xFFF3E8FF);
     const Color greenColor = Color(0xFF059669);
@@ -56,7 +68,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'SERVICES WORKER GUILD',
+                          languageProvider.strings.servicesWorkerGuild,
                           style: GoogleFonts.inter(
                             color: primaryPurple,
                             fontSize: 10,
@@ -170,7 +182,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                     const Icon(Icons.check, color: greenColor, size: 14),
                                     const SizedBox(width: 4),
                                     Text(
-                                      'Paid',
+                                      languageProvider.strings.paid,
                                       style: GoogleFonts.inter(
                                         color: greenColor,
                                         fontSize: 13,
@@ -540,7 +552,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
           Row(
             children: [
               Text(
-                'Paid',
+                languageProvider.strings.paid,
                 style: GoogleFonts.inter(
                   color: greenColor,
                   fontSize: 14,

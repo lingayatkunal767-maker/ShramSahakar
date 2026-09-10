@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_in_progress_screen.dart'; // Ensure it compiles
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerArrivedScreen extends StatefulWidget {
   const WorkerArrivedScreen({super.key});
@@ -45,6 +47,16 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -393,7 +405,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                         runSpacing: 4,
                         children: [
                           Text(
-                            'Plumbing Service',
+                            languageProvider.strings.plumbingService,
                             style: _appText(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -558,11 +570,11 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
           const SizedBox(height: 20),
           Row(
             children: [
-              _buildSmallTimelineStep('Accepted'),
+              _buildSmallTimelineStep(languageProvider.strings.statusAccepted),
               _buildSmallTimelineLine(),
               _buildSmallTimelineStep('₹100 Paid'),
               _buildSmallTimelineLine(),
-              _buildSmallTimelineStep('On The Way'),
+              _buildSmallTimelineStep(languageProvider.strings.onTheWay),
             ],
           ),
           const SizedBox(height: 16),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_complete_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerActiveServiceScreen extends StatefulWidget {
   const WorkerActiveServiceScreen({super.key});
@@ -30,6 +32,16 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -98,7 +110,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                   ],
                 ),
                 const SizedBox(height: 2),
-                Text('Service In Progress', style: GoogleFonts.ptSerif(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+                Text(languageProvider.strings.serviceInProgress, style: GoogleFonts.ptSerif(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
               ],
             ),
           ),
@@ -164,21 +176,21 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                _buildStepperItem('Request', done: true),
+                _buildStepperItem(languageProvider.strings.request, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Paid', done: true),
+                _buildStepperItem(languageProvider.strings.paid, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('On Way', done: true),
+                _buildStepperItem(languageProvider.strings.onWayStatus, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Arrived', done: true),
+                _buildStepperItem(languageProvider.strings.arrivedStatus, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Inspect', done: true),
+                _buildStepperItem(languageProvider.strings.inspect, done: true),
                 _buildStepperDivider(done: true),
                 _buildStepperItem('Estm', done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Work', active: true),
+                _buildStepperItem(languageProvider.strings.work, active: true),
                 _buildStepperDivider(),
-                _buildStepperItem('Done', pending: true),
+                _buildStepperItem(languageProvider.strings.done, pending: true),
               ],
             ),
           ),
@@ -575,7 +587,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                           children: [
                             const Icon(Icons.check, size: 10, color: Color(0xFF006A61)),
                             const SizedBox(width: 4),
-                            Text('Before', style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
+                            Text(languageProvider.strings.before, style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
                           ],
                         ),
                       ),

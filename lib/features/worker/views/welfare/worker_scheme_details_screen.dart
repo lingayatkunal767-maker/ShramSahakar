@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../l10n/language_provider.dart';
+import '../../../../l10n/worker_strings.dart';
 
 class WorkerSchemeDetailsScreen extends StatelessWidget {
   const WorkerSchemeDetailsScreen({super.key});
@@ -32,7 +34,7 @@ class WorkerSchemeDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                'Application Request Sent',
+                languageProvider.strings.applicationRequestSent,
                 style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: textDark),
                 textAlign: TextAlign.center,
               ),
@@ -56,7 +58,7 @@ class WorkerSchemeDetailsScreen extends StatelessWidget {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   child: Text(
-                    'Got it',
+                    languageProvider.strings.gotIt,
                     style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white),
                   ),
                 ),
@@ -70,6 +72,16 @@ class WorkerSchemeDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -81,7 +93,7 @@ class WorkerSchemeDetailsScreen extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Scheme Details',
+          languageProvider.strings.schemeDetails,
           style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -118,7 +130,7 @@ class WorkerSchemeDetailsScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Ayushman Bharat Health Scheme',
+                                languageProvider.strings.ayushmanName,
                                 style: GoogleFonts.inter(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w700,
@@ -148,7 +160,7 @@ class WorkerSchemeDetailsScreen extends StatelessWidget {
                                     const Icon(Icons.verified_rounded, color: successGreen, size: 14),
                                     const SizedBox(width: 4),
                                     Text(
-                                      'Active',
+                                      languageProvider.strings.active,
                                       style: GoogleFonts.inter(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w600,
@@ -167,7 +179,7 @@ class WorkerSchemeDetailsScreen extends StatelessWidget {
                     
                     // Overview
                     Text(
-                      'Overview',
+                      languageProvider.strings.overview,
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -190,9 +202,9 @@ class WorkerSchemeDetailsScreen extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(child: _buildFeatureItem(Icons.security_rounded, 'Coverage', 'Up to ₹5,00,000')),
-                        Expanded(child: _buildFeatureItem(Icons.family_restroom_rounded, 'Family', 'All family members')),
-                        Expanded(child: _buildFeatureItem(Icons.local_hospital_rounded, 'Hospitals', 'Network hospitals')),
+                        Expanded(child: _buildFeatureItem(Icons.security_rounded, languageProvider.strings.coverage, 'Up to ₹5,00,000')),
+                        Expanded(child: _buildFeatureItem(Icons.family_restroom_rounded, languageProvider.strings.family, 'All family members')),
+                        Expanded(child: _buildFeatureItem(Icons.local_hospital_rounded, languageProvider.strings.hospitals, 'Network hospitals')),
                       ],
                     ),
                   ],
@@ -217,7 +229,7 @@ class WorkerSchemeDetailsScreen extends StatelessWidget {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   child: Text(
-                    'Apply Now',
+                    languageProvider.strings.applyNow,
                     style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white),
                   ),
                 ),

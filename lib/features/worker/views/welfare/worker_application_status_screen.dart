@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_documents_screen.dart';
+import '../../../../l10n/language_provider.dart';
+import '../../../../l10n/worker_strings.dart';
 
 class WorkerApplicationStatusScreen extends StatelessWidget {
   const WorkerApplicationStatusScreen({super.key});
@@ -14,6 +16,16 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -25,7 +37,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Application Status',
+          languageProvider.strings.applicationStatus,
           style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -62,7 +74,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Ayushman Bharat Health Scheme',
+                                languageProvider.strings.ayushmanName,
                                 style: GoogleFonts.inter(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w700,
@@ -130,12 +142,12 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
                       isLast: false,
                     ),
                     _buildTimelineItem(
-                      title: 'Under Review',
+                      title: languageProvider.strings.underReview,
                       date: '13 Aug 2025, 02:15 PM',
                       isLast: false,
                     ),
                     _buildTimelineItem(
-                      title: 'Approved',
+                      title: languageProvider.strings.approved,
                       date: '15 Aug 2025, 09:45 AM',
                       isLast: true,
                     ),
@@ -163,7 +175,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   child: Text(
-                    'View Details',
+                    languageProvider.strings.viewDetails,
                     style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: primaryPurple),
                   ),
                 ),

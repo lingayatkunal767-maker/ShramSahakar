@@ -2,12 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'membership_payments_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class MembershipScreen extends StatelessWidget {
   const MembershipScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     const Color primaryPurple = Color(0xFF6B21A8);
     const Color lightPurple = Color(0xFFF3E8FF);
     const Color greenColor = Color(0xFF10B981);
@@ -31,7 +43,7 @@ class MembershipScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Membership',
+                languageProvider.strings.membership,
                 style: GoogleFonts.inter(
                   color: const Color(0xFF0F172A),
                   fontSize: 18,
@@ -40,7 +52,7 @@ class MembershipScreen extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                'SERVICES WORKER GUILD',
+                languageProvider.strings.servicesWorkerGuild,
                 style: GoogleFonts.inter(
                   color: primaryPurple,
                   fontSize: 10,
@@ -316,7 +328,7 @@ class MembershipScreen extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 16),
-                        _buildDetailRow('Cooperative Society', 'Bandra Trades Co-op'),
+                        _buildDetailRow(languageProvider.strings.cooperativeSociety, 'Bandra Trades Co-op'),
                         const SizedBox(height: 16),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -345,7 +357,7 @@ class MembershipScreen extends StatelessWidget {
                                   ),
                                   const SizedBox(width: 6),
                                   Text(
-                                    'Active',
+                                    languageProvider.strings.activeMemberStatus,
                                     style: GoogleFonts.inter(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w700,
@@ -437,7 +449,7 @@ class MembershipScreen extends StatelessWidget {
                             const Icon(Icons.check, color: greenColor, size: 14),
                             const SizedBox(width: 4),
                             Text(
-                              'Paid',
+                              languageProvider.strings.paid,
                               style: GoogleFonts.inter(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../l10n/language_provider.dart';
+import '../../../../l10n/worker_strings.dart';
 
 class WorkerWelfareProfileScreen extends StatelessWidget {
   const WorkerWelfareProfileScreen({super.key});
@@ -12,6 +14,16 @@ class WorkerWelfareProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: bgGray,
       appBar: AppBar(
@@ -23,7 +35,7 @@ class WorkerWelfareProfileScreen extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Welfare',
+          languageProvider.strings.welfare,
           style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -70,7 +82,7 @@ class WorkerWelfareProfileScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Your registered details',
+                          languageProvider.strings.yourRegisteredDetails,
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
@@ -97,15 +109,15 @@ class WorkerWelfareProfileScreen extends StatelessWidget {
                 children: [
                   _buildDetailRow('Name', 'Ramesh Kumar'),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
-                  _buildDetailRow('Member ID', 'LCW202500123'),
+                  _buildDetailRow(languageProvider.strings.memberId, 'LCW202500123'),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
                   _buildDetailRow('Cooperative', 'Delhi Trades Co-op'),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
-                  _buildDetailRow('Registration Date', '12 Jan 2025'),
+                  _buildDetailRow(languageProvider.strings.registrationDate, '12 Jan 2025'),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
-                  _buildDetailRow('Contact Number', '+91 98765 43210'),
+                  _buildDetailRow(languageProvider.strings.contactNumber, '+91 98765 43210'),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
-                  _buildDetailRow('Address', 'Greenwood Heights, Flat 402,\nDelhi - 110042'),
+                  _buildDetailRow(languageProvider.strings.address, 'Greenwood Heights, Flat 402,\nDelhi - 110042'),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
                   // Update Profile Button
                   Padding(
@@ -152,7 +164,7 @@ class WorkerWelfareProfileScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Need Help?',
+                              languageProvider.strings.needHelp,
                               style: GoogleFonts.inter(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
@@ -161,7 +173,7 @@ class WorkerWelfareProfileScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'For any welfare related queries, contact your cooperative office.',
+                              languageProvider.strings.welfareQuery,
                               style: GoogleFonts.inter(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w400,
@@ -184,7 +196,7 @@ class WorkerWelfareProfileScreen extends StatelessWidget {
                         const Icon(Icons.call_rounded, color: primaryPurple, size: 18),
                         const SizedBox(width: 8),
                         Text(
-                          'Call Support',
+                          languageProvider.strings.callSupport,
                           style: GoogleFonts.inter(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,

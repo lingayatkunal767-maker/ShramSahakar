@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerRescheduleScreen extends StatefulWidget {
   const WorkerRescheduleScreen({super.key});
@@ -84,7 +86,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Request Sent Successfully!',
+              languageProvider.strings.requestSentSuccess,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
             ),
@@ -110,7 +112,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 elevation: 0,
               ),
-              child: Text('Done', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700)),
+              child: Text(languageProvider.strings.done, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700)),
             ),
           ),
         ],
@@ -120,6 +122,16 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     final String formattedDate = "${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}";
     final String formattedTime = _selectedTime.format(context);
 
@@ -130,7 +142,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: Color(0xFF191C1E)),
         title: Text(
-          'Reschedule Job',
+          languageProvider.strings.rescheduleJob,
           style: GoogleFonts.inter(color: const Color(0xFF191C1E), fontSize: 18, fontWeight: FontWeight.w700),
         ),
       ),
@@ -151,7 +163,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Proposed Date & Time',
+                      languageProvider.strings.proposedDateTime,
                       style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                     ),
                     const SizedBox(height: 16),
@@ -221,7 +233,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Reason for Rescheduling',
+                      languageProvider.strings.reasonForReschedule,
                       style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                     ),
                     const SizedBox(height: 12),
@@ -294,7 +306,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
               elevation: 0,
             ),
             child: Text(
-              'Send Reschedule Request',
+              languageProvider.strings.sendRescheduleRequest,
               style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700),
             ),
           ),

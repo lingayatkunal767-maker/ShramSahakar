@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../l10n/language_provider.dart';
+import '../../../../l10n/worker_strings.dart';
 
 class WorkerDocumentsScreen extends StatelessWidget {
   const WorkerDocumentsScreen({super.key});
@@ -12,6 +14,16 @@ class WorkerDocumentsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -23,7 +35,7 @@ class WorkerDocumentsScreen extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Documents',
+          languageProvider.strings.documents,
           style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w700,
