@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'estimate_review_screen.dart';
+import 'inspection_in_progress_screen.dart';
 
 class BookingTrackingScreen extends StatefulWidget {
   const BookingTrackingScreen({super.key});
@@ -61,9 +62,9 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
-                            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const EstimateReviewScreen())),
+                            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const InspectionInProgressScreen())),
                             style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF59E0B), foregroundColor: Colors.white),
-                            child: Text('Simulate: Worker Arrived & Sent Estimate', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
+                            child: Text('Simulate: Worker Arrived', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
                           ),
                         ),
                       ],
@@ -76,7 +77,6 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(context),
     );
   }
 

@@ -36,7 +36,6 @@ class ManualInvoiceScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(context),
     );
   }
 

@@ -60,7 +60,6 @@ class ServiceInProgressScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(context),
     );
   }
 

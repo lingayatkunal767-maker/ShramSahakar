@@ -46,7 +46,6 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
           _buildFooter(context),
         ],
       ),
-      bottomNavigationBar: _buildBottomNav(context),
     );
   }
 
@@ -116,7 +115,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
                     Row(children: [
                       const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 12),
                       const SizedBox(width: 4),
-                      Text('Verified Cooperative Worker', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF16A34A))),
+                      Expanded(child: Text('Verified Cooperative Worker', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF16A34A)))),
                     ]),
                   ],
                 ),

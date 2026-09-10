@@ -55,7 +55,6 @@ class WorkCompletedScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(context),
     );
   }
 

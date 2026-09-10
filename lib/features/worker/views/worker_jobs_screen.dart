@@ -81,10 +81,12 @@ class _WorkerJobsScreenState extends State<WorkerJobsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: 3,
-      child: SafeArea(
-        child: Column(
+    return Scaffold(
+      backgroundColor: bgGray,
+      body: DefaultTabController(
+        length: 3,
+        child: SafeArea(
+          child: Column(
           children: [
             // Custom App Bar Area
             Container(
@@ -93,13 +95,22 @@ class _WorkerJobsScreenState extends State<WorkerJobsScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Jobs',
-                    style: GoogleFonts.inter(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF191C1E),
-                    ),
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF191C1E)),
+                        onPressed: () => Navigator.pop(context),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        'Jobs',
+                        style: GoogleFonts.inter(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF191C1E),
+                        ),
+                      ),
+                    ],
                   ),
                   Row(
                     children: [
@@ -162,8 +173,9 @@ class _WorkerJobsScreenState extends State<WorkerJobsScreen> {
           ],
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildUpcomingTab() {
     return Container(

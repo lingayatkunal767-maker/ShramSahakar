@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../worker/views/worker_service_request_screen.dart';
+import 'manual_confirm_visit_screen.dart';
 
 class ManualRequestSentScreen extends StatefulWidget {
   final Map<String, dynamic> worker;
@@ -380,21 +381,20 @@ class _ManualRequestSentScreenState extends State<ManualRequestSentScreen> {
   Widget _buildDevSimulateButton(BuildContext context) {
     return TextButton.icon(
       onPressed: () {
-        // Go to Worker's view of the request
+        // Go to Customer's next step: Confirm Visit
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => WorkerServiceRequestScreen(
+            builder: (_) => ManualConfirmVisitScreen(
               worker: widget.worker,
               scheduledDate: widget.scheduledDate,
               scheduledTime: widget.scheduledTime,
-              problem: widget.problem,
             ),
           ),
         );
       },
-      icon: const Icon(Icons.developer_mode, size: 16, color: Colors.grey),
-      label: Text('Simulate Worker View ->', style: GoogleFonts.inter(fontSize: 12, color: Colors.grey, decoration: TextDecoration.underline)),
+      icon: const Icon(Icons.check_circle_outline, size: 16, color: Color(0xFF16A34A)),
+      label: Text('Simulate Worker Accepted ->', style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF16A34A), fontWeight: FontWeight.w600, decoration: TextDecoration.underline)),
     );
   }
 }

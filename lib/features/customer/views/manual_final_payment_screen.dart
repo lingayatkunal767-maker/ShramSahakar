@@ -283,7 +283,7 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
     return Row(children: [
       const Icon(Icons.lock_outline, size: 14, color: Color(0xFF16A34A)),
       const SizedBox(width: 6),
-      Text('Secure Payment · Your payment information is protected.', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+      Expanded(child: Text('Secure Payment · Your payment information is protected.', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)))),
     ]);
   }
 

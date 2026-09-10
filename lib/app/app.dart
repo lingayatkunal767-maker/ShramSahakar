@@ -8,7 +8,7 @@ class CooperativeGigApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Cooperative Gig Services Platform',
+      title: 'ShramSahakar',
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,

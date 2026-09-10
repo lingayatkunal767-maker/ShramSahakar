@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../customer/views/customer_my_bookings_screen.dart';
+import '../../customer/views/customer_profile_screen.dart';
+import '../../home/views/worker_home_screen.dart';
 import 'browse_services_screen.dart';
 import 'choose_worker_screen.dart';
 import 'ai_worker_matching_screen.dart';
+import 'booking_tracking_screen.dart';
 import '../../booking/views/work_purpose_screen.dart';
 import '../../booking/views/emergency_service_screen.dart';
 
@@ -29,7 +33,7 @@ class CustomerHomeScreen extends StatelessWidget {
               const SizedBox(height: 18),
               _buildFeatureCards(context),
               const SizedBox(height: 18),
-              _buildUpcomingBooking(),
+              _buildUpcomingBooking(context),
               const SizedBox(height: 18),
               _buildRecentBookings(),
               const SizedBox(height: 18),
@@ -173,17 +177,6 @@ class CustomerHomeScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 10),
-        Container(
-          width: 46,
-          height: 46,
-          decoration: BoxDecoration(
-            color: const Color(0xFF3812A6),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: const Icon(Icons.filter_list_rounded,
-              color: Colors.white, size: 20),
-        ),
       ],
     );
   }
@@ -315,13 +308,20 @@ class CustomerHomeScreen extends StatelessWidget {
   }
 
   // ─── Upcoming Booking card ───────────────────────────────────────────────
-  Widget _buildUpcomingBooking() {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFF3F4F6)),
+  Widget _buildUpcomingBooking(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const BookingTrackingScreen()),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0xFFF3F4F6)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -483,6 +483,7 @@ class CustomerHomeScreen extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 

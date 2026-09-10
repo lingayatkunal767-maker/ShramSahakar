@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'confirm_visit_screen.dart';
+
 class RequestSentScreen extends StatefulWidget {
   const RequestSentScreen({super.key});
 
@@ -404,6 +406,25 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
               ),
             ),
             child: Text('Cancel Request', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600)),
+          ),
+        ),
+        const SizedBox(height: 32),
+        TextButton.icon(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ConfirmVisitScreen()),
+            );
+          },
+          icon: const Icon(Icons.check_circle_outline, size: 16, color: Color(0xFF16A34A)),
+          label: Text(
+            'Simulate Worker Accepted ->',
+            style: GoogleFonts.inter(
+              fontSize: 14,
+              color: const Color(0xFF16A34A),
+              fontWeight: FontWeight.w600,
+              decoration: TextDecoration.underline,
+            ),
           ),
         ),
       ],

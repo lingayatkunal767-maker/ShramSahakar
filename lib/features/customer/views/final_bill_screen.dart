@@ -45,7 +45,6 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
           _buildFooter(context),
         ],
       ),
-      bottomNavigationBar: _buildBottomNav(context),
     );
   }
 

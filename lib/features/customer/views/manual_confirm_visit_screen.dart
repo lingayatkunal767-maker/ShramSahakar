@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'booking_tracking_screen.dart';
 
 // Or redirect to home after payment
 
@@ -365,8 +366,10 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
       child: ElevatedButton(
         onPressed: () {
           // Add your payment success navigation logic here.
-          // For now, we can pop back to home or a success dialog.
-          Navigator.popUntil(context, (route) => route.isFirst);
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const BookingTrackingScreen()),
+          );
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF3B0764),

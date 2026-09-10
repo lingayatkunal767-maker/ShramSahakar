@@ -107,30 +107,16 @@ class _LanguageScreenState extends State<LanguageScreen> {
                 Center(
                   child: Column(
                     children: [
-                      Container(
-                        width: 56,
-                        height: 56,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF9F5FF),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: const Center(
-                          child: Icon(
-                            Icons.handshake_rounded,
-                            size: 28,
-                            color: Color(0xFF461B83),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'COOPERATIVE SERVICE MARKETPLACE',
-                        style: GoogleFonts.inter(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.8,
-                          color: const Color(0xFF4B5563),
-                        ),
+                      Image.asset(
+                        'assets/images/app_logo.png',
+                        height: 100,
+                        fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Text(
+                            'Logo missing',
+                            style: TextStyle(color: Colors.red),
+                          );
+                        },
                       ),
                     ],
                   ),

@@ -61,7 +61,6 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
           _buildFooter(context),
         ],
       ),
-      bottomNavigationBar: _buildBottomNav(context),
     );
   }
 
