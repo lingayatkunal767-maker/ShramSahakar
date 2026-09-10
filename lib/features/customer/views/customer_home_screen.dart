@@ -24,19 +24,19 @@ class CustomerHomeScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeader(),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildSearchBar(),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildCategories(context),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildEmergencyCard(context),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildFeatureCards(context),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildUpcomingBooking(context),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildRecentBookings(),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildNotificationsPreview(),
               const SizedBox(height: 80),
             ],
@@ -317,7 +317,7 @@ class CustomerHomeScreen extends StatelessWidget {
         );
       },
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
@@ -503,7 +503,7 @@ class CustomerHomeScreen extends StatelessWidget {
   Widget _buildEmergencyCard(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: const Color(0xFFFFF5F5), // Light pinkish red
         borderRadius: BorderRadius.circular(16),
@@ -628,6 +628,7 @@ class CustomerHomeScreen extends StatelessWidget {
                           ),
                         ],
                       ),
+                      const Spacer(),
                       const SizedBox(height: 8),
                       SizedBox(
                         width: double.infinity,
@@ -694,7 +695,6 @@ class CustomerHomeScreen extends StatelessWidget {
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(
                             child: Text(
@@ -716,6 +716,7 @@ class CustomerHomeScreen extends StatelessWidget {
                           ),
                         ],
                       ),
+                      const Spacer(),
                       const SizedBox(height: 8),
                       SizedBox(
                         width: double.infinity,

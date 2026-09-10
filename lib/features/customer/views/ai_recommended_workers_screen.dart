@@ -82,7 +82,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'AI Recommended Workers',
+            'Auto Match Workers',
             style: GoogleFonts.inter(
               fontSize: 18,
               fontWeight: FontWeight.w800,
@@ -193,7 +193,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
             const Icon(Icons.auto_awesome, color: Color(0xFF4B2183), size: 22),
             const SizedBox(width: 8),
             Text(
-              'AI Worker Matching',
+              'Auto Match',
               style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF4B2183)),
             ),
           ],
@@ -206,26 +206,6 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
               child: Text(
                 'We matched workers based on skills, availability, location, experience and ratings.',
                 style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF4B5563), height: 1.4),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF3F4F6),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: const Color(0xFFD1D5DB)),
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.tune, size: 16, color: Color(0xFF111827)),
-                  const SizedBox(width: 6),
-                  Text(
-                    'Filter\n/ Sort',
-                    style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF111827), height: 1.2),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
               ),
             ),
           ],
@@ -304,9 +284,15 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                                 'Plumber',
                                 style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563)),
                               ),
-                              Text(
-                                '2.4 km',
-                                style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563)),
+                              Row(
+                                children: [
+                                  const Icon(Icons.location_on, size: 14, color: Color(0xFF16A34A)), // Green
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    'Nearby: 2.4 km',
+                                    style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF16A34A), fontWeight: FontWeight.w600),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
@@ -314,6 +300,34 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                           Text(
                             '5+ Yrs Exp • Tap Repair, Pipe Fitting, Leak Repair',
                             style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563), height: 1.4),
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Visiting: ₹100', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
+                                  const SizedBox(height: 2),
+                                  Text('Working: ₹400', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                                ],
+                              ),
+                              ElevatedButton(
+                                onPressed: () {
+                                  // Add booking action here
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xFF4B2183),
+                                  foregroundColor: Colors.white,
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                                  minimumSize: Size.zero,
+                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                child: Text('Book Now', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
+                              ),
+                            ],
                           ),
                         ],
                       ),
