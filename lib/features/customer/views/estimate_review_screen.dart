@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'service_in_progress_screen.dart';
+import 'customer_home_screen.dart';
 
 class EstimateReviewScreen extends StatefulWidget {
   const EstimateReviewScreen({super.key});
@@ -345,30 +346,51 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
               ),
             ),
             const SizedBox(height: 10),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton(
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (_) => AlertDialog(
-                      title: const Text('Decline Service?'),
-                      content: const Text('Are you sure you want to decline? The worker will be notified.'),
-                      actions: [
-                        TextButton(onPressed: () => Navigator.pop(context), child: const Text('No')),
-                        TextButton(onPressed: () { Navigator.pop(context); Navigator.pop(context); }, child: const Text('Yes, Decline', style: TextStyle(color: Colors.red))),
-                      ],
-                    ),
-                  );
-                },
-                style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: Color(0xFFD1D5DB)),
-                  padding: const EdgeInsets.symmetric(vertical: 15),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (dialogContext) => AlertDialog(
+                        title: const Text('Decline Service?'),
+                        content: const Text('Are you sure you want to decline? The worker will be notified.'),
+                        actions: [
+                          TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('No')),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(dialogContext); // Close dialog
+                              
+                              // Show cancellation message
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text('Service has been cancelled.', style: GoogleFonts.inter()),
+                                  backgroundColor: const Color(0xFFDC2626), // Red color for cancellation
+                                  behavior: SnackBarBehavior.floating,
+                                ),
+                              );
+                              
+                              // Navigate to home screen
+                              Navigator.pushAndRemoveUntil(
+                                context,
+                                MaterialPageRoute(builder: (_) => const CustomerHomeScreen()),
+                                (route) => false, // Remove all previous routes
+                              );
+                            }, 
+                            child: const Text('Yes, Decline', style: TextStyle(color: Colors.red)),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(color: Color(0xFFD1D5DB)),
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                  ),
+                  child: Text('Decline Service', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: const Color(0xFF374151))),
                 ),
-                child: Text('Decline Service', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: const Color(0xFF374151))),
               ),
-            ),
           ],
         ),
       ),

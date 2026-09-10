@@ -324,19 +324,6 @@ class WorkerDetailsScreen extends StatelessWidget {
               ],
             ),
           ),
-          
-          // Floating Mic Button
-          Positioned(
-            right: 16,
-            bottom: 100, // Above bottom bar
-            child: FloatingActionButton(
-              onPressed: () {},
-              backgroundColor: const Color(0xFF4B2183),
-              shape: const CircleBorder(),
-              elevation: 4,
-              child: const Icon(Icons.mic, color: Colors.white),
-            ),
-          ),
         ],
       ),
       bottomNavigationBar: Container(

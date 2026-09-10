@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'estimate_review_screen.dart';
+import 'chat_screen.dart';
 
 class InspectionInProgressScreen extends StatelessWidget {
   const InspectionInProgressScreen({super.key});
@@ -181,7 +182,9 @@ class InspectionInProgressScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen(workerName: 'Ramesh Kumar')));
+                  },
                   icon: const Icon(Icons.chat_bubble_outline, size: 16, color: Color(0xFF4B2183)),
                   label: Text('Chat', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183))),
                   style: OutlinedButton.styleFrom(

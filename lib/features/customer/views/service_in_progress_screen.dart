@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'chat_screen.dart';
 import 'work_completed_screen.dart';
 
 class ServiceInProgressScreen extends StatelessWidget {
@@ -150,7 +151,9 @@ class ServiceInProgressScreen extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        _actionBtn(context, Icons.chat_bubble_outline, 'Chat'),
+        _actionBtn(context, Icons.chat_bubble_outline, 'Chat', onTap: () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen(workerName: 'Ramesh Kumar')));
+        }),
         _actionBtn(context, Icons.message_outlined, 'Message'),
         _actionBtn(context, Icons.phone_outlined, 'Call'),
         _actionBtn(context, Icons.location_on, 'Track', active: true),
@@ -158,9 +161,9 @@ class ServiceInProgressScreen extends StatelessWidget {
     );
   }
 
-  Widget _actionBtn(BuildContext context, IconData icon, String label, {bool active = false}) {
+  Widget _actionBtn(BuildContext context, IconData icon, String label, {bool active = false, VoidCallback? onTap}) {
     return InkWell(
-      onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$label tapped'))),
+      onTap: onTap ?? () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$label tapped'))),
       borderRadius: BorderRadius.circular(12),
       child: Column(
         children: [

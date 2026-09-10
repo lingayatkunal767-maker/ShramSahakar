@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'worker_emergency_screen.dart';
 
 import '../../worker/views/worker_service_request_screen.dart';
 import '../../worker/views/worker_enroute_screen.dart';
@@ -169,19 +170,29 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               ),
             ),
             const SizedBox(width: 8),
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: const Color(0xFFE6E8EA),
-                borderRadius: BorderRadius.circular(13),
-                boxShadow: const [BoxShadow(color: cardShadow, blurRadius: 8, offset: Offset(0, 2))],
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: Image.asset(
-                'assets/images/worker_avatar.jpg',
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const Icon(Icons.person, color: Colors.grey),
+            GestureDetector(
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerEmergencyScreen()));
+              },
+              child: Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFF0000), // Vibrant Emergency Red
+                  borderRadius: BorderRadius.circular(13),
+                  boxShadow: [BoxShadow(color: const Color(0xFFFF0000).withOpacity(0.5), blurRadius: 10, offset: const Offset(0, 4))],
+                ),
+                child: const Center(
+                  child: Text(
+                    'SOS',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 14,
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                ),
               ),
             ),
           ],

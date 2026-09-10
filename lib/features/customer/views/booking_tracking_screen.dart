@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'estimate_review_screen.dart';
 import 'inspection_in_progress_screen.dart';
+import 'chat_screen.dart';
 
 class BookingTrackingScreen extends StatefulWidget {
   const BookingTrackingScreen({super.key});
@@ -221,7 +222,9 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        _actionBtn(context, Icons.chat_bubble_outline, 'Chat', () => _showSnack(context, 'Opening chat...')),
+        _actionBtn(context, Icons.chat_bubble_outline, 'Chat', () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen(workerName: 'Ramesh Kumar')));
+        }),
         _actionBtn(context, Icons.sms_outlined, 'SMS', () => _showSnack(context, 'Opening SMS...')),
         _actionBtn(context, Icons.phone_outlined, 'Call', () => _showSnack(context, 'Calling Ramesh...')),
         _actionBtn(context, Icons.location_on, 'Track', () => _showSnack(context, 'Live tracking active'), active: true),
