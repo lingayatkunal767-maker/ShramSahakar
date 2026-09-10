@@ -96,6 +96,13 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
   }
 
   Widget _buildWorkerCard() {
+    final hasImage = widget.worker['image'] != null;
+    final avatarColor = widget.worker['color'] as Color? ?? const Color(0xFF4B2183);
+    final initials = widget.worker['initials'] as String? ?? (widget.worker['name'] as String? ?? 'W').substring(0, 1);
+    final subtitle = widget.worker['category'] as String?
+        ?? widget.worker['distance'] as String?
+        ?? 'Professional Worker';
+
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -108,8 +115,9 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
         children: [
           CircleAvatar(
             radius: 26,
-            backgroundColor: widget.worker['color'] as Color,
-            child: Text(widget.worker['initials'] as String, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
+            backgroundColor: avatarColor,
+            backgroundImage: hasImage ? NetworkImage(widget.worker['image'] as String) : null,
+            child: hasImage ? null : Text(initials, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -119,7 +127,7 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(widget.worker['name'] as String, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                    Text(widget.worker['name'] as String? ?? 'Worker', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(color: const Color(0xFFFFFBEB), borderRadius: BorderRadius.circular(12)),
@@ -127,29 +135,27 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
                         children: [
                           const Icon(Icons.star, color: Color(0xFFF59E0B), size: 12),
                           const SizedBox(width: 4),
-                          Text('${widget.worker['rating']}', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                          Text('${widget.worker['rating'] ?? '4.8'}', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
                         ],
                       ),
                     ),
                   ],
                 ),
-                Text(widget.worker['category'] as String, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
+                Text(subtitle, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
                 const SizedBox(height: 4),
                 Row(
                   children: [
                     const Icon(Icons.work_outline, size: 12, color: Color(0xFF6B7280)),
                     const SizedBox(width: 4),
-                    Text('${widget.worker['jobs']} jobs', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                    Text('${widget.worker['jobs'] ?? '100+'} jobs', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
                     const SizedBox(width: 8),
                     const Text('•', style: TextStyle(color: Color(0xFF9CA3AF))),
                     const SizedBox(width: 8),
                     const Icon(Icons.location_on_outlined, size: 12, color: Color(0xFF6B7280)),
                     const SizedBox(width: 4),
-                    Text(widget.worker['distance'] as String, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                    Text(widget.worker['distance'] as String? ?? 'Nearby', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
                   ],
                 ),
-                const SizedBox(height: 6),
-                Text(widget.worker['society'] as String, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
               ],
             ),
           ),
@@ -187,7 +193,7 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.worker['category'] as String, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF8B5CF6))),
+                Text(widget.worker['category'] as String? ?? 'Service', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF8B5CF6))),
                 const SizedBox(height: 2),
                 Text('Kitchen sink is leaking', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
                 const SizedBox(height: 6),
