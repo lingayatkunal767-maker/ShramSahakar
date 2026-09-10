@@ -31,35 +31,30 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
               style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: const Color(0xFF111827)),
             ),
             const SizedBox(height: 24),
-            GestureDetector(
-              onTap: navigateToProfile,
-              child: _buildBestMatchCard(),
+            _buildBestMatchCard(onBookNow: navigateToProfile),
+            const SizedBox(height: 24),
+            _buildGoodMatchCard(
+              name: 'Suresh Jadhav',
+              rating: '4.7',
+              reviews: '(98)',
+              distance: '3.1 km',
+              exp: '4+ Yrs Exp',
+              skills: 'Pipe Repair, Bathroom Plumbing',
+              visitingPrice: '₹100',
+              workingPrice: '₹400',
+              onBookNow: navigateToProfile,
             ),
             const SizedBox(height: 24),
-            GestureDetector(
-              onTap: navigateToProfile,
-              child: _buildGoodMatchCard(
-                name: 'Suresh Jadhav',
-                rating: '4.7',
-                reviews: '(98)',
-                distance: '3.1 km',
-                exp: '4+ Yrs Exp',
-                skills: 'Pipe Repair, Bathroom Plumbing',
-                price: '₹100',
-              ),
-            ),
-            const SizedBox(height: 24),
-            GestureDetector(
-              onTap: navigateToProfile,
-              child: _buildGoodMatchCard(
-                name: 'Mahesh More',
-                rating: '4.6',
-                reviews: '(76)',
-                distance: '4.0 km',
-                exp: '6+ Yrs Exp',
-                skills: 'Leak Repair, Tap Repair',
-                price: '₹100',
-              ),
+            _buildGoodMatchCard(
+              name: 'Mahesh More',
+              rating: '4.6',
+              reviews: '(76)',
+              distance: '4.0 km',
+              exp: '6+ Yrs Exp',
+              skills: 'Leak Repair, Tap Repair',
+              visitingPrice: '₹100',
+              workingPrice: '₹400',
+              onBookNow: navigateToProfile,
             ),
             const SizedBox(height: 32),
           ],
@@ -190,7 +185,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Icon(Icons.auto_awesome, color: Color(0xFF4B2183), size: 22),
+            const Icon(Icons.star_rounded, color: Color(0xFF4B2183), size: 22),
             const SizedBox(width: 8),
             Text(
               'Auto Match',
@@ -214,7 +209,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBestMatchCard() {
+  Widget _buildBestMatchCard({required VoidCallback onBookNow}) {
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -314,9 +309,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                                 ],
                               ),
                               ElevatedButton(
-                                onPressed: () {
-                                  // Add booking action here
-                                },
+                                onPressed: onBookNow,
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xFF4B2183),
                                   foregroundColor: Colors.white,
@@ -366,7 +359,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.auto_awesome, color: Colors.white, size: 14),
+                const Icon(Icons.star_rounded, color: Colors.white, size: 14),
                 const SizedBox(width: 4),
                 Text(
                   'Best Match',
@@ -387,7 +380,9 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
     required String distance,
     required String exp,
     required String skills,
-    required String price,
+    required String visitingPrice,
+    required String workingPrice,
+    required VoidCallback onBookNow,
   }) {
     return Stack(
       clipBehavior: Clip.none,
@@ -469,39 +464,32 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                             '$exp • $skills',
                             style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563), height: 1.4),
                           ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                const Divider(color: Color(0xFFE5E7EB)),
-                const SizedBox(height: 12),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Visiting: $price',
-                      style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827)),
-                    ),
-                    OutlinedButton(
-                      onPressed: () {},
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF1E3A8A), // Dark blue
-                        side: const BorderSide(color: Color(0xFF1E3A8A)),
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        // Remove interactive behaviors so the card's GestureDetector picks it up smoothly
-                        enableFeedback: false,
-                        splashFactory: NoSplash.splashFactory,
-                      ),
-                      child: Row(
-                        children: [
-                          Text('View Profile', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600)),
-                          const SizedBox(width: 4),
-                          const Icon(Icons.arrow_forward, size: 16),
+                          const SizedBox(height: 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Visiting: $visitingPrice', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
+                                  const SizedBox(height: 2),
+                                  Text('Working: $workingPrice', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                                ],
+                              ),
+                              ElevatedButton(
+                                onPressed: onBookNow,
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xFF4B2183),
+                                  foregroundColor: Colors.white,
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                                  minimumSize: Size.zero,
+                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                child: Text('Book Now', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     ),
@@ -523,7 +511,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.auto_awesome, color: Color(0xFF166534), size: 14),
+                const Icon(Icons.star_rounded, color: Color(0xFF166534), size: 14),
                 const SizedBox(width: 4),
                 Text(
                   'Good Match',
