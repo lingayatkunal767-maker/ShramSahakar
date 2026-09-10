@@ -113,7 +113,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                         height: 100,
                         fit: BoxFit.contain,
                         errorBuilder: (context, error, stackTrace) {
-                          return Text(
+                          return const Text(
                             'Logo missing',
                             style: TextStyle(color: Colors.red),
                           );

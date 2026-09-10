@@ -130,8 +130,8 @@ class _ServiceWorkersScreenState extends State<ServiceWorkersScreen> {
                 const SizedBox(width: 8),
                 Container(
                   padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFF1F5F9),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.tune_rounded, size: 16, color: Color(0xFF64748B)),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../worker/views/worker_service_request_screen.dart';
 import 'manual_confirm_visit_screen.dart';
 
 class ManualRequestSentScreen extends StatefulWidget {

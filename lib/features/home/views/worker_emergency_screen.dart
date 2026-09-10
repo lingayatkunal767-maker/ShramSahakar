@@ -109,13 +109,13 @@ class _WorkerEmergencyScreenState extends State<WorkerEmergencyScreen> with Sing
                           color: const Color(0xFFFF0000), // Vibrant Red
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFFF0000).withOpacity(0.6),
+                              color: const Color(0xFFFF0000).withValues(alpha: 0.6),
                               blurRadius: 40,
                               spreadRadius: 20,
                             ),
                           ],
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.3),
+                            color: Colors.white.withValues(alpha: 0.3),
                             width: 8,
                           ),
                         ),
@@ -192,7 +192,7 @@ class _WorkerEmergencyScreenState extends State<WorkerEmergencyScreen> with Sing
             width: 70,
             height: 70,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.15),
+              color: color.withValues(alpha: 0.15),
               shape: BoxShape.circle,
             ),
             child: Icon(icon, color: color, size: 32),

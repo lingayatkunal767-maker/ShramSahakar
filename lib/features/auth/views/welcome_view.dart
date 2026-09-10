@@ -132,7 +132,7 @@ class BottomWavesPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     // Green wave (right/bottom)
     final paintGreen = Paint()
-      ..color = const Color(0xFF8CE4CA).withOpacity(0.6)
+      ..color = const Color(0xFF8CE4CA).withValues(alpha: 0.6)
       ..style = PaintingStyle.fill;
       
     final pathGreen = Path();
@@ -146,7 +146,7 @@ class BottomWavesPainter extends CustomPainter {
 
     // Purple wave (left/bottom)
     final paintPurple = Paint()
-      ..color = const Color(0xFFD6C1F7).withOpacity(0.8)
+      ..color = const Color(0xFFD6C1F7).withValues(alpha: 0.8)
       ..style = PaintingStyle.fill;
       
     final pathPurple = Path();

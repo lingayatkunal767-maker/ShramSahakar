@@ -286,7 +286,7 @@ class CompletedJobCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: greenBadge.withOpacity(0.5),
+              color: greenBadge.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: greenBadge),
             ),

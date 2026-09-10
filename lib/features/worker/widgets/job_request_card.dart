@@ -170,7 +170,7 @@ class JobRequestCard extends StatelessWidget {
                     style: GoogleFonts.inter(
                       fontSize: 10,
                       fontWeight: FontWeight.w500,
-                      color: const Color(0xFF006A61).withOpacity(0.7),
+                      color: const Color(0xFF006A61).withValues(alpha: 0.7),
                     ),
                   ),
                 ],
