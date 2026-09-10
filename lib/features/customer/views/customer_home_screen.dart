@@ -593,7 +593,7 @@ class CustomerHomeScreen extends StatelessWidget {
                 );
               },
               child: Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                 decoration: BoxDecoration(
                   color: const Color(0xFFEEF2FF), // Very soft blue
                   borderRadius: BorderRadius.circular(16),
@@ -628,8 +628,7 @@ class CustomerHomeScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const Spacer(),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 8),
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
@@ -681,7 +680,7 @@ class CustomerHomeScreen extends StatelessWidget {
           // AI Worker Matching
           Expanded(
             child: Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               decoration: BoxDecoration(
                 color: const Color(0xFFF0FDF4), // Light green
                 borderRadius: BorderRadius.circular(16),
@@ -699,7 +698,7 @@ class CustomerHomeScreen extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              'Auto Matching\nWorker',
+                              'Auto Match',
                               style: GoogleFonts.inter(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
@@ -717,8 +716,7 @@ class CustomerHomeScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const Spacer(),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 8),
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
