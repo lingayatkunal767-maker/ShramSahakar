@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../customer/views/customer_my_bookings_screen.dart';
 import '../../customer/views/customer_profile_screen.dart';
@@ -10,16 +11,48 @@ import 'booking_tracking_screen.dart';
 import '../../booking/views/work_purpose_screen.dart';
 import '../../booking/views/emergency_service_screen.dart';
 
-class CustomerHomeScreen extends StatelessWidget {
+class CustomerHomeScreen extends StatefulWidget {
   const CustomerHomeScreen({super.key});
+
+  @override
+  State<CustomerHomeScreen> createState() => _CustomerHomeScreenState();
+}
+
+class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
+  bool _isFabExpanded = true;
+  double _fabBottom = 48.0;
+  double _fabRight = 16.0;
+  late ScrollController _scrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+    _scrollController.addListener(() {
+      if (_scrollController.position.userScrollDirection == ScrollDirection.reverse) {
+        if (_isFabExpanded) setState(() => _isFabExpanded = false);
+      } else if (_scrollController.position.userScrollDirection == ScrollDirection.forward) {
+        if (!_isFabExpanded) setState(() => _isFabExpanded = true);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+      body: Stack(
+        children: [
+          SafeArea(
+            child: SingleChildScrollView(
+              controller: _scrollController,
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -42,6 +75,69 @@ class CustomerHomeScreen extends StatelessWidget {
             ],
           ),
         ),
+      ),
+          Positioned(
+            bottom: _fabBottom,
+            right: _fabRight,
+            child: GestureDetector(
+              onPanUpdate: (details) {
+                setState(() {
+                  _fabBottom -= details.delta.dy;
+                  _fabRight -= details.delta.dx;
+                });
+              },
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () {
+                    debugPrint('Book a Service FAB clicked - waiting for workflow implementation');
+                  },
+                  borderRadius: BorderRadius.circular(30),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    height: 50,
+                    padding: EdgeInsets.symmetric(horizontal: _isFabExpanded ? 16 : 0),
+                    width: _isFabExpanded ? 170 : 50,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF4B2183), // Dark purple
+                      borderRadius: BorderRadius.circular(30),
+                      boxShadow: const [
+                        BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 4)),
+                      ],
+                    ),
+                    child: ClipRect(
+                      child: OverflowBox(
+                        maxWidth: 200,
+                        alignment: Alignment.center,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (_isFabExpanded) ...[
+                              Text(
+                                'Book a Service',
+                                style: GoogleFonts.inter(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
+                            const Icon(
+                              Icons.event_note_rounded,
+                              color: Colors.white,
+                              size: 18,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
