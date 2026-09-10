@@ -29,12 +29,13 @@ class WorkerJobDetailsScreen extends StatelessWidget {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
@@ -99,7 +100,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Started · 10:20 AM',
+                          languageProvider.strings.started1020AM,
                           style: GoogleFonts.inter(
                             fontSize: 11,
                             fontWeight: FontWeight.w500,
@@ -133,7 +134,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                'Pipe Leak Repair & Inspection',
+                                languageProvider.strings.pipeLeakRepairTitle,
                                 style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280), fontWeight: FontWeight.w400),
                               ),
                             ],
@@ -155,11 +156,11 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Sunrise Apartments, Block B, Flat 302',
+                                languageProvider.strings.sunriseApartments302,
                                 style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500, color: const Color(0xFF191C1E)),
                               ),
                               Text(
-                                '1 km away',
+                                languageProvider.strings.away1km,
                                 style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: greenText),
                               ),
                             ],
@@ -195,7 +196,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Priya Sharma',
+                                languageProvider.strings.priyaSharma,
                                 style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                               ),
                               Text(
@@ -207,7 +208,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                                   const Icon(Icons.star_rounded, color: Color(0xFFF59E0B), size: 14),
                                   const SizedBox(width: 4),
                                   Text(
-                                    '4.7 (32 jobs)',
+                                    languageProvider.strings.rating47Jobs32,
                                     style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF6B7280)),
                                   ),
                                 ],
@@ -264,21 +265,21 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: _buildScheduleItem(Icons.calendar_today_outlined, languageProvider.strings.startTime, '10:00 AM')),
-                        Expanded(child: _buildScheduleItem(Icons.access_time_outlined, languageProvider.strings.endTime, '01:00 PM')),
+                        Expanded(child: _buildScheduleItem(Icons.calendar_today_outlined, languageProvider.strings.startTime, languageProvider.strings.time1000AM)),
+                        Expanded(child: _buildScheduleItem(Icons.access_time_outlined, languageProvider.strings.endTime, languageProvider.strings.time0100PM)),
                       ],
                     ),
                     const SizedBox(height: 16),
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1DBFF).withOpacity(0.5),
+                        color: const Color(0xFFF1DBFF).withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Row(
                         children: [
-                          Expanded(child: _buildScheduleItem(Icons.timer_outlined, languageProvider.strings.timeElapsedLabel, '01:04:12', valueColor: primaryPurple)),
-                          Expanded(child: _buildScheduleItem(Icons.hourglass_empty_rounded, languageProvider.strings.estimatedDuration, '3 hrs')),
+                          Expanded(child: _buildScheduleItem(Icons.timer_outlined, languageProvider.strings.timeElapsedLabel, languageProvider.strings.time010412, valueColor: primaryPurple)),
+                          Expanded(child: _buildScheduleItem(Icons.hourglass_empty_rounded, languageProvider.strings.estimatedDuration, languageProvider.strings.duration3hrs)),
                         ],
                       ),
                     ),
@@ -309,11 +310,11 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildBulletPoint('Install 2 ceiling fans'),
+                    _buildBulletPoint(languageProvider.strings.install2CeilingFans),
                     const SizedBox(height: 8),
-                    _buildBulletPoint('Wiring and switch board fixing'),
+                    _buildBulletPoint(languageProvider.strings.wiringAndSwitchBoard),
                     const SizedBox(height: 8),
-                    _buildBulletPoint('Check power supply and testing'),
+                    _buildBulletPoint(languageProvider.strings.checkPowerSupply),
                   ],
                 ),
               ),
@@ -339,7 +340,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                   boxShadow: const [BoxShadow(color: Color(0x0A000000), blurRadius: 10, offset: Offset(0, 4))],
                 ),
                 child: Text(
-                  'Please use good quality material and ensure proper fitting. Customer is available at home.',
+                  languageProvider.strings.customerNote3,
                   style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4C4452), height: 1.5),
                 ),
               ),
@@ -349,7 +350,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1DBFF).withOpacity(0.5),
+                  color: const Color(0xFFF1DBFF).withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0xFFF1DBFF)),
                 ),
@@ -366,7 +367,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
                             style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)),
                           ),
                           Text(
-                            '+91 98765 43210',
+                            languageProvider.strings.phoneNumber1,
                             style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                           ),
                         ],
@@ -445,7 +446,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
               elevation: 0,
             ),
             child: Text(
-              'Mark as Completed',
+              languageProvider.strings.markAsCompletedButton,
               style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700),
             ),
           ),

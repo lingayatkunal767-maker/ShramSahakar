@@ -8,12 +8,13 @@ import '../../../l10n/worker_strings.dart';
 class MembershipScreen extends StatelessWidget {
   const MembershipScreen({super.key});
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
@@ -152,7 +153,7 @@ class MembershipScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
-                          'CO-OP FEDERATION',
+                          s.coopFederation,
                           style: GoogleFonts.inter(
                             color: Colors.white,
                             fontSize: 10,
@@ -167,7 +168,7 @@ class MembershipScreen extends StatelessWidget {
                   Divider(color: Colors.white.withValues(alpha: 0.2), height: 1),
                   const SizedBox(height: 16),
                   Text(
-                    'Your Cooperative Society membership is verified and active.',
+                    s.membershipVerifiedActive,
                     style: GoogleFonts.inter(
                       color: Colors.white.withValues(alpha: 0.9),
                       fontSize: 13,
@@ -183,7 +184,7 @@ class MembershipScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'MEMBER NAME',
+                              s.memberNameLabel,
                               style: GoogleFonts.inter(
                                 color: Colors.white.withValues(alpha: 0.7),
                                 fontSize: 10,
@@ -193,7 +194,7 @@ class MembershipScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Rajesh Kumar',
+                              s.rajeshKumar,
                               style: GoogleFonts.inter(
                                 color: Colors.white,
                                 fontSize: 16,
@@ -210,7 +211,7 @@ class MembershipScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              'MEMBERSHIP ID',
+                              s.membershipIdLabel,
                               style: GoogleFonts.inter(
                                 color: Colors.white.withValues(alpha: 0.7),
                                 fontSize: 10,
@@ -226,7 +227,7 @@ class MembershipScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
-                                '#GW-4409',
+                                s.gw4409,
                                 style: GoogleFonts.inter(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -261,7 +262,7 @@ class MembershipScreen extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            'MEMBERSHIP DETAILS',
+                            s.membershipDetailsCaps,
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -279,7 +280,7 @@ class MembershipScreen extends StatelessWidget {
                             const SizedBox(width: 4),
                             Flexible(
                               child: Text(
-                                'Verified Society Record',
+                                s.verifiedSocietyRecord,
                                 style: GoogleFonts.inter(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w500,
@@ -298,14 +299,14 @@ class MembershipScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       children: [
-                        _buildDetailRow('Worker Name', 'Rajesh Kumar'),
+                        _buildDetailRow(s.workerNameLabel, s.rajeshKumar),
                         const SizedBox(height: 16),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Expanded(
                               child: Text(
-                                'Membership / Registration ID',
+                                s.membershipRegistrationId,
                                 style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF64748B)),
                               ),
                             ),
@@ -317,7 +318,7 @@ class MembershipScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
-                                '#GW-4409',
+                                s.gw4409,
                                 style: GoogleFonts.inter(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
@@ -335,7 +336,7 @@ class MembershipScreen extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                'Membership Status',
+                                s.membershipStatusLabel,
                                 style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF64748B)),
                               ),
                             ),
@@ -379,7 +380,7 @@ class MembershipScreen extends StatelessWidget {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                'Synced directly from Bandra Trades Co-op membership ledger. Details cannot be edited from the worker app.',
+                                s.syncedFromLedger,
                                 style: GoogleFonts.inter(
                                   fontSize: 11,
                                   color: const Color(0xFF94A3B8),
@@ -416,7 +417,7 @@ class MembershipScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'MONTHLY MEMBERSHIP FEE',
+                              s.monthlyMembershipFeeCaps,
                               style: GoogleFonts.inter(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
@@ -427,7 +428,7 @@ class MembershipScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'Affiliated Society Dues',
+                              s.affiliatedSocietyDues,
                               style: GoogleFonts.inter(
                                 fontSize: 11,
                                 color: const Color(0xFF94A3B8),
@@ -475,7 +476,7 @@ class MembershipScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'FEE PERIOD',
+                                s.feePeriod,
                                 style: GoogleFonts.inter(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w600,
@@ -485,7 +486,7 @@ class MembershipScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                'October 2024',
+                                s.october2024,
                                 style: GoogleFonts.inter(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
@@ -508,7 +509,7 @@ class MembershipScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'NEXT RENEWAL',
+                                s.nextRenewalCaps,
                                 style: GoogleFonts.inter(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w600,
@@ -518,7 +519,7 @@ class MembershipScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                '01 Nov 2024',
+                                s.nov1_2024,
                                 style: GoogleFonts.inter(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
@@ -547,7 +548,7 @@ class MembershipScreen extends StatelessWidget {
                         const SizedBox(width: 8),
                         Flexible(
                           child: Text(
-                            'Membership Fee Paid for Current Period',
+                            s.feePaidCurrentPeriod,
                             textAlign: TextAlign.center,
                             style: GoogleFonts.inter(
                               fontSize: 12,
@@ -589,7 +590,7 @@ class MembershipScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Cooperative Solidarity Contribution',
+                          s.coopSolidarityContribution,
                           style: GoogleFonts.inter(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
@@ -598,7 +599,7 @@ class MembershipScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Your membership fee is paid to your Cooperative Society and supports cooperative worker welfare and related member services.',
+                          s.feeSupportsWelfare,
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             color: const Color(0xFF7E22CE),
@@ -650,7 +651,7 @@ class MembershipScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Membership Payment History',
+                                s.membershipPaymentHistory,
                                 style: GoogleFonts.inter(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
@@ -659,7 +660,7 @@ class MembershipScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                'View society receipts and past ledger records',
+                                s.viewSocietyReceipts,
                                 style: GoogleFonts.inter(
                                   fontSize: 12,
                                   color: const Color(0xFF64748B),
@@ -679,7 +680,7 @@ class MembershipScreen extends StatelessWidget {
             
             // Footer
             Text(
-              'Need fee or ledger assistance? Contact your Society Secretary at',
+              s.needFeeAssistance,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 11,
@@ -688,7 +689,7 @@ class MembershipScreen extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Bandra Trades Co-op Office',
+              s.bandraTradesCoopOffice,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 11,

@@ -12,18 +12,20 @@ class WorkerDocumentsScreen extends StatelessWidget {
   static const Color textGray = Color(0xFF6B7280);
   static const Color cardShadow = Color(0x0A000000);
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
   }
 
   Widget _buildContent(BuildContext context) {
+    final s = languageProvider.strings;
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -55,7 +57,7 @@ class WorkerDocumentsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Scheme Documents',
+                      s.schemeDocuments,
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -64,7 +66,7 @@ class WorkerDocumentsScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'View and download your scheme related documents',
+                      s.viewDownloadSchemeDocs,
                       style: GoogleFonts.inter(
                         fontSize: 13,
                         fontWeight: FontWeight.w400,
@@ -75,29 +77,29 @@ class WorkerDocumentsScreen extends StatelessWidget {
                     
                     _buildDocumentItem(
                       icon: Icons.picture_as_pdf_rounded,
-                      title: 'Application Form',
-                      subtitle: 'PDF • 245 KB',
+                      title: s.applicationForm,
+                      subtitle: s.pdf245kb,
                       onDownload: () {},
                     ),
                     const SizedBox(height: 16),
                     _buildDocumentItem(
                       icon: Icons.picture_as_pdf_rounded,
-                      title: 'Approval Letter',
-                      subtitle: 'PDF • 160 KB',
+                      title: s.approvalLetter,
+                      subtitle: s.pdf160kb,
                       onDownload: () {},
                     ),
                     const SizedBox(height: 16),
                     _buildDocumentItem(
                       icon: Icons.image_rounded,
-                      title: 'ID Proof',
-                      subtitle: 'IMG • 1.2 MB',
+                      title: s.idProof,
+                      subtitle: s.img1_2mb,
                       onDownload: () {},
                     ),
                     const SizedBox(height: 16),
                     _buildDocumentItem(
                       icon: Icons.picture_as_pdf_rounded,
-                      title: 'Bank Account Details',
-                      subtitle: 'PDF • 98 KB',
+                      title: s.bankAccountDetails,
+                      subtitle: s.pdf98kb,
                       onDownload: () {},
                     ),
                   ],
@@ -125,7 +127,7 @@ class WorkerDocumentsScreen extends StatelessWidget {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   child: Text(
-                    'Back to Welfare',
+                    s.backToWelfare,
                     style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: primaryPurple),
                   ),
                 ),
@@ -143,6 +145,7 @@ class WorkerDocumentsScreen extends StatelessWidget {
     required String subtitle,
     required VoidCallback onDownload,
   }) {
+    final s = languageProvider.strings;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -194,7 +197,7 @@ class WorkerDocumentsScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
-              'Download',
+              s.download,
               style: GoogleFonts.inter(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,

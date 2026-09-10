@@ -14,12 +14,13 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
   static const Color successGreen = Color(0xFF059669);
   static const Color cardShadow = Color(0x0A000000);
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
@@ -84,7 +85,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                'Application ID: #WB123456',
+                                s.applicationIdWB123456,
                                 style: GoogleFonts.inter(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
@@ -112,7 +113,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Application Approved',
+                                s.applicationApprovedCaps,
                                 style: GoogleFonts.inter(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,
@@ -121,7 +122,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                'Your application has been approved successfully.',
+                                s.applicationApprovedDesc,
                                 style: GoogleFonts.inter(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w400,
@@ -137,18 +138,18 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
 
                     // Timeline
                     _buildTimelineItem(
-                      title: 'Application Submitted',
-                      date: '12 Aug 2025, 10:30 AM',
+                      title: s.applicationSubmitted,
+                      date: s.aug12_1030AM,
                       isLast: false,
                     ),
                     _buildTimelineItem(
                       title: languageProvider.strings.underReview,
-                      date: '13 Aug 2025, 02:15 PM',
+                      date: s.aug13_0215PM,
                       isLast: false,
                     ),
                     _buildTimelineItem(
                       title: languageProvider.strings.approved,
-                      date: '15 Aug 2025, 09:45 AM',
+                      date: s.aug15_0945AM,
                       isLast: true,
                     ),
                   ],

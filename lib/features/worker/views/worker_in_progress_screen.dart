@@ -31,12 +31,13 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
@@ -113,7 +114,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Dispatch #8492 - Greenwood Heights',
+                  languageProvider.strings.dispatch8492Greenwood,
                   style: _appText(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
@@ -136,7 +137,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                 child: Column(
                   children: [
                     Text(
-                      'STEP 1',
+                      languageProvider.strings.step1Title,
                       style: _appText(
                         fontSize: 9,
                         fontWeight: FontWeight.w700,
@@ -144,7 +145,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                       ),
                     ),
                     Text(
-                      'OF 2',
+                      languageProvider.strings.of2Title,
                       style: _appText(
                         fontSize: 9,
                         fontWeight: FontWeight.w700,
@@ -194,7 +195,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                 ),
               ),
               Text(
-                'Stage 5 of 9 Active',
+                languageProvider.strings.stage5Of9Active,
                 style: _appText(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
@@ -248,11 +249,11 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                       ),
                       children: [
                         TextSpan(
-                          text: 'Inspection Complete: ',
+                          text: languageProvider.strings.inspectionCompleteTitle,
                           style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)),
                         ),
-                        const TextSpan(
-                          text: 'Review findings below to prepare rate-card estimate.',
+                        TextSpan(
+                          text: languageProvider.strings.reviewFindingsEstimate,
                         ),
                       ],
                     ),
@@ -353,7 +354,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
-                            'Emergency Leak',
+                            languageProvider.strings.emergencyLeakTag,
                             style: _appText(
                               fontSize: 9,
                               fontWeight: FontWeight.w700,
@@ -369,7 +370,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                       spacing: 6,
                       children: [
                         Text(
-                          'Amit Sharma',
+                          languageProvider.strings.amitSharma2,
                           style: _appText(
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
@@ -414,7 +415,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Flat 402, Greenwood Heights, Satara Central',
+                        languageProvider.strings.addressGreenwoodSatara,
                         style: _appText(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
@@ -437,7 +438,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          '₹100 Visiting Fee Paid & Verified',
+                          languageProvider.strings.feePaidVerified,
                           style: _appText(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
@@ -446,7 +447,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                         ),
                       ),
                       Text(
-                        'Co-op Escrowed',
+                        languageProvider.strings.coopEscrowed,
                         style: _appText(
                           fontSize: 10,
                           fontWeight: FontWeight.w500,
@@ -492,7 +493,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          'Document issues / faults observed during diagnostic check before taking action',
+          languageProvider.strings.documentIssuesDesc,
           style: _appText(
             fontSize: 11,
             fontWeight: FontWeight.w400,
@@ -509,7 +510,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
             border: Border.all(color: const Color(0xFFF2F4F6)),
           ),
           child: Text(
-            'Disassembled mixer spindle and ceramic disc cartridge. The internal rubber washer is completely degraded and ceramic disc has micro-fractures causing continuous high-pressure drip. Pipe joint seals also require...',
+            languageProvider.strings.disassembledMixerText,
             style: _appText(
               fontSize: 13,
               fontWeight: FontWeight.w400,
@@ -535,7 +536,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                     const SizedBox(width: 8),
                     Flexible(
                       child: Text(
-                        'Voice Note (Hindi / Marathi / English)',
+                        languageProvider.strings.voiceNoteLanguages,
                         style: _appText(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -552,7 +553,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
             Column(
               children: [
                 Text(
-                  '21.2',
+                  languageProvider.strings.secs21,
                   style: _appText(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -560,7 +561,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                   ),
                 ),
                 Text(
-                  'secs',
+                  languageProvider.strings.secsLabel,
                   style: _appText(
                     fontSize: 10,
                     fontWeight: FontWeight.w400,
@@ -660,7 +661,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          'Diagnostic notes for labor & parts breakdown for final estimate bill',
+          languageProvider.strings.diagnosticNotesDesc,
           style: _appText(
             fontSize: 11,
             fontWeight: FontWeight.w400,
@@ -678,7 +679,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  'Add material or tool (e.g. 1/2 inch...',
+                  languageProvider.strings.addMaterialHint,
                   style: _appText(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
@@ -699,7 +700,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                   const Icon(Icons.add, size: 16, color: Color(0xFF6B21A8)),
                   const SizedBox(width: 4),
                   Text(
-                    'Add',
+                    languageProvider.strings.addLabel,
                     style: _appText(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -716,10 +717,10 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            _buildMaterialTag('Tap Washer (Heavy Duty)'),
-            _buildMaterialTag('Ceramic Disc Cartridge 25mm'),
-            _buildMaterialTag('Adjustable Pipe Wrench'),
-            _buildMaterialTag('Teflon Thread Seal Tape'),
+            _buildMaterialTag(languageProvider.strings.tapWasherTag),
+            _buildMaterialTag(languageProvider.strings.ceramicDiscTag),
+            _buildMaterialTag(languageProvider.strings.pipeWrenchTag),
+            _buildMaterialTag(languageProvider.strings.teflonTapeTag),
           ],
         ),
         const SizedBox(height: 16),
@@ -730,7 +731,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                'These inspection items will auto-suggest cooperative standard rate-card codes on the next page.',
+                languageProvider.strings.autoSuggestNote,
                 style: _appText(
                   fontSize: 11,
                   fontWeight: FontWeight.w400,
@@ -780,7 +781,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Before-Service\nEvidence',
+              languageProvider.strings.beforeEvidenceTitle,
               style: _appText(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -797,7 +798,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
-                    'Mandatory',
+                    languageProvider.strings.mandatoryTag,
                     style: _appText(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
@@ -807,7 +808,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  '1 of 2\nPhotos',
+                  languageProvider.strings.photos1Of2,
                   style: _appText(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
@@ -822,7 +823,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          'This photo documents fault conditions before repair for standard warranty and cooperative dispute protection.',
+          languageProvider.strings.beforePhotoDesc,
           style: _appText(
             fontSize: 11,
             fontWeight: FontWeight.w400,
@@ -863,7 +864,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                             const Icon(Icons.check, size: 10, color: Colors.white),
                             const SizedBox(width: 4),
                             Text(
-                              'CAPTURED',
+                              languageProvider.strings.capturedTag,
                               style: _appText(fontSize: 8, fontWeight: FontWeight.w700, color: Colors.white),
                             ),
                           ],
@@ -899,12 +900,12 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Faucet_Leak_Spindle.jpg',
+                              languageProvider.strings.faucetLeakImg,
                               style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
                               overflow: TextOverflow.ellipsis,
                             ),
                             Text(
-                              'Captured 10:28 AM',
+                              languageProvider.strings.capturedTime1028,
                               style: _appText(fontSize: 9, color: const Color(0xFF6B7280)),
                             ),
                           ],
@@ -937,7 +938,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Take / Add Photo',
+                      languageProvider.strings.takeAddPhoto,
                       style: _appText(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -946,7 +947,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'JPG/PNG up to 10MB',
+                      languageProvider.strings.imgSizeLimit,
                       style: _appText(
                         fontSize: 10,
                         fontWeight: FontWeight.w400,
@@ -980,7 +981,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Smart Worker\nAssistance',
+                  languageProvider.strings.smartWorkerAssist,
                   style: _appText(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -996,7 +997,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Text(
-                  'Co-op Rate\nAnalyzer',
+                  languageProvider.strings.coopRateAnalyzer,
                   style: _appText(
                     fontSize: 9,
                     fontWeight: FontWeight.w700,
@@ -1010,7 +1011,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            'Need help preparing the estimate? The assistant can look up standard cooperative rates for tap cartridge replacement and estimated labor hours.',
+            languageProvider.strings.needHelpEstimate,
             style: _appText(
               fontSize: 11,
               fontWeight: FontWeight.w400,
@@ -1034,7 +1035,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                 const Icon(Icons.support_agent, size: 16, color: Color(0xFF500088)),
                 const SizedBox(width: 6),
                 Text(
-                  'Get Estimate Help',
+                  languageProvider.strings.getEstimateHelp,
                   style: _appText(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -1088,7 +1089,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      "Continue to Estimate",
+                      languageProvider.strings.continueToEstimate,
                       style: _appText(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -1101,7 +1102,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              "No customer charges are finalized here. In the next screen, you will review labor & parts pricing based on cooperative rate cards before submitting for Amit Sharma's approval.",
+              languageProvider.strings.noCustomerChargesMsg,
               style: _appText(
                 fontSize: 10,
                 fontWeight: FontWeight.w400,

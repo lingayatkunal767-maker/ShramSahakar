@@ -68,7 +68,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
     }
   }
 
-  void _sendRescheduleRequest() {
+  void _showRescheduleSuccessDialog(BuildContext context) {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -86,14 +86,14 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
             ),
             const SizedBox(height: 16),
             Text(
-              languageProvider.strings.requestSentSuccess,
+              "Request Sent Successfully",
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
             ),
           ],
         ),
         content: Text(
-          'Your reschedule request has been sent to the customer.\n\nOnce they accept the new time and pay the ₹100 visiting charges, your booking will be confirmed and you will be notified.',
+          "Your request for rescheduling the task has been forwarded to the customer.",
           textAlign: TextAlign.center,
           style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4C4452), height: 1.5),
         ),
@@ -106,13 +106,13 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
                 Navigator.pop(context); // Go back to jobs
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: primaryPurple,
+                backgroundColor: const Color(0xFF5B21B6),
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 elevation: 0,
               ),
-              child: Text(languageProvider.strings.done, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700)),
+              child: Text(s.done, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700)),
             ),
           ),
         ],
@@ -120,18 +120,20 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
   }
 
   Widget _buildContent(BuildContext context) {
+    final s = languageProvider.strings;
     final String formattedDate = "${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}";
     final String formattedTime = _selectedTime.format(context);
 
@@ -142,7 +144,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: Color(0xFF191C1E)),
         title: Text(
-          languageProvider.strings.rescheduleJob,
+          s.rescheduleJob,
           style: GoogleFonts.inter(color: const Color(0xFF191C1E), fontSize: 18, fontWeight: FontWeight.w700),
         ),
       ),
@@ -163,7 +165,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      languageProvider.strings.proposedDateTime,
+                      s.proposedDateTime,
                       style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                     ),
                     const SizedBox(height: 16),
@@ -233,7 +235,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      languageProvider.strings.reasonForReschedule,
+                      s.reasonForReschedule,
                       style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                     ),
                     const SizedBox(height: 12),
@@ -242,7 +244,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
                       maxLines: 4,
                       style: GoogleFonts.inter(fontSize: 13),
                       decoration: InputDecoration(
-                        hintText: 'E.g., I am currently occupied with another job and will be slightly delayed...',
+                        hintText: s.rescheduleHint,
                         hintStyle: GoogleFonts.inter(color: const Color(0xFF9CA3AF), fontSize: 13),
                         filled: true,
                         fillColor: bgGray,
@@ -278,7 +280,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Note: Submitting this will notify the customer. Once they accept the new time, they will be prompted to pay ₹100 visiting charges to confirm your booking.',
+                        s.rescheduleNote,
                         style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF0369A1), height: 1.5, fontWeight: FontWeight.w500),
                       ),
                     ),
@@ -297,7 +299,7 @@ class _WorkerRescheduleScreenState extends State<WorkerRescheduleScreen> {
         ),
         child: SafeArea(
           child: ElevatedButton(
-            onPressed: _sendRescheduleRequest,
+            onPressed: () => _showRescheduleSuccessDialog(context),
             style: ElevatedButton.styleFrom(
               backgroundColor: primaryPurple,
               foregroundColor: Colors.white,

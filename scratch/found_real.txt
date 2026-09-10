@@ -1,0 +1,126 @@
+
+--- worker_active_service_screen.dart ---
+Line 378: '4.9' | Context: Text('4.9', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF78350F))),
+Line 417: '₹490.00' | Context: Text('₹490.00', style: _appText(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF500088))),
+
+--- worker_completed_job_details_screen.dart ---
+Line 342: '3.5' | Context: Text('3.5', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+
+--- worker_complete_screen.dart ---
+Line 414: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=300&auto=format&fit=crop' | Context: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=300&auto=format&fit=crop', // plumbing placeholder
+Line 430: '10:28 AM' | Context: Text('10:28 AM', style: _appText(fontSize: 9, fontWeight: FontWeight.w400, color: Colors.white)),
+
+--- worker_earnings_screen.dart ---
+Line 143: 'PRO' | Context: 'PRO',
+Line 442: '₹825' | Context: _buildStatItem(languageProvider.strings.avgPerJob, '₹825'),
+Line 1019: '1k' | Context: if (value == 1000) return _buildYAxisLabel('1k');
+Line 1020: '2k' | Context: if (value == 2000) return _buildYAxisLabel('2k');
+Line 1021: '3k' | Context: if (value == 3000) return _buildYAxisLabel('3k');
+Line 1022: '4k' | Context: if (value == 4000) return _buildYAxisLabel('4k');
+Line 1339: '22' | Context: _buildStatItem(languageProvider.strings.completedJobs, '22'),
+Line 1413: '6k' | Context: if (value == 6000) return _buildYAxisLabel('6k');
+
+--- worker_emergency_request_screen.dart ---
+Line 96: 'Request Accepted!' | Context: 'Request Accepted!',
+Line 125: 'Go to Navigation' | Context: 'Go to Navigation',
+Line 200: 'Urgent service needed' | Context: 'Urgent service needed',
+Line 222: 'High Priority' | Context: 'High Priority',
+Line 320: 'Just now' | Context: 'Just now',
+Line 343: 'Auto-decline in' | Context: 'Auto-decline in',
+Line 348: '$_secondsRemaining sec' | Context: '$_secondsRemaining sec',
+Line 429: 'Rohit Sharma' | Context: 'Rohit Sharma',
+Line 458: '(4.5)' | Context: '(4.5)',
+Line 478: 'Phone Number' | Context: label: 'Phone Number',
+Line 479: '+91 98765 43210' | Context: value: '+91 98765 43210',
+Line 571: 'Customer Location' | Context: 'Customer Location',
+Line 578: 'Greenwood Heights, Flat 402' | Context: 'Greenwood Heights, Flat 402',
+Line 640: 'City Hospital' | Context: // "City Hospital" label
+Line 675: 'Greenwood Heights' | Context: // "Greenwood Heights" label
+Line 692: 'Sector 12' | Context: 'Sector 12',
+Line 723: 'Google' | Context: 'Google',
+Line 757: 'Quick message' | Context: sub: 'Quick message',
+Line 825: 'Carry full toolkit' | Context: 'Carry full toolkit',
+Line 826: 'Emergency jobs require immediate readiness. Bring all essential tools.' | Context: 'Emergency jobs require immediate readiness. Bring all essential tools.',
+
+--- worker_enroute_screen.dart ---
+Line 124: 'Dispatch #8492' | Context: 'Dispatch #8492',
+Line 148: 'Cooperative Worker Guild Live Route' | Context: 'Cooperative Worker Guild Live Route',
+Line 234: 'You're On The Way' | Context: "You're On The Way",
+Line 263: 'Customer Amit Sharma has been notified that you are traveling to the location.' | Context: 'Customer Amit Sharma has been notified that you are traveling to the location.',
+Line 284: 'Est. arrival: 8 mins • 2.4 km' | Context: 'Est. arrival: 8 mins • 2.4 km',
+Line 354: 'ETA 10:22 AM (~8 mins)' | Context: 'ETA 10:22 AM (~8 mins)',
+Line 384: 'Satara Co-op Hub' | Context: 'Satara Co-op Hub',
+Line 414: 'Greenwood Hts F-402' | Context: 'Greenwood Hts F-402',
+Line 439: 'Google Maps' | Context: 'Google Maps',
+Line 492: 'Emergency pipe leak repair' | Context: 'Emergency pipe leak repair',
+Line 542: 'AS' | Context: 'AS',
+Line 559: 'Amit Sharma' | Context: 'Amit Sharma',
+Line 572: 'Verified Resident Customer' | Context: 'Verified Resident Customer',
+Line 586: 'ARRIVAL WINDOW' | Context: 'ARRIVAL WINDOW',
+Line 596: 'Today, 10:30 AM' | Context: 'Today, 10:30 AM',
+Line 604: '(In 16 mins)' | Context: '(In 16 mins)',
+Line 641: 'Greenwood Heights, Flat 402' | Context: 'Greenwood Heights, Flat 402',
+Line 650: 'Central Satara, Landmark: Near Apex Hospital' | Context: 'Central Satara, Landmark: Near Apex Hospital',
+Line 679: 'Gate Code: #402' | Context: 'Gate Code: #402',
+Line 701: '4th Flr via Lift' | Context: '4th Flr via Lift',
+Line 737: 'Visiting Fee: ₹100 Paid' | Context: 'Visiting Fee: ₹100 Paid',
+Line 751: 'Escrowed' | Context: 'Escrowed',
+Line 916: 'Cooperative Job Lifecycle' | Context: 'Cooperative Job Lifecycle',
+Line 926: 'Step 3 of 8' | Context: 'Step 3 of 8',
+Line 941: '₹100 Paid' | Context: _buildTimelineStep(title: '₹100 Paid', state: 'done'),
+Line 1093: 'I've Arrived' | Context: "I've Arrived",
+Line 1106: 'Tap this when you reach Greenwood Heights to notify Amit and unlock the inspection checklist.' | Context: 'Tap this when you reach Greenwood Heights to notify Amit and unlock the inspection checklist.',
+
+--- worker_estimate_screen.dart ---
+Line 555: '#PL-REP-204' | Context: '#PL-REP-204',
+Line 637: 'Co-op Verified' | Context: 'Co-op Verified',
+
+--- worker_job_success_screen.dart ---
+Line 197: '₹490.00' | Context: Text('₹490.00', style: _appText(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+Line 270: '₹390.00' | Context: Text('₹390.00', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+Line 286: '₹0.00' | Context: Text('₹0.00', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+Line 294: '₹100.00' | Context: Text('₹100.00', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+
+--- worker_reschedule_screen.dart ---
+Line 255: 'E.g., I am currently occupied with another job and will be slightly delayed...' | Context: hintText: 'E.g., I am currently occupied with another job and will be slightly delayed...',
+Line 291: 'Note: Submitting this will notify the customer. Once they accept the new time, they will be prompted to pay ₹100 visiting charges to confirm your booking.' | Context: 'Note: Submitting this will notify the customer. Once they accept the new time, they will be prompted to pay ₹100 visiting charges to confirm your booking.',
+
+--- worker_service_request_screen.dart ---
+Line 157: 'Co-op Dispatch #8492' | Context: 'Co-op Dispatch #8492',
+Line 843: '₹100' | Context: '₹100',
+Line 940: 'AC Repair & Servicing' | Context: serviceName: 'AC Repair & Servicing',
+Line 941: 'SR-4092' | Context: requestId: 'SR-4092',
+
+--- worker_transaction_details_screen.dart ---
+Line 98: '20 May 2025, 10:30 AM' | Context: '20 May 2025, 10:30 AM',
+Line 127: 'Job ID: #REQ-250520-00123' | Context: 'Job ID: #REQ-250520-00123',
+Line 227: 'https://randomuser.me/api/portraits/men/32.jpg' | Context: 'https://randomuser.me/api/portraits/men/32.jpg'),
+Line 235: 'Amit Sharma' | Context: 'Amit Sharma',
+Line 244: '+91 98765 43210' | Context: '+91 98765 43210',
+Line 314: '2 verified visits @ ₹600 each' | Context: '2 verified visits @ ₹600 each',
+Line 324: '₹1,200' | Context: '₹1,200',
+Line 351: '2 visits @ ₹150 each' | Context: '2 visits @ ₹150 each',
+Line 361: '₹300' | Context: '₹300',
+Line 386: '₹1,500' | Context: '₹1,500',
+Line 479: '20 May 2025, 03:45 PM' | Context: '20 May 2025, 03:45 PM',
+Line 492: 'Ref. #TXN456721' | Context: 'Ref. #TXN456721',
+Line 517: 'Amount will be credited to your bank account within 1-2 business days.' | Context: 'Amount will be credited to your bank account within 1-2 business days.',
+
+--- worker_scheme_details_screen.dart ---
+Line 43: 'Your request has been forwarded to the cooperative office. An administrator will process your application shortly.' | Context: 'Your request has been forwarded to the cooperative office. An administrator will process your application shortly.',
+Line 153: 'Health insurance up to ₹5 lakh' | Context: 'Health insurance up to ₹5 lakh',
+Line 201: 'Provides health insurance coverage of up to ₹5 lakh per family per year for secondary and tertiary hospitalization.' | Context: 'Provides health insurance coverage of up to ₹5 lakh per family per year for secondary and tertiary hospitalization.',
+Line 215: 'Up to ₹5,00,000' | Context: Expanded(child: _buildFeatureItem(Icons.security_rounded, languageProvider.strings.coverage, 'Up to ₹5,00,000')),
+Line 216: 'All family members' | Context: Expanded(child: _buildFeatureItem(Icons.family_restroom_rounded, languageProvider.strings.family, 'All family members')),
+Line 217: 'Network hospitals' | Context: Expanded(child: _buildFeatureItem(Icons.local_hospital_rounded, languageProvider.strings.hospitals, 'Network hospitals')),
+
+--- worker_welfare_profile_screen.dart ---
+Line 86: 'Worker Welfare Profile' | Context: 'Worker Welfare Profile',
+Line 120: 'Name' | Context: _buildDetailRow('Name', 'Ramesh Kumar'),
+Line 120: 'Ramesh Kumar' | Context: _buildDetailRow('Name', 'Ramesh Kumar'),
+Line 122: 'LCW202500123' | Context: _buildDetailRow(languageProvider.strings.memberId, 'LCW202500123'),
+Line 124: 'Cooperative' | Context: _buildDetailRow('Cooperative', 'Delhi Trades Co-op'),
+Line 124: 'Delhi Trades Co-op' | Context: _buildDetailRow('Cooperative', 'Delhi Trades Co-op'),
+Line 126: '12 Jan 2025' | Context: _buildDetailRow(languageProvider.strings.registrationDate, '12 Jan 2025'),
+Line 128: '+91 98765 43210' | Context: _buildDetailRow(languageProvider.strings.contactNumber, '+91 98765 43210'),
+Line 140: 'Update Profile' | Context: 'Update Profile',

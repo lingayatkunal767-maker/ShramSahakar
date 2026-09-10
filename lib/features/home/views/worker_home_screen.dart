@@ -191,12 +191,12 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 decoration: BoxDecoration(
                   color: const Color(0xFFFF0000), // Vibrant Emergency Red
                   borderRadius: BorderRadius.circular(13),
-                  boxShadow: [BoxShadow(color: const Color(0xFFFF0000).withOpacity(0.5), blurRadius: 10, offset: const Offset(0, 4))],
+                  boxShadow: [BoxShadow(color: const Color(0xFFFF0000).withValues(alpha: 0.5), blurRadius: 10, offset: const Offset(0, 4))],
                 ),
-                child: const Center(
+                child: Center(
                   child: Text(
-                    'SOS',
-                    style: TextStyle(
+                    languageProvider.strings.sos,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w900,
                       fontSize: 14,
@@ -218,7 +218,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '${s.goodMorning}, Ramesh 👋',
+          s.rameshNameWave,
           style: GoogleFonts.inter(
             fontSize: 22,
             fontWeight: FontWeight.w700,
@@ -414,7 +414,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                '${s.shift}: 09:00 - 18:00',
+                '${s.shift}: ${s.shiftTime0918}',
                 style: GoogleFonts.inter(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
@@ -540,7 +540,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            _earningsVisible ? '₹1,840' : '₹ ···',
+            _earningsVisible ? s.rupees1840 : s.rupeesEllipsis,
             style: GoogleFonts.inter(
               fontSize: _earningsVisible ? 22 : 22,
               fontWeight: FontWeight.w800,
@@ -627,7 +627,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                           style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                         ),
                         Text(
-                          'Amit Sharma',
+                          s.amitSharma,
                           style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF6B7280)),
                         ),
                       ],
@@ -662,7 +662,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                           const SizedBox(width: 5),
                           Flexible(
                             child: Text(
-                              'Greenwood Heights, Flat 402',
+                              s.greenwoodHeightsFlat402,
                               style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF191C1E), fontWeight: FontWeight.w500),
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -678,7 +678,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                             color: tealBg,
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: Text('2.4 km', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
+                          child: Text(s.distance2_4km, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
                         ),
                         const SizedBox(width: 8),
                         Text(s.inMins, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
@@ -754,7 +754,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
                 ),
                 Text(
-                  'Electrical Repair  ·  Today, 02:00 PM',
+                  s.electricalRepairToday,
                   style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w400, color: Colors.white.withValues(alpha: 0.7)),
                 ),
               ],
@@ -841,18 +841,18 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                           children: [
                             Flexible(
                               child: Text(
-                                'Pipe Leak Repair',
+                                s.pipeLeakRepair,
                                 style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
                             const SizedBox(width: 8),
-                            Text('1.8 km', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: primaryPurple)),
+                            Text(s.distance1_8km, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: primaryPurple)),
                           ],
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Tap Replacement & Pipe Inspection',
+                          s.tapReplacementPipeInspection,
                           style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280), fontWeight: FontWeight.w400),
                         ),
                         const SizedBox(height: 5),
@@ -860,7 +860,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                           children: [
                             const Icon(Icons.calendar_today_outlined, color: Color(0xFF6B7280), size: 12),
                             const SizedBox(width: 4),
-                            Text('Today, 02:00 PM', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                            Text(s.today0200PM, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
                           ],
                         ),
                       ],
@@ -889,14 +889,14 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                         MaterialPageRoute(
                           builder: (_) => WorkerServiceRequestScreen(
                             worker: {
-                              'name': 'Amit Sharma',
+                              'name': s.amitSharma,
                               'rating': 4.8,
-                              'color': Color(0xFF6B21A8),
+                              'color': const Color(0xFF6B21A8),
                               'initials': 'AS',
                             },
                             scheduledDate: languageProvider.strings.today,
                             scheduledTime: '10:30 AM',
-                            problem: 'Kitchen tap is leaking constantly and water pressure is fluctuating. Needs urgent inspection and replacement if required.',
+                            problem: s.kitchenTapLeaking,
                           ),
                         ),
                       );

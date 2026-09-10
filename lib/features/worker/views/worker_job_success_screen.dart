@@ -23,18 +23,20 @@ class WorkerJobSuccessScreen extends StatelessWidget {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
   }
 
   Widget _buildContent(BuildContext context) {
+    final s = languageProvider.strings;
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -170,11 +172,11 @@ class WorkerJobSuccessScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          _buildSummaryRow(icon: Icons.build_outlined, label: 'Service', value: languageProvider.strings.plumbingService),
+          _buildSummaryRow(icon: Icons.build_outlined, label: s.serviceLabel, value: languageProvider.strings.plumbingService),
           const SizedBox(height: 12),
-          _buildSummaryRow(icon: Icons.person_outline, label: languageProvider.strings.customer, value: 'Amit Sharma', isBoldValue: true),
+          _buildSummaryRow(icon: Icons.person_outline, label: languageProvider.strings.customer, value: s.amitSharma, isBoldValue: true),
           const SizedBox(height: 12),
-          _buildSummaryRow(icon: Icons.calendar_today_outlined, label: 'Date', value: languageProvider.strings.today),
+          _buildSummaryRow(icon: Icons.calendar_today_outlined, label: s.dateLabel, value: languageProvider.strings.today),
           const SizedBox(height: 12),
           _buildSummaryRow(icon: Icons.verified_outlined, label: languageProvider.strings.status, value: languageProvider.strings.completed, valueColor: const Color(0xFF006A61)),
           const SizedBox(height: 16),
@@ -307,7 +309,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'Rate follows Federation-approved pricing',
+                    s.rateFollowsFederation,
                     style: _appText(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF006A61)),
                   ),
                 ),
@@ -358,7 +360,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'You will see the payment status updated here after the customer completes the final payment.',
+            s.paymentStatusUpdatedHere,
             style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF6B7280), height: 1.4),
           ),
         ],
@@ -395,7 +397,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                   color: const Color(0xFFE5E7EB), // Gray
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text('Pending / Completed', style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
+                child: Text(s.pendingCompleted, style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
               ),
             ],
           ),
@@ -436,7 +438,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                         color: const Color(0xFFF2F4F6),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: Center(child: Text('Before-service photo', style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)))),
+                      child: Center(child: Text(s.beforeServicePhoto, style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)))),
                     ),
                   ],
                 ),
@@ -494,7 +496,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                         color: const Color(0xFFF2F4F6),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: Center(child: Text('After-service photo', style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)))),
+                      child: Center(child: Text(s.afterServicePhoto, style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)))),
                     ),
                   ],
                 ),
@@ -521,7 +523,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
               );
             },
             icon: const Icon(Icons.assignment_outlined, size: 18),
-            label: Text('View My Jobs', style: _appText(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white)),
+            label: Text(s.viewMyJobs, style: _appText(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white)),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF500088),
               foregroundColor: Colors.white,
@@ -539,7 +541,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
               // Action for earnings
             },
             icon: const Icon(Icons.account_balance, size: 18, color: Color(0xFF500088)),
-            label: Text('View Earnings', style: _appText(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF500088))),
+            label: Text(s.viewEarningsCard, style: _appText(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF500088))),
             style: OutlinedButton.styleFrom(
               backgroundColor: Colors.white,
               foregroundColor: const Color(0xFF500088),
