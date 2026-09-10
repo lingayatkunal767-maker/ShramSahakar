@@ -23,12 +23,13 @@ class WorkerEnrouteScreen extends StatelessWidget {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
@@ -111,7 +112,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        'Dispatch #8492',
+                        s.dispatch8492,
                         style: _appText(
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
@@ -135,7 +136,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                     const SizedBox(width: 4),
                     Flexible(
                       child: Text(
-                        'Cooperative Worker Guild Live Route',
+                        s.coopLiveRoute,
                         style: _appText(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
@@ -221,7 +222,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            "You're On The Way",
+                            s.youAreOnTheWay,
                             style: _appText(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
@@ -250,7 +251,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Customer Amit Sharma has been notified that you are traveling to the location.',
+                      s.customerNotified,
                       style: _appText(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
@@ -270,12 +271,14 @@ class WorkerEnrouteScreen extends StatelessWidget {
                         children: [
                           const Icon(Icons.access_time, size: 12, color: Colors.white),
                           const SizedBox(width: 6),
-                          Text(
-                            'Est. arrival: 8 mins • 2.4 km',
-                            style: _appText(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
+                          Flexible(
+                            child: Text(
+                              s.estArrival8mins,
+                              style: _appText(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ],
@@ -341,7 +344,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'ETA 10:22 AM (~8 mins)',
+                    s.eta1022AM,
                     style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                   ),
                 ],
@@ -371,7 +374,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
-                    'Satara Co-op Hub',
+                    s.sataraCoopHub,
                     style: _appText(fontSize: 9, color: Colors.white),
                   ),
                 ),
@@ -401,7 +404,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
-                    'Greenwood Hts F-402',
+                    s.greenwoodHtsF402,
                     style: _appText(fontSize: 9, color: Colors.white),
                   ),
                 ),
@@ -479,7 +482,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Emergency pipe leak repair',
+                        s.emergencyPipeLeak,
                         style: _appText(
                           fontSize: 12,
                           fontWeight: FontWeight.w400,
@@ -546,7 +549,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            'Amit Sharma',
+                            s.amitSharma,
                             style: _appText(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
@@ -559,7 +562,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Verified Resident Customer',
+                        s.verifiedResidentCustomer,
                         style: _appText(
                           fontSize: 11,
                           fontWeight: FontWeight.w400,
@@ -583,7 +586,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Today, 10:30 AM',
+                      s.today0200PM,
                       style: _appText(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -591,7 +594,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '(In 16 mins)',
+                      s.in16Mins,
                       style: _appText(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -637,7 +640,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  'Central Satara, Landmark: Near Apex Hospital',
+                                  s.centralSataraLandmark,
                                   style: _appText(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w400,
@@ -666,7 +669,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                                 const Icon(Icons.key, size: 12, color: Color(0xFF006F66)),
                                 const SizedBox(width: 4),
                                 Text(
-                                  'Gate Code: #402',
+                                  s.gateCode402,
                                   style: _appText(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
@@ -688,7 +691,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                                 const Icon(Icons.elevator, size: 12, color: Color(0xFF4C4452)),
                                 const SizedBox(width: 4),
                                 Text(
-                                  '4th Flr via Lift',
+                                  s.fourthFlrLift,
                                   style: _appText(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
@@ -738,7 +741,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: Text(
-                                    'Escrowed',
+                                    s.escrowed,
                                     style: _appText(
                                       fontSize: 9,
                                       fontWeight: FontWeight.w700,
@@ -903,7 +906,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                   const Icon(Icons.timeline, size: 18, color: Color(0xFF6B21A8)),
                   const SizedBox(width: 8),
                   Text(
-                    'Cooperative Job Lifecycle',
+                    s.coopJobLifecycle,
                     style: _appText(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
@@ -913,7 +916,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                 ],
               ),
               Text(
-                'Step 3 of 8',
+                s.step3of8,
                 style: _appText(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -1080,7 +1083,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
                   const Icon(Icons.location_on_outlined, size: 18, color: Colors.white),
                   const SizedBox(width: 8),
                   Text(
-                    "I've Arrived",
+                    s.iveArrived,
                     style: _appText(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -1093,7 +1096,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Tap this when you reach Greenwood Heights to notify Amit and unlock the inspection checklist.',
+            s.tapWhenReach,
             style: _appText(
               fontSize: 10,
               fontWeight: FontWeight.w400,

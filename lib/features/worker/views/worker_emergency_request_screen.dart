@@ -93,7 +93,7 @@ class _WorkerEmergencyRequestScreenState
           ),
           const SizedBox(height: 16),
           Text(
-            'Request Accepted!',
+            s.requestAccepted,
             style: GoogleFonts.inter(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
@@ -122,7 +122,7 @@ class _WorkerEmergencyRequestScreenState
                 elevation: 0,
               ),
               child: Text(
-                'Go to Navigation',
+                s.goToNavigation,
                 style: GoogleFonts.inter(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -136,12 +136,13 @@ class _WorkerEmergencyRequestScreenState
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
@@ -187,7 +188,7 @@ class _WorkerEmergencyRequestScreenState
                               color: const Color(0xFF0F172A)),
                         ),
                         Text(
-                          'Urgent service needed',
+                          s.urgentServiceNeeded,
                           style: GoogleFonts.inter(
                               fontSize: 12, color: const Color(0xFF64748B)),
                         ),
@@ -209,7 +210,7 @@ class _WorkerEmergencyRequestScreenState
                             color: Color(0xFFEA580C), size: 14),
                         const SizedBox(width: 4),
                         Text(
-                          'High Priority',
+                          s.highPriority,
                           style: GoogleFonts.inter(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
@@ -307,7 +308,7 @@ class _WorkerEmergencyRequestScreenState
                           color: const Color(0xFFBA1A1A)),
                     ),
                     Text(
-                      'Just now',
+                      s.justNow,
                       style: GoogleFonts.inter(
                           fontSize: 11, color: const Color(0xFF94A3B8)),
                     ),
@@ -330,12 +331,12 @@ class _WorkerEmergencyRequestScreenState
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Auto-decline in',
+                          s.autoDeclineIn,
                           style: GoogleFonts.inter(
                               fontSize: 11, color: const Color(0xFFBA1A1A)),
                         ),
                         Text(
-                          '$_secondsRemaining sec',
+                          s.autoDeclineSec(_secondsRemaining),
                           style: GoogleFonts.inter(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
@@ -383,8 +384,8 @@ class _WorkerEmergencyRequestScreenState
                   Container(
                     width: 56,
                     height: 56,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFE0E7FF),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFE0E7FF),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.person,
@@ -416,7 +417,7 @@ class _WorkerEmergencyRequestScreenState
                       children: [
                         Flexible(
                           child: Text(
-                            'Rohit Sharma',
+                            s.rohitSharma,
                             style: GoogleFonts.inter(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
@@ -445,7 +446,7 @@ class _WorkerEmergencyRequestScreenState
                             color: Color(0xFFF59E0B), size: 14),
                         const SizedBox(width: 4),
                         Text(
-                          '(4.5)',
+                          s.rating4_5,
                           style: GoogleFonts.inter(
                               fontSize: 12, color: const Color(0xFF64748B)),
                         ),
@@ -465,8 +466,8 @@ class _WorkerEmergencyRequestScreenState
             icon: Icons.phone_rounded,
             iconColor: const Color(0xFF7E22CE),
             iconBg: const Color(0xFFF3E8FF),
-            label: 'Phone Number',
-            value: '+91 98765 43210',
+            label: s.phoneNumberLabel,
+            value: s.phoneDummy,
           ),
           const SizedBox(height: 14),
 
@@ -558,14 +559,14 @@ class _WorkerEmergencyRequestScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Customer Location',
+                        s.customerLocation,
                         style: GoogleFonts.inter(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: const Color(0xFF0F172A)),
                       ),
                       Text(
-                        'Greenwood Heights, Flat 402',
+                        s.greenwoodHeightsOnly,
                         style: GoogleFonts.inter(
                             fontSize: 11, color: const Color(0xFF64748B)),
                         overflow: TextOverflow.ellipsis,
@@ -744,7 +745,7 @@ class _WorkerEmergencyRequestScreenState
             iconBg: const Color(0xFFF3E8FF),
             iconColor: const Color(0xFF7E22CE),
             label: languageProvider.strings.messageCustomer,
-            sub: 'Quick message',
+            sub: s.quickMessage,
             onTap: () {},
           ),
         ),
@@ -810,22 +811,22 @@ class _WorkerEmergencyRequestScreenState
     final notes = [
       (
         Icons.warning_amber_rounded,
-        Color(0xFFF59E0B),
-        Color(0xFFFFFBEB),
-        'Carry full toolkit',
-        'Emergency jobs require immediate readiness. Bring all essential tools.',
+        const Color(0xFFF59E0B),
+        const Color(0xFFFFFBEB),
+        s.carryFullToolkit,
+        s.emergencyJobsRequire,
       ),
       (
         Icons.health_and_safety_outlined,
-        Color(0xFF059669),
-        Color(0xFFECFDF5),
+        const Color(0xFF059669),
+        const Color(0xFFECFDF5),
         languageProvider.strings.safetyFirst,
         languageProvider.strings.safetyFirstDesc,
       ),
       (
         Icons.info_outline,
-        Color(0xFF2563EB),
-        Color(0xFFEFF6FF),
+        const Color(0xFF2563EB),
+        const Color(0xFFEFF6FF),
         languageProvider.strings.documentJob,
         languageProvider.strings.documentJobDesc,
       ),

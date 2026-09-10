@@ -12,18 +12,20 @@ class WorkerWelfareProfileScreen extends StatelessWidget {
   static const Color textGray = Color(0xFF6B7280);
   static const Color cardShadow = Color(0x0A000000);
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
   }
 
   Widget _buildContent(BuildContext context) {
+    final s = languageProvider.strings;
     return Scaffold(
       backgroundColor: bgGray,
       appBar: AppBar(
@@ -73,7 +75,7 @@ class WorkerWelfareProfileScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Worker Welfare Profile',
+                          s.workerWelfareProfile,
                           style: GoogleFonts.inter(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
@@ -107,15 +109,15 @@ class WorkerWelfareProfileScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  _buildDetailRow('Name', 'Ramesh Kumar'),
+                  _buildDetailRow(s.nameLabel, s.rameshKumar),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
                   _buildDetailRow(languageProvider.strings.memberId, 'LCW202500123'),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
-                  _buildDetailRow('Cooperative', 'Delhi Trades Co-op'),
+                  _buildDetailRow(s.cooperativeLabel, s.delhiTradesCoop),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
-                  _buildDetailRow(languageProvider.strings.registrationDate, '12 Jan 2025'),
+                  _buildDetailRow(languageProvider.strings.registrationDate, s.jan12_2025),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
-                  _buildDetailRow(languageProvider.strings.contactNumber, '+91 98765 43210'),
+                  _buildDetailRow(languageProvider.strings.contactNumber, s.phoneDummy),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
                   _buildDetailRow(languageProvider.strings.address, 'Greenwood Heights, Flat 402,\nDelhi - 110042'),
                   const Divider(color: Color(0xFFF3F4F6), height: 1),
@@ -127,7 +129,7 @@ class WorkerWelfareProfileScreen extends StatelessWidget {
                         const Icon(Icons.edit_outlined, color: primaryPurple, size: 20),
                         const SizedBox(width: 12),
                         Text(
-                          'Update Profile',
+                          s.updateProfile,
                           style: GoogleFonts.inter(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,

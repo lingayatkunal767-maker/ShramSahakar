@@ -33,12 +33,13 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
     super.dispose();
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
@@ -130,7 +131,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        'PRO',
+                        s.pro,
                         style: GoogleFonts.inter(
                           color: const Color(0xFF2D0050),
                           fontSize: 9,
@@ -234,7 +235,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                   const Icon(Icons.verified_rounded, color: Color(0xFF006A61), size: 14),
                   const SizedBox(width: 4),
                   Text(
-                    'Co-op Retained 100%',
+                    languageProvider.strings.coopRetained100,
                     style: GoogleFonts.inter(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
@@ -248,7 +249,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
         ),
         const SizedBox(height: 4),
         Text(
-          'Track your income and payments',
+          languageProvider.strings.trackIncomeAndPayments,
           style: GoogleFonts.inter(
             fontSize: 14,
             color: const Color(0xFF6B7280),
@@ -305,7 +306,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           const SizedBox(height: 12),
           _buildEarningsBreakdown(),
           const SizedBox(height: 24),
-          _buildSectionHeader('Recent Jobs', onViewAll: () {}),
+          _buildSectionHeader(languageProvider.strings.recentJobs, onViewAll: () {}),
           const SizedBox(height: 12),
           _buildRecentJobs(),
           const SizedBox(height: 28),
@@ -341,7 +342,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                   ),
                   const SizedBox(width: 12),
                   Text(
-                    "Today's Earnings",
+                    languageProvider.strings.todaysEarnings,
                     style: GoogleFonts.inter(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
@@ -368,7 +369,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      'Live',
+                      languageProvider.strings.liveTag,
                       style: GoogleFonts.inter(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -390,7 +391,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    '₹1,650',
+                    languageProvider.strings.rs1650,
                     style: GoogleFonts.inter(
                       fontSize: 36,
                       fontWeight: FontWeight.w800,
@@ -407,7 +408,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                     const Icon(Icons.arrow_upward_rounded, color: Color(0xFF059669), size: 14),
                     const SizedBox(width: 2),
                     Text(
-                      '12% vs. yesterday',
+                      languageProvider.strings.vsYesterday,
                       style: GoogleFonts.inter(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -427,9 +428,9 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
             children: [
               _buildStatItem(languageProvider.strings.completedJobs, '2'),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
-              _buildStatItem('Active Hours', '4h 20m'),
+              _buildStatItem(languageProvider.strings.activeHours, languageProvider.strings.hours4m20),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
-              _buildStatItem(languageProvider.strings.avgPerJob, '₹825'),
+              _buildStatItem(s.avgPerJob, s.rupees825),
             ],
           ),
         ],
@@ -487,7 +488,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Next Payout',
+                  languageProvider.strings.nextPayout,
                   style: GoogleFonts.inter(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -496,7 +497,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '21 May 2025',
+                  languageProvider.strings.date21May2025,
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -505,7 +506,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Earnings will be transferred to your bank account.',
+                  languageProvider.strings.earningsTransferToBank,
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     fontWeight: FontWeight.w400,
@@ -537,7 +538,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
         GestureDetector(
           onTap: onViewAll,
           child: Text(
-            'View All',
+            languageProvider.strings.viewAllBtn,
             style: GoogleFonts.inter(
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -562,22 +563,22 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           _buildBreakdownRow(
             icon: Icons.person_outline_rounded,
             title: languageProvider.strings.labourEarnings,
-            subtitle: '2 verified visits @ ₹600 each',
-            amount: '₹1,200',
+            subtitle: languageProvider.strings.twoVerifiedVisits,
+            amount: languageProvider.strings.rs1200,
           ),
           const Divider(color: Color(0xFFF2F4F6), height: 1, indent: 56),
           _buildBreakdownRow(
             icon: Icons.access_time_rounded,
             title: languageProvider.strings.visitingInspectionCharges,
-            subtitle: '2 visits @ ₹150 each',
-            amount: '₹300',
+            subtitle: languageProvider.strings.twoVisits,
+            amount: languageProvider.strings.rs300,
           ),
           const Divider(color: Color(0xFFF2F4F6), height: 1, indent: 56),
           _buildBreakdownRow(
             icon: Icons.build_outlined,
-            title: 'Other Worker Earnings',
-            subtitle: 'Tool charges / extra work',
-            amount: '₹150',
+            title: languageProvider.strings.otherWorkerEarnings,
+            subtitle: languageProvider.strings.toolChargesExtraWork,
+            amount: languageProvider.strings.rs150,
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -597,7 +598,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Total earnings after co-op deduction',
+                        languageProvider.strings.totalEarningsAfterDeduction,
                         style: GoogleFonts.inter(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -605,7 +606,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                         ),
                       ),
                       Text(
-                        '100% retained by the co-op',
+                        languageProvider.strings.retainedByCoop,
                         style: GoogleFonts.inter(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
@@ -616,7 +617,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                   ),
                 ),
                 Text(
-                  '₹1,650',
+                  languageProvider.strings.rs1650,
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -694,9 +695,9 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
         _buildJobCard(
           icon: Icons.plumbing_rounded,
           title: languageProvider.strings.plumbingService,
-          date: '20 May 2025 · 10:30 AM',
-          location: 'Greenwood Heights, Flat 402',
-          amount: '₹750',
+          date: languageProvider.strings.date20May1030AM,
+          location: languageProvider.strings.locationGreenwood,
+          amount: languageProvider.strings.rs750,
           status: languageProvider.strings.completed,
           onTap: () {
             Navigator.push(
@@ -708,10 +709,10 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
         const SizedBox(height: 12),
         _buildJobCard(
           icon: Icons.plumbing_rounded,
-          title: 'Plumbing Repair',
-          date: '18 May 2025 · 02:15 PM',
-          location: 'Sector 12, Mumbai',
-          amount: '₹900',
+          title: languageProvider.strings.plumbingRepair,
+          date: languageProvider.strings.date18May0215PM,
+          location: languageProvider.strings.locationSector12Mumbai,
+          amount: languageProvider.strings.rs900,
           status: languageProvider.strings.completed,
           onTap: () {
             Navigator.push(
@@ -874,7 +875,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "This Week's Earnings",
+                    languageProvider.strings.thisWeeksEarnings,
                     style: GoogleFonts.inter(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
@@ -882,7 +883,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                     ),
                   ),
                   Text(
-                    "19 May – 25 May 2025",
+                    languageProvider.strings.weekDateRange,
                     style: GoogleFonts.inter(
                       fontSize: 11,
                       fontWeight: FontWeight.w400,
@@ -903,7 +904,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    '₹8,450',
+                    languageProvider.strings.rs8450,
                     style: GoogleFonts.inter(
                       fontSize: 36,
                       fontWeight: FontWeight.w800,
@@ -920,7 +921,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                     const Icon(Icons.arrow_upward_rounded, color: Color(0xFF059669), size: 14),
                     const SizedBox(width: 2),
                     Text(
-                      '18% vs. last week',
+                      languageProvider.strings.vsLastWeek,
                       style: GoogleFonts.inter(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -938,9 +939,9 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
             children: [
               _buildStatItem(languageProvider.strings.completedJobs, '6'),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
-              _buildStatItem('Active Hours', '14h 20m'),
+              _buildStatItem(languageProvider.strings.activeHours, languageProvider.strings.hours14m20),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
-              _buildStatItem(languageProvider.strings.avgPerJob, '₹1,408'),
+              _buildStatItem(languageProvider.strings.avgPerJob, languageProvider.strings.rs1408),
             ],
           ),
           const SizedBox(height: 24),
@@ -978,7 +979,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                 interval: 1,
                 getTitlesWidget: (value, meta) {
                   final titles = [
-                    'Mon\n19', 'Tue\n20', 'Wed\n21', 'Thu\n22', 'Fri\n23', 'Sat\n24', 'Sun\n25'
+                    languageProvider.strings.mon19, languageProvider.strings.tue20, languageProvider.strings.wed21, languageProvider.strings.thu22, languageProvider.strings.fri23, languageProvider.strings.sat24, languageProvider.strings.sun25
                   ];
                   if (value.toInt() >= 0 && value.toInt() < titles.length) {
                     return Padding(
@@ -1006,10 +1007,10 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                 reservedSize: 24,
                 getTitlesWidget: (value, meta) {
                   if (value == 0) return _buildYAxisLabel('0');
-                  if (value == 1000) return _buildYAxisLabel('1k');
-                  if (value == 2000) return _buildYAxisLabel('2k');
-                  if (value == 3000) return _buildYAxisLabel('3k');
-                  if (value == 4000) return _buildYAxisLabel('4k');
+                  if (value == 1000) return _buildYAxisLabel(s.oneK);
+                  if (value == 2000) return _buildYAxisLabel(s.twoK);
+                  if (value == 3000) return _buildYAxisLabel(s.threeK);
+                  if (value == 4000) return _buildYAxisLabel(s.fourK);
                   return const Text('');
                 },
               ),
@@ -1073,7 +1074,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                     ),
                     children: [
                       TextSpan(
-                        text: '\nThu, 22 May',
+                        text: languageProvider.strings.thu22May,
                         style: GoogleFonts.inter(
                           color: const Color(0xFF6B7280),
                           fontWeight: FontWeight.w500,
@@ -1119,22 +1120,22 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           _buildBreakdownRow(
             icon: Icons.person_outline_rounded,
             title: languageProvider.strings.labourEarnings,
-            subtitle: '5 verified visits @ ₹1,120 each',
-            amount: '₹5,600',
+            subtitle: languageProvider.strings.fiveVerifiedVisits,
+            amount: languageProvider.strings.rs5600,
           ),
           const Divider(color: Color(0xFFF2F4F6), height: 1, indent: 56),
           _buildBreakdownRow(
             icon: Icons.access_time_rounded,
             title: languageProvider.strings.visitingInspectionCharges,
-            subtitle: '6 visits @ ₹200 each',
-            amount: '₹1,200',
+            subtitle: languageProvider.strings.sixVisits,
+            amount: languageProvider.strings.rs1200,
           ),
           const Divider(color: Color(0xFFF2F4F6), height: 1, indent: 56),
           _buildBreakdownRow(
             icon: Icons.build_outlined,
-            title: 'Other Worker Earnings',
-            subtitle: 'Tool charges / extra work',
-            amount: '₹650',
+            title: languageProvider.strings.otherWorkerEarnings,
+            subtitle: languageProvider.strings.toolChargesExtraWork,
+            amount: languageProvider.strings.rs650,
           ),
         ],
       ),
@@ -1158,7 +1159,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Weekly Summary',
+                  languageProvider.strings.weeklySummary,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -1167,7 +1168,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Your earnings are 18% higher\nthan last week. Keep it up!',
+                  languageProvider.strings.weeklySummaryDesc,
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
@@ -1203,7 +1204,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           const SizedBox(height: 16),
           _buildThisMonthEarningsCard(),
           const SizedBox(height: 24),
-          _buildSectionHeader('Monthly Breakdown', onViewAll: () {}),
+          _buildSectionHeader(languageProvider.strings.monthlyBreakdown, onViewAll: () {}),
           const SizedBox(height: 12),
           _buildThisMonthEarningsBreakdown(),
           const SizedBox(height: 28),
@@ -1222,7 +1223,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           onPressed: () {},
         ),
         Text(
-          'May 2025',
+          languageProvider.strings.may2025,
           style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w700,
@@ -1264,7 +1265,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "This Month's Earnings",
+                    languageProvider.strings.thisMonthsEarnings,
                     style: GoogleFonts.inter(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
@@ -1272,7 +1273,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                     ),
                   ),
                   Text(
-                    "19 May – 31 May 2025",
+                    languageProvider.strings.monthDateRange,
                     style: GoogleFonts.inter(
                       fontSize: 11,
                       fontWeight: FontWeight.w400,
@@ -1293,7 +1294,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    '₹18,450',
+                    languageProvider.strings.rs18450,
                     style: GoogleFonts.inter(
                       fontSize: 36,
                       fontWeight: FontWeight.w800,
@@ -1310,7 +1311,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                     const Icon(Icons.arrow_upward_rounded, color: Color(0xFF059669), size: 14),
                     const SizedBox(width: 2),
                     Text(
-                      '22% vs. last month',
+                      languageProvider.strings.vsLastMonth,
                       style: GoogleFonts.inter(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -1326,11 +1327,11 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildStatItem(languageProvider.strings.completedJobs, '22'),
+              _buildStatItem(s.completedJobs, s.twentyTwo),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
-              _buildStatItem('Active Hours', '68h 30m'),
+              _buildStatItem(languageProvider.strings.activeHours, languageProvider.strings.hours68m30),
               Container(width: 1, height: 30, color: const Color(0xFFF2F4F6)),
-              _buildStatItem(languageProvider.strings.avgPerJob, '₹839'),
+              _buildStatItem(languageProvider.strings.avgPerJob, languageProvider.strings.rs839),
             ],
           ),
           const SizedBox(height: 24),
@@ -1371,7 +1372,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                 showTitles: true,
                 reservedSize: 32,
                 getTitlesWidget: (double value, TitleMeta meta) {
-                  final titles = ['1-7\nMay', '8-14\nMay', '15-21\nMay', '22-31\nMay'];
+                  final titles = [languageProvider.strings.may1to7, languageProvider.strings.may8to14, languageProvider.strings.may15to21, languageProvider.strings.may22to31];
                   if (value.toInt() >= 0 && value.toInt() < titles.length) {
                     return Padding(
                       padding: const EdgeInsets.only(top: 8.0),
@@ -1400,7 +1401,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                   if (value == 0) return _buildYAxisLabel('0');
                   if (value == 2000) return _buildYAxisLabel('2k');
                   if (value == 4000) return _buildYAxisLabel('4k');
-                  if (value == 6000) return _buildYAxisLabel('6k');
+                  if (value == 6000) return _buildYAxisLabel(s.sixK);
                   return const Text('');
                 },
               ),
@@ -1484,22 +1485,22 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
           _buildBreakdownRow(
             icon: Icons.person_outline_rounded,
             title: languageProvider.strings.labourEarnings,
-            subtitle: '22 verified visits @ ₹680 each',
-            amount: '₹14,950',
+            subtitle: languageProvider.strings.twentytwoVerifiedVisits,
+            amount: languageProvider.strings.rs14950,
           ),
           const Divider(color: Color(0xFFF2F4F6), height: 1, indent: 56),
           _buildBreakdownRow(
             icon: Icons.access_time_rounded,
             title: languageProvider.strings.visitingInspectionCharges,
-            subtitle: '2 visits @ ₹150 each',
-            amount: '₹2,400',
+            subtitle: languageProvider.strings.twoVisits,
+            amount: languageProvider.strings.rs2400,
           ),
           const Divider(color: Color(0xFFF2F4F6), height: 1, indent: 56),
           _buildBreakdownRow(
             icon: Icons.build_outlined,
-            title: 'Other Worker Earnings',
-            subtitle: 'Tool charges / extra work',
-            amount: '₹1,100',
+            title: languageProvider.strings.otherWorkerEarnings,
+            subtitle: languageProvider.strings.toolChargesExtraWork,
+            amount: languageProvider.strings.rs1100,
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -1519,7 +1520,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Total earnings after co-op deduction',
+                        languageProvider.strings.totalEarningsAfterDeduction,
                         style: GoogleFonts.inter(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -1527,7 +1528,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                         ),
                       ),
                       Text(
-                        '100% retained by the co-op',
+                        languageProvider.strings.retainedByCoop,
                         style: GoogleFonts.inter(
                           fontSize: 10,
                           fontWeight: FontWeight.w500,
@@ -1538,7 +1539,7 @@ class _WorkerEarningsScreenState extends State<WorkerEarningsScreen> with Single
                   ),
                 ),
                 Text(
-                  '₹18,450',
+                  languageProvider.strings.rs18450,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,

@@ -37,12 +37,13 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
     super.dispose();
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
@@ -176,7 +177,7 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
           _buildBenefitItem(
             icon: Icons.school_rounded,
             title: languageProvider.strings.educationSupport,
-            subtitle: "Support for your children's education",
+            subtitle: s.educationSupportDesc,
             status: languageProvider.strings.active,
             statusColor: const Color(0xFF059669),
             statusBg: const Color(0xFFD1FAE5),
@@ -281,7 +282,7 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
             icon: Icons.health_and_safety_rounded,
             iconColor: const Color(0xFF059669),
             title: languageProvider.strings.ayushmanName,
-            subtitle: 'Health insurance up to ₹5 lakh',
+            subtitle: s.healthInsuranceUpTo5Lakh,
             onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerSchemeDetailsScreen()));
             },
@@ -383,8 +384,8 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
             icon: Icons.health_and_safety_rounded,
             iconColor: const Color(0xFF059669),
             title: languageProvider.strings.ayushmanName,
-            applicationId: '#WB123456',
-            appliedOn: '12 Aug 2025',
+            applicationId: s.applicationWB123456,
+            appliedOn: s.aug12_2025,
             status: languageProvider.strings.approved,
             statusColor: const Color(0xFF059669),
             statusBg: const Color(0xFFD1FAE5),
@@ -397,8 +398,8 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
             icon: Icons.account_balance_rounded,
             iconColor: const Color(0xFF059669),
             title: languageProvider.strings.pensionSchemeName,
-            applicationId: '#WB789012',
-            appliedOn: '05 Aug 2025',
+            applicationId: s.applicationWB789012,
+            appliedOn: s.aug5_2025,
             status: languageProvider.strings.underReview,
             statusColor: const Color(0xFFD97706),
             statusBg: const Color(0xFFFEF3C7),
@@ -411,8 +412,8 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
             icon: Icons.build_rounded,
             iconColor: primaryPurple,
             title: languageProvider.strings.skillSchemeName,
-            applicationId: '#WB345678',
-            appliedOn: '28 Jul 2025',
+            applicationId: s.applicationWB345678,
+            appliedOn: s.jul28_2025,
             status: languageProvider.strings.rejected,
             statusColor: const Color(0xFFDC2626),
             statusBg: const Color(0xFFFEE2E2),
@@ -432,7 +433,7 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
       physics: const BouncingScrollPhysics(),
       child: Row(
         children: [
-          _buildFilterPill('All', 0),
+          _buildFilterPill(s.allFilter, 0),
           const SizedBox(width: 8),
           _buildFilterPill(languageProvider.strings.pending, 1),
           const SizedBox(width: 8),
@@ -513,12 +514,12 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Application ID: $applicationId',
+                    s.applicationIdLabel(applicationId),
                     style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: textGray),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Applied on: $appliedOn',
+                    s.appliedOnLabel(appliedOn),
                     style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w400, color: textGray),
                   ),
                 ],

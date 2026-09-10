@@ -6,12 +6,13 @@ import '../../../l10n/worker_strings.dart';
 class MembershipPaymentsScreen extends StatelessWidget {
   const MembershipPaymentsScreen({super.key});
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
@@ -58,7 +59,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Membership\nPayments',
+                          s.membershipPaymentsTitle,
                           style: GoogleFonts.inter(
                             color: textDark,
                             fontSize: 20,
@@ -92,7 +93,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                         const Icon(Icons.receipt_long, color: primaryPurple, size: 12),
                         const SizedBox(width: 6),
                         Text(
-                          'Ledger #GW-\n4409',
+                          s.ledgerGw4409,
                           style: GoogleFonts.inter(
                             color: primaryPurple,
                             fontSize: 11,
@@ -149,7 +150,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'AFFILIATED SOCIETY DUES',
+                                      s.affiliatedSocietyDuesCaps,
                                       style: GoogleFonts.inter(
                                         color: textGray,
                                         fontSize: 11,
@@ -159,7 +160,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      'Membership Fee Status',
+                                      s.membershipFeeStatus,
                                       style: GoogleFonts.inter(
                                         color: textDark,
                                         fontSize: 15,
@@ -210,7 +211,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Current Period',
+                                        s.currentPeriod,
                                         style: GoogleFonts.inter(
                                           color: textGray,
                                           fontSize: 12,
@@ -218,7 +219,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        'September 2026',
+                                        s.september2026,
                                         style: GoogleFonts.inter(
                                           color: textDark,
                                           fontSize: 14,
@@ -241,7 +242,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Next Renewal',
+                                        s.nextRenewal,
                                         style: GoogleFonts.inter(
                                           color: textGray,
                                           fontSize: 12,
@@ -249,7 +250,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        '01 Oct 2026',
+                                        s.oct1_2026,
                                         style: GoogleFonts.inter(
                                           color: textDark,
                                           fontSize: 14,
@@ -272,7 +273,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
-                                  'Dues settled directly through Bandra Trades Co-op ledger.',
+                                  s.duesSettledDirectly,
                                   style: GoogleFonts.inter(
                                     color: const Color(0xFF94A3B8),
                                     fontSize: 12,
@@ -308,7 +309,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'Monthly fees support member solidarity relief, group accident coverage, and guild trade administration.',
+                              s.monthlyFeesSupport,
                               style: GoogleFonts.inter(
                                 color: const Color(0xFF334155),
                                 fontSize: 13,
@@ -326,7 +327,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            'PAYMENT HISTORY',
+                            s.paymentHistoryCaps,
                             style: GoogleFonts.inter(
                               color: textGray,
                               fontSize: 12,
@@ -344,7 +345,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
-                            '6 Records',
+                            s.sixRecords,
                             style: GoogleFonts.inter(
                               color: const Color(0xFF475569),
                               fontSize: 10,
@@ -357,7 +358,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                         const SizedBox(width: 4),
                         Flexible(
                           child: Text(
-                            'Society Ledger Sync',
+                            s.societyLedgerSync,
                             style: GoogleFonts.inter(
                               color: primaryPurple,
                               fontSize: 11,
@@ -371,13 +372,13 @@ class MembershipPaymentsScreen extends StatelessWidget {
                     const SizedBox(height: 12),
                     
                     // History List
-                    _buildHistoryItem('September 2026', '02 Sep 2026', isCurrent: true),
+                    _buildHistoryItem(s.september2026, s.sep2_2026, isCurrent: true, s: s),
                     const SizedBox(height: 12),
-                    _buildHistoryItem('August 2026', '03 Aug 2026'),
+                    _buildHistoryItem(s.august2026, s.aug3_2026, s: s),
                     const SizedBox(height: 12),
-                    _buildHistoryItem('July 2026', '01 Jul 2026'),
+                    _buildHistoryItem(s.july2026, s.jul1_2026, s: s),
                     const SizedBox(height: 12),
-                    _buildHistoryItem('June 2026', '05 Jun 2026'),
+                    _buildHistoryItem(s.june2026, s.jun5_2026, s: s),
                     const SizedBox(height: 80), // Padding for bottom bar
                   ],
                 ),
@@ -416,7 +417,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(
-                      'Current dues up to date',
+                      s.currentDuesUpToDate,
                       style: GoogleFonts.inter(
                         color: const Color(0xFF475569),
                         fontSize: 14,
@@ -436,7 +437,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Text(
-                'No Pending Dues',
+                s.noPendingDues,
                 style: GoogleFonts.inter(
                   color: greenColor,
                   fontSize: 13,
@@ -450,7 +451,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHistoryItem(String month, String date, {bool isCurrent = false}) {
+  Widget _buildHistoryItem(String month, String date, {bool isCurrent = false, required WorkerStrings s}) {
     const Color greenColor = Color(0xFF059669);
     
     return Container(
@@ -505,7 +506,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
-                          'Current',
+                          s.currentLabel,
                           style: GoogleFonts.inter(
                             color: greenColor,
                             fontSize: 10,
@@ -521,7 +522,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                   children: [
                     Flexible(
                       child: Text(
-                        'Membership Fee',
+                        s.membershipFeeLabel,
                         style: GoogleFonts.inter(
                           color: const Color(0xFF64748B),
                           fontSize: 13,
@@ -535,7 +536,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                     ),
                     Flexible(
                       child: Text(
-                        'Paid on $date',
+                        s.paidOnDate(date),
                         style: GoogleFonts.inter(
                           color: const Color(0xFF065F46),
                           fontSize: 13,

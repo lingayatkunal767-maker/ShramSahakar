@@ -35,7 +35,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Dispute Feedback',
+                  languageProvider.strings.disputeFeedbackTitle,
                   style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                 ),
                 IconButton(
@@ -46,12 +46,12 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'If you believe the customer left inaccurate feedback, you can dispute it by providing proof (e.g., photos of completed work).',
+              languageProvider.strings.disputeFeedbackDesc,
               style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280), height: 1.5),
             ),
             const SizedBox(height: 24),
             Text(
-              'Upload Proof Photo',
+              languageProvider.strings.uploadProofPhoto,
               style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
             ),
             const SizedBox(height: 8),
@@ -69,7 +69,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                   const Icon(Icons.add_a_photo_outlined, color: Color(0xFF9CA3AF), size: 32),
                   const SizedBox(height: 8),
                   Text(
-                    'Tap to upload or take photo',
+                    languageProvider.strings.tapToUploadTake,
                     style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280)),
                   ),
                 ],
@@ -77,14 +77,14 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              'Reason for Dispute',
+              languageProvider.strings.reasonForDispute,
               style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
             ),
             const SizedBox(height: 8),
             TextField(
               maxLines: 3,
               decoration: InputDecoration(
-                hintText: 'Explain your side...',
+                hintText: languageProvider.strings.explainYourSide,
                 hintStyle: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF9CA3AF)),
                 filled: true,
                 fillColor: const Color(0xFFF9FAFB),
@@ -110,7 +110,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                   Navigator.pop(ctx);
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Dispute submitted for review', style: GoogleFonts.inter()),
+                      content: Text(languageProvider.strings.disputeSubmitted, style: GoogleFonts.inter()),
                       backgroundColor: greenText,
                       behavior: SnackBarBehavior.floating,
                     ),
@@ -123,7 +123,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   elevation: 0,
                 ),
-                child: Text('Submit Proof', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
+                child: Text(languageProvider.strings.submitProofBtn, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
               ),
             ),
           ],
@@ -132,12 +132,13 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
@@ -151,7 +152,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
         elevation: 0,
         iconTheme: const IconThemeData(color: Color(0xFF191C1E)),
         title: Text(
-          'Completed Job',
+          languageProvider.strings.completedJobTitle,
           style: GoogleFonts.inter(
             color: const Color(0xFF191C1E),
             fontSize: 18,
@@ -162,7 +163,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.download_rounded, color: primaryPurple),
             onPressed: () {},
-            tooltip: 'Download Invoice',
+            tooltip: languageProvider.strings.downloadInvoice,
           ),
         ],
       ),
@@ -204,7 +205,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '12 Sep 2025 • 04:30 PM',
+                          languageProvider.strings.date12Sep2025,
                           style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF6B7280)),
                         ),
                       ],
@@ -232,7 +233,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                'Pipe Leak Repair & Inspection',
+                                languageProvider.strings.pipeLeakRepairInsp,
                                 style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280)),
                               ),
                             ],
@@ -247,7 +248,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
               
               // Financial Breakdown
               Text(
-                'Financial Breakdown',
+                languageProvider.strings.financialBreakdown,
                 style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
               ),
               const SizedBox(height: 12),
@@ -263,16 +264,16 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Service Charge (2.5 hrs)', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4C4452))),
-                        Text('₹450', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+                        Text(languageProvider.strings.serviceCharge2_5hrs, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4C4452))),
+                        Text(languageProvider.strings.rs450, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
                       ],
                     ),
                     const SizedBox(height: 12),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Materials Cost', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4C4452))),
-                        Text('₹150', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+                        Text(languageProvider.strings.materialsCost, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4C4452))),
+                        Text(languageProvider.strings.rs150, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
                       ],
                     ),
                     const SizedBox(height: 12),
@@ -281,20 +282,20 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Total Paid', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
-                        Text('₹600', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: greenText)),
+                        Text(languageProvider.strings.totalPaid, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                        Text(languageProvider.strings.rs600, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: greenText)),
                       ],
                     ),
                     const SizedBox(height: 12),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      decoration: BoxDecoration(color: greenBadge.withOpacity(0.5), borderRadius: BorderRadius.circular(8)),
+                      decoration: BoxDecoration(color: greenBadge.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(8)),
                       child: Row(
                         children: [
                           const Icon(Icons.check_circle_rounded, color: greenText, size: 14),
                           const SizedBox(width: 8),
                           Text(
-                            'Paid via UPI by Customer',
+                            languageProvider.strings.paidViaUPICustomer,
                             style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: greenText),
                           ),
                         ],
@@ -307,7 +308,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
               
               // Customer Feedback & Rating
               Text(
-                'Customer Feedback',
+                languageProvider.strings.customerFeedbackTitle,
                 style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
               ),
               const SizedBox(height: 12),
@@ -334,7 +335,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      '"Worker fixed the pipe but left a bit of a mess in the kitchen. Also arrived 10 mins late."',
+                      languageProvider.strings.customerFeedbackSample,
                       style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4C4452), fontStyle: FontStyle.italic),
                     ),
                     const SizedBox(height: 16),
@@ -345,7 +346,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            'Do you think this feedback is inaccurate?',
+                            languageProvider.strings.isFeedbackInaccurate,
                             style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)),
                           ),
                         ),
@@ -355,7 +356,7 @@ class WorkerCompletedJobDetailsScreen extends StatelessWidget {
                             foregroundColor: const Color(0xFFDC2626),
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                           ),
-                          child: Text('Dispute Feedback', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700)),
+                          child: Text(languageProvider.strings.disputeFeedbackTitle, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700)),
                         ),
                       ],
                     ),

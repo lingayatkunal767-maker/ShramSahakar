@@ -21,8 +21,15 @@ class WorkerDeclineRequestScreen extends StatefulWidget {
 
 class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen> {
   String? _selectedReason;
-  String _selectedDate = 'Tomorrow';
-  String _selectedSlot = '2:00 PM – 4:00 PM';
+  late String _selectedDate;
+  late String _selectedSlot;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedDate = languageProvider.strings.tomorrow;
+    _selectedSlot = languageProvider.strings.slot2to4;
+  }
 
   TextStyle _appText({
     double? fontSize,
@@ -40,12 +47,13 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: languageProvider,
       builder: (context, _) {
-        
         return _buildContent(context);
       },
     );
@@ -91,7 +99,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                           elevation: 0,
                         ),
                         child: Text(
-                          'Confirm Decline',
+                          languageProvider.strings.confirmDeclineBtn,
                           style: _appText(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
@@ -157,7 +165,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              '• Worker Guild',
+                              languageProvider.strings.workerGuildTag,
                               style: _appText(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w500,
@@ -204,7 +212,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  'Declining',
+                  languageProvider.strings.decliningStatus,
                   style: _appText(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -244,7 +252,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Service Request #${widget.requestId}',
+                  '${languageProvider.strings.serviceRequestHash}${widget.requestId}',
                   style: _appText(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
@@ -270,7 +278,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
               borderRadius: BorderRadius.circular(9999),
             ),
             child: Text(
-              'Today • 2:00 PM',
+              languageProvider.strings.today200PM,
               style: _appText(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
@@ -288,7 +296,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Why are you declining?',
+          languageProvider.strings.whyAreYouDeclining,
           style: _appText(
             fontSize: 20,
             fontWeight: FontWeight.w700,
@@ -307,7 +315,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
-                'Optional',
+                languageProvider.strings.optionalTag2,
                 style: _appText(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -317,7 +325,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
             ),
             const SizedBox(width: 8),
             Text(
-              'This helps your Cooperative Society understand',
+              languageProvider.strings.helpsSocietyUnderstand,
               style: _appText(
                 fontSize: 13,
                 fontWeight: FontWeight.w400,
@@ -328,7 +336,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
           ],
         ),
         Text(
-          'availability and improve job matching. You can skip everything and decline immediately.',
+          languageProvider.strings.availabilityImproveMatching,
           style: _appText(
             fontSize: 13,
             fontWeight: FontWeight.w400,
@@ -342,13 +350,13 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
 
   Widget _buildSelectReason() {
     final reasons = [
-      {'title': "I'm not available", 'subtitle': 'Personal'},
-      {'title': 'Schedule conflict', 'subtitle': 'Timing'},
-      {'title': 'Too far away', 'subtitle': '>8 km'},
-      {'title': 'Outside my working hours', 'subtitle': languageProvider.strings.shift},
-      {'title': 'Not my skill', 'subtitle': 'Trade scope'},
-      {'title': 'Already assigned to another job', 'subtitle': 'Booked'},
-      {'title': languageProvider.strings.other, 'subtitle': 'Custom'},
+      {'title': languageProvider.strings.reasonNotAvailable, 'subtitle': languageProvider.strings.reasonNotAvailableSub},
+      {'title': languageProvider.strings.reasonScheduleConflict, 'subtitle': languageProvider.strings.reasonScheduleConflictSub},
+      {'title': languageProvider.strings.reasonTooFar, 'subtitle': languageProvider.strings.reasonTooFarSub},
+      {'title': languageProvider.strings.reasonOutsideHours, 'subtitle': languageProvider.strings.shift},
+      {'title': languageProvider.strings.reasonNotMySkill, 'subtitle': languageProvider.strings.reasonNotMySkillSub},
+      {'title': languageProvider.strings.reasonAlreadyAssigned, 'subtitle': languageProvider.strings.reasonAlreadyAssignedSub},
+      {'title': languageProvider.strings.other, 'subtitle': languageProvider.strings.reasonOtherSub},
     ];
 
     return Container(
@@ -377,7 +385,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'SELECT A REASON',
+                      languageProvider.strings.selectAReason,
                       style: _appText(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -388,7 +396,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                   ],
                 ),
                 Text(
-                  'Optional',
+                  languageProvider.strings.optionalTag2,
                   style: _appText(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
@@ -478,7 +486,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                   const Icon(Icons.edit_note, size: 16, color: Color(0xFF6B21A8)),
                   const SizedBox(width: 8),
                   Text(
-                    'ADD A NOTE (OPTIONAL)',
+                    languageProvider.strings.addANoteOptional,
                     style: _appText(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -489,7 +497,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                 ],
               ),
               Text(
-                'Optional',
+                languageProvider.strings.optionalTag2,
                 style: _appText(
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
@@ -500,7 +508,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
           ),
           const SizedBox(height: 8),
           Text(
-            'Tell the customer or Society anything they should know...',
+            languageProvider.strings.tellCustomerSociety,
             style: _appText(
               fontSize: 12,
               fontWeight: FontWeight.w400,
@@ -511,7 +519,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
           TextField(
             maxLines: 3,
             decoration: InputDecoration(
-              hintText: "I'm unavailable at the requested time.",
+              hintText: languageProvider.strings.unavailableHint,
               hintStyle: _appText(
                 fontSize: 14,
                 fontWeight: FontWeight.w400,
@@ -558,7 +566,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'SUGGEST ANOTHER TIME (OPTIONAL)',
+                        languageProvider.strings.suggestAnotherTimeOptional,
                         style: _appText(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -572,7 +580,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
               ),
               const SizedBox(width: 8),
               Text(
-                'Optional',
+                languageProvider.strings.optionalTag2,
                 style: _appText(
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
@@ -583,7 +591,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
           ),
           const SizedBox(height: 8),
           Text(
-            'If you are available later, you can suggest another time.',
+            languageProvider.strings.suggestAnotherTimeDesc,
             style: _appText(
               fontSize: 12,
               fontWeight: FontWeight.w400,
@@ -598,7 +606,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'SUGGESTED DATE',
+                      languageProvider.strings.suggestedDate,
                       style: _appText(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
@@ -606,7 +614,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                       ),
                     ),
                     const SizedBox(height: 6),
-                    _buildDropdown(_selectedDate, [languageProvider.strings.today, 'Tomorrow', 'Day after tomorrow'], (v) {
+                    _buildDropdown(_selectedDate, [languageProvider.strings.today, languageProvider.strings.tomorrow, languageProvider.strings.dayAfterTomorrow], (v) {
                       if (v != null) setState(() => _selectedDate = v);
                     }),
                   ],
@@ -618,7 +626,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'SUGGESTED SLOT',
+                      languageProvider.strings.suggestedSlot,
                       style: _appText(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
@@ -626,7 +634,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                       ),
                     ),
                     const SizedBox(height: 6),
-                    _buildDropdown(_selectedSlot, ['12:00 PM – 2:00 PM', '2:00 PM – 4:00 PM', '4:00 PM – 6:00 PM'], (v) {
+                    _buildDropdown(_selectedSlot, [languageProvider.strings.slot12to2, languageProvider.strings.slot2to4, languageProvider.strings.slot4to6], (v) {
                       if (v != null) setState(() => _selectedSlot = v);
                     }),
                   ],
@@ -652,7 +660,7 @@ class _WorkerDeclineRequestScreenState extends State<WorkerDeclineRequestScreen>
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'Suggesting a time does not create a confirmed booking. The Society will notify the customer for confirmation.',
+                    languageProvider.strings.suggestingTimeDisclaimer,
                     style: _appText(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
