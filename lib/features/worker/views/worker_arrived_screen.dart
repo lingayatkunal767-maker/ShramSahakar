@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_in_progress_screen.dart'; // Ensure it compiles
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerArrivedScreen extends StatefulWidget {
   const WorkerArrivedScreen({super.key});
@@ -43,8 +45,19 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -102,7 +115,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
             child: Column(
               children: [
                 Text(
-                  'Job Inspection',
+                  languageProvider.strings.jobInspection,
                   style: _appText(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -124,7 +137,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                     const SizedBox(width: 4),
                     Flexible(
                       child: Text(
-                        'Dispatch #8492 • Greenwood Heights',
+                        languageProvider.strings.dispatch8492Greenwood,
                         style: _appText(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
@@ -184,7 +197,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                       children: [
                         Flexible(
                           child: Text(
-                            "You've Arrived",
+                            languageProvider.strings.youveArrived,
                             style: _appText(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
@@ -200,7 +213,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
-                            '10:24 AM',
+                            languageProvider.strings.time1024AM,
                             style: _appText(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
@@ -212,7 +225,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Customer Amit Sharma has been notified that you are at the location.',
+                      languageProvider.strings.customerAmitSharmaNotified,
                       style: _appText(
                         fontSize: 11,
                         fontWeight: FontWeight.w400,
@@ -239,7 +252,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(
-                    '₹100 Visiting Fee Secured in Escrow',
+                    languageProvider.strings.rs100VisitingFeeSecured,
                     style: _appText(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -276,7 +289,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                 ),
                 child: Center(
                   child: Text(
-                    'AS',
+                    languageProvider.strings.initialsAS,
                     style: _appText(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
@@ -294,7 +307,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                       children: [
                         Flexible(
                           child: Text(
-                            'Amit Sharma',
+                            languageProvider.strings.amitSharma2,
                             style: _appText(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
@@ -315,7 +328,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                               const Icon(Icons.check, size: 10, color: Color(0xFF006A61)),
                               const SizedBox(width: 2),
                               Text(
-                                'Verified',
+                                languageProvider.strings.verifiedTag,
                                 style: _appText(
                                   fontSize: 9,
                                   fontWeight: FontWeight.w700,
@@ -332,7 +345,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                       children: [
                         Flexible(
                           child: Text(
-                            'Primary Member • 4.9',
+                            languageProvider.strings.primaryMember4_9,
                             style: _appText(
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
@@ -393,7 +406,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                         runSpacing: 4,
                         children: [
                           Text(
-                            'Plumbing Service',
+                            languageProvider.strings.plumbingService,
                             style: _appText(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -407,7 +420,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
-                              'Urgent Leak',
+                              languageProvider.strings.urgentLeak,
                               style: _appText(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w700,
@@ -419,7 +432,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Tap Repair & Mixer Inspection',
+                        languageProvider.strings.tapRepairMixerInspection,
                         style: _appText(
                           fontSize: 11,
                           fontWeight: FontWeight.w400,
@@ -448,7 +461,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Flat 402, Greenwood Heights',
+                        languageProvider.strings.flat402Greenwood,
                         style: _appText(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -457,7 +470,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Wing B, Sector 4, Satara Central',
+                        languageProvider.strings.wingBSector4Satara,
                         style: _appText(
                           fontSize: 11,
                           fontWeight: FontWeight.w400,
@@ -485,7 +498,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                     const Icon(Icons.format_quote, size: 16, color: Color(0xFF6B21A8)),
                     const SizedBox(width: 6),
                     Text(
-                      'REPORTED ISSUE',
+                      languageProvider.strings.reportedIssueLabel,
                       style: _appText(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
@@ -497,7 +510,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '"Kitchen tap is leaking constantly and water pressure is fluctuating. Needs urgent inspection and replacement if required."',
+                  languageProvider.strings.kitchenTapLeakingQuote,
                   style: _appText(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
@@ -529,7 +542,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
             children: [
               Flexible(
                 child: Text(
-                  'Service Timeline',
+                  languageProvider.strings.serviceTimeline,
                   style: _appText(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -545,7 +558,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  'Step 5 of 9',
+                  languageProvider.strings.step5of9,
                   style: _appText(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
@@ -558,11 +571,11 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
           const SizedBox(height: 20),
           Row(
             children: [
-              _buildSmallTimelineStep('Accepted'),
+              _buildSmallTimelineStep(languageProvider.strings.statusAccepted),
               _buildSmallTimelineLine(),
-              _buildSmallTimelineStep('₹100 Paid'),
+              _buildSmallTimelineStep(languageProvider.strings.rs100Paid),
               _buildSmallTimelineLine(),
-              _buildSmallTimelineStep('On The Way'),
+              _buildSmallTimelineStep(languageProvider.strings.onTheWay),
             ],
           ),
           const SizedBox(height: 16),
@@ -582,11 +595,11 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                 ),
                 children: [
                   TextSpan(
-                    text: 'Step 5 of 9: ',
+                    text: languageProvider.strings.step5of9Colon,
                     style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                   ),
-                  const TextSpan(
-                    text: 'On-site diagnostic & pre-repair checklist. Verify conditions before submitting rate-card estimates.',
+                  TextSpan(
+                    text: languageProvider.strings.onsiteDiagnosticDesc,
                   ),
                 ],
               ),
@@ -652,7 +665,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Before Inspection',
+                languageProvider.strings.beforeInspection,
                 style: _appText(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
@@ -666,7 +679,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  '$_completedTasks of 4 done',
+                  '$_completedTasks${languageProvider.strings.of4Done}',
                   style: _appText(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
@@ -678,29 +691,29 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
           ),
           const SizedBox(height: 16),
           _buildChecklistItem(
-            title: 'Confirm customer request',
-            subtitle: 'Verify leak location and symptoms directly with the resident.',
+            title: languageProvider.strings.confirmCustomerRequest,
+            subtitle: languageProvider.strings.verifyLeakLocation,
             value: _confirmRequest,
             onChanged: (val) => setState(() => _confirmRequest = val ?? false),
           ),
           const SizedBox(height: 12),
           _buildChecklistItem(
-            title: 'Inspect the problem',
-            subtitle: 'Check tap spindle, rubber washers, mixer valve & pipe joint integrity.',
+            title: languageProvider.strings.inspectTheProblem,
+            subtitle: languageProvider.strings.checkTapSpindle,
             value: _inspectProblem,
             onChanged: (val) => setState(() => _inspectProblem = val ?? false),
           ),
           const SizedBox(height: 12),
           _buildChecklistItem(
-            title: 'Check required materials',
-            subtitle: 'Assess need for Cooperative standard parts, Teflon tape, or valve cartridges.',
+            title: languageProvider.strings.checkRequiredMaterials,
+            subtitle: languageProvider.strings.assessNeedForCoopParts,
             value: _checkMaterials,
             onChanged: (val) => setState(() => _checkMaterials = val ?? false),
           ),
           const SizedBox(height: 12),
           _buildChecklistItem(
-            title: 'Take before-service photo',
-            subtitle: 'Mandatory condition record for cooperative warranty & damage protection.',
+            title: languageProvider.strings.takeBeforeServicePhoto,
+            subtitle: languageProvider.strings.mandatoryConditionRecord,
             value: _takePhoto,
             onChanged: (val) => setState(() => _takePhoto = val ?? false),
           ),
@@ -791,7 +804,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Job Evidence (Before\nService)',
+                  languageProvider.strings.jobEvidenceBeforeService,
                   style: _appText(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -801,7 +814,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                 ),
               ),
               Text(
-                'Required',
+                languageProvider.strings.requiredTag,
                 style: _appText(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
@@ -812,7 +825,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            'Take a clear before-service photo to record the initial condition of the job. This protects both you and the customer under Cooperative Guild terms.',
+            languageProvider.strings.takeClearBeforeServicePhotoDesc,
             style: _appText(
               fontSize: 11,
               fontWeight: FontWeight.w400,
@@ -860,12 +873,12 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Tap_Basin_Leak.jpg',
+                                languageProvider.strings.tapBasinLeakJpg,
                                 style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white),
                                 overflow: TextOverflow.ellipsis,
                               ),
                               Text(
-                                'Captured: 10:26 AM',
+                                languageProvider.strings.captured1026AM,
                                 style: _appText(fontSize: 8, color: Colors.white70),
                               ),
                             ],
@@ -908,7 +921,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Add Photo',
+                        languageProvider.strings.addPhoto,
                         style: _appText(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -917,7 +930,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'JPG/PNG up to 10MB',
+                        languageProvider.strings.jpgPngUpTo10MB,
                         style: _appText(
                           fontSize: 9,
                           fontWeight: FontWeight.w400,
@@ -960,7 +973,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Smart Worker Assistance',
+                  languageProvider.strings.smartWorkerAssistance,
                   style: _appText(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -975,7 +988,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
-                  'Co-op AI',
+                  languageProvider.strings.coopAI,
                   style: _appText(
                     fontSize: 9,
                     fontWeight: FontWeight.w700,
@@ -987,7 +1000,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            'Get immediate diagnostic help identifying faucet model specifications, standard cooperative rate cards, recommended replacement cartridges, and structural inspection notes.',
+            languageProvider.strings.getImmediateDiagnosticHelp,
             style: _appText(
               fontSize: 11,
               fontWeight: FontWeight.w400,
@@ -1008,7 +1021,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
-                      'Technician Toolkit v2.4',
+                      languageProvider.strings.technicianToolkitV2_4,
                       style: _appText(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -1032,7 +1045,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Get Assistance ',
+                      languageProvider.strings.getAssistance,
                       style: _appText(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -1084,7 +1097,7 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
               ),
             ),
             child: Text(
-              "Start Inspection",
+              languageProvider.strings.startInspectionBtn,
               style: _appText(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_documents_screen.dart';
+import '../../../../l10n/language_provider.dart';
+import '../../../../l10n/worker_strings.dart';
 
 class WorkerApplicationStatusScreen extends StatelessWidget {
   const WorkerApplicationStatusScreen({super.key});
@@ -12,8 +14,19 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
   static const Color successGreen = Color(0xFF059669);
   static const Color cardShadow = Color(0x0A000000);
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -25,7 +38,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Application Status',
+          languageProvider.strings.applicationStatus,
           style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -62,7 +75,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Ayushman Bharat Health Scheme',
+                                languageProvider.strings.ayushmanName,
                                 style: GoogleFonts.inter(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w700,
@@ -72,7 +85,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                'Application ID: #WB123456',
+                                s.applicationIdWB123456,
                                 style: GoogleFonts.inter(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
@@ -100,7 +113,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Application Approved',
+                                s.applicationApprovedCaps,
                                 style: GoogleFonts.inter(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,
@@ -109,7 +122,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                'Your application has been approved successfully.',
+                                s.applicationApprovedDesc,
                                 style: GoogleFonts.inter(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w400,
@@ -125,18 +138,18 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
 
                     // Timeline
                     _buildTimelineItem(
-                      title: 'Application Submitted',
-                      date: '12 Aug 2025, 10:30 AM',
+                      title: s.applicationSubmitted,
+                      date: s.aug12_1030AM,
                       isLast: false,
                     ),
                     _buildTimelineItem(
-                      title: 'Under Review',
-                      date: '13 Aug 2025, 02:15 PM',
+                      title: languageProvider.strings.underReview,
+                      date: s.aug13_0215PM,
                       isLast: false,
                     ),
                     _buildTimelineItem(
-                      title: 'Approved',
-                      date: '15 Aug 2025, 09:45 AM',
+                      title: languageProvider.strings.approved,
+                      date: s.aug15_0945AM,
                       isLast: true,
                     ),
                   ],
@@ -163,7 +176,7 @@ class WorkerApplicationStatusScreen extends StatelessWidget {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   child: Text(
-                    'View Details',
+                    languageProvider.strings.viewDetails,
                     style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: primaryPurple),
                   ),
                 ),

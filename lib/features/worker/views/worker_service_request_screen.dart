@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../home/views/worker_home_screen.dart';
 import 'worker_decline_request_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerServiceRequestScreen extends StatelessWidget {
   final Map<String, dynamic> worker;
@@ -37,8 +39,19 @@ class WorkerServiceRequestScreen extends StatelessWidget {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -107,7 +120,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  'New Request',
+                  languageProvider.strings.newRequest,
                   style: _appText(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
@@ -132,7 +145,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      'Co-op Dispatch #8492',
+                      s.coopDispatch8492,
                       style: _appText(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -217,7 +230,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                       const Icon(Icons.flash_on, size: 11, color: Color(0xFF2D0050)),
                       const SizedBox(width: 4),
                       Text(
-                        'NEW CALL',
+                        languageProvider.strings.newCall,
                         style: _appText(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -229,7 +242,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  "Rec'd 3m ago",
+                  s.recd3mAgo,
                   style: _appText(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
@@ -254,7 +267,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                 const Icon(Icons.timer_outlined, size: 11, color: Color(0xFFBA1A1A)),
                 const SizedBox(width: 4),
                 Text(
-                  'Expires in 11:41',
+                  s.expiresIn1141,
                   style: _appText(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -296,7 +309,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      'SCHEDULE CONFLICT',
+                      languageProvider.strings.scheduleConflict,
                       style: _appText(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -311,7 +324,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        'Overlap',
+                        languageProvider.strings.scheduleOverlap,
                         style: _appText(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -332,12 +345,12 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                       height: 1.5,
                     ),
                     children: [
-                      const TextSpan(text: 'You already have an active booking scheduled for '),
+                      TextSpan(text: s.alreadyHaveActiveBooking),
                       TextSpan(
-                        text: '10:00 AM – 11:15 AM',
+                        text: s.time10to1115,
                         style: _appText(fontWeight: FontWeight.w700),
                       ),
-                      const TextSpan(text: ' (Booking #7921 at Sector 12). Accepting this request may cause overlap or delay.'),
+                      TextSpan(text: s.booking7921Overlap),
                     ],
                   ),
                 ),
@@ -383,7 +396,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Plumbing Service',
+                      languageProvider.strings.plumbingService,
                       style: _appText(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
@@ -396,7 +409,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                         const Icon(Icons.verified, size: 11, color: Color(0xFF006A61)),
                         const SizedBox(width: 4),
                         Text(
-                          'STANDARD CO-OP DISPATCH',
+                          languageProvider.strings.coopDispatch,
                           style: _appText(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
@@ -421,7 +434,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                     const Icon(Icons.near_me, size: 11, color: Color(0xFF006F66)),
                     const SizedBox(width: 4),
                     Text(
-                      '2.4 km',
+                      s.distance2_4km,
                       style: _appText(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -450,7 +463,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                       children: [
                         const Icon(Icons.person_outline, size: 13, color: Color(0xFF4C4452)),
                         const SizedBox(width: 6),
-                        Text('Customer', style: _appText(fontSize: 12, color: const Color(0xFF4C4452))),
+                        Text(languageProvider.strings.customer, style: _appText(fontSize: 12, color: const Color(0xFF4C4452))),
                       ],
                     ),
                     Expanded(
@@ -459,7 +472,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                         children: [
                           Flexible(
                             child: Text(
-                              'Amit Sharma',
+                              s.amitSharma,
                               style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -480,7 +493,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                       children: [
                         const Icon(Icons.access_time, size: 13, color: Color(0xFF4C4452)),
                         const SizedBox(width: 6),
-                        Text('Schedule', style: _appText(fontSize: 12, color: const Color(0xFF4C4452))),
+                        Text(languageProvider.strings.schedule, style: _appText(fontSize: 12, color: const Color(0xFF4C4452))),
                       ],
                     ),
                     const SizedBox(width: 16),
@@ -491,7 +504,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                         spacing: 4,
                         runSpacing: 4,
                         children: [
-                          Text('Today, 10:30 AM', style: _appText(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFFBA1A1A)), textAlign: TextAlign.right),
+                          Text(s.today1030AM, style: _appText(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFFBA1A1A)), textAlign: TextAlign.right),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
@@ -503,7 +516,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                               children: [
                                 const Icon(Icons.info_outline, size: 11, color: Color(0xFFBA1A1A)),
                                 const SizedBox(width: 2),
-                                Text('Conflict', style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFFBA1A1A))),
+                                Text(languageProvider.strings.conflict, style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFFBA1A1A))),
                               ],
                             ),
                           ),
@@ -521,13 +534,13 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                       children: [
                         const Icon(Icons.location_on_outlined, size: 13, color: Color(0xFF4C4452)),
                         const SizedBox(width: 6),
-                        Text('Location', style: _appText(fontSize: 12, color: const Color(0xFF4C4452))),
+                        Text(languageProvider.strings.location, style: _appText(fontSize: 12, color: const Color(0xFF4C4452))),
                       ],
                     ),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Text(
-                        'Greenwood Heights, Flat 402, Satara Central',
+                        s.greenwoodHeights,
                         textAlign: TextAlign.right,
                         style: _appText(
                           fontSize: 12,
@@ -555,7 +568,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'Customer Request',
+                languageProvider.strings.customerRequest,
                 style: _appText(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
@@ -566,7 +579,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
               ),
             ),
             Text(
-              'Reported issue',
+              languageProvider.strings.reportedIssue,
               style: _appText(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
@@ -584,7 +597,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
-            '“Kitchen tap is leaking constantly and water pressure is fluctuating. Needs urgent inspection and replacement if required.”',
+            s.kitchenTapLeaking,
             style: _appText(
               fontSize: 14,
               fontWeight: FontWeight.w400,
@@ -643,7 +656,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              'Photo (1)',
+                              s.photo1,
                               style: _appText(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
@@ -720,7 +733,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                             const Icon(Icons.directions_car, size: 11, color: Color(0xFF006A61)),
                             const SizedBox(width: 4),
                             Text(
-                              '~8 mins',
+                              s.about8Mins,
                               style: _appText(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
@@ -740,7 +753,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              'View on Map',
+                              languageProvider.strings.viewOnMap,
                               style: _appText(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
@@ -785,7 +798,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'UPFRONT VISITING FEE',
+                  languageProvider.strings.upfrontVisitingFee,
                   style: _appText(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -803,7 +816,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(9999),
                 ),
                 child: Text(
-                  'Pre-authorized',
+                  s.preAuthorized,
                   style: _appText(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -831,7 +844,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 6.0),
                 child: Text(
-                  'Inspection & diagnosis',
+                  languageProvider.strings.inspectionDiagnosis,
                   style: _appText(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
@@ -843,7 +856,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'If you accept, Amit Sharma will immediately pay this ₹100 fee upfront through escrow to lock and confirm your shift.',
+            s.amitSharmaFeeText,
             style: _appText(
               fontSize: 12,
               fontWeight: FontWeight.w400,
@@ -873,7 +886,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Final service amount',
+                  languageProvider.strings.finalServiceAmount,
                   style: _appText(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -882,7 +895,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'The final repair quotation is calculated solely on-site using your cooperative standard rate card after your diagnostic assessment.',
+                  s.finalRepairQuotationNote,
                   style: _appText(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
@@ -915,8 +928,8 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                       MaterialPageRoute(
                         builder: (_) => WorkerDeclineRequestScreen(
                           worker: worker,
-                          serviceName: 'AC Repair & Servicing',
-                          requestId: 'SR-4092',
+                          serviceName: s.acRepairServicing,
+                          requestId: s.sr4092,
                         ),
                       ),
                     );
@@ -930,7 +943,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                     padding: EdgeInsets.zero,
                   ),
                   child: Text(
-                    'Decline',
+                    languageProvider.strings.decline,
                     style: _appText(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -960,7 +973,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                     padding: EdgeInsets.zero,
                   ),
                   child: Text(
-                    'Reschedule',
+                    languageProvider.strings.reschedule,
                     style: _appText(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -999,7 +1012,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          'Accept Request',
+                          languageProvider.strings.acceptRequest,
                           style: _appText(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
@@ -1024,7 +1037,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
             const SizedBox(width: 4),
             Flexible(
               child: Text(
-                'Accepting notifies customer to pay ₹100 fee to confirm shift.',
+                s.acceptingNotifiesCustomer,
                 style: _appText(
                   fontSize: 11,
                   fontWeight: FontWeight.w400,

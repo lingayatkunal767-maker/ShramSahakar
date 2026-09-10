@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sih_app/features/home/views/worker_home_screen.dart'; // To navigate home
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerJobSuccessScreen extends StatelessWidget {
   const WorkerJobSuccessScreen({super.key});
@@ -21,8 +23,20 @@ class WorkerJobSuccessScreen extends StatelessWidget {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
+    final s = languageProvider.strings;
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -86,7 +100,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Job Completed Successfully',
+                      languageProvider.strings.jobCompletedSuccessfully,
                       style: GoogleFonts.ptSerif(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
@@ -95,7 +109,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Your completed job has been submitted. Customer confirmation and final payment will be handled through the Customer App.',
+                      languageProvider.strings.submissionNote,
                       style: _appText(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
@@ -132,7 +146,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                   const Icon(Icons.assignment_outlined, size: 16, color: Color(0xFF500088)),
                   const SizedBox(width: 8),
                   Text(
-                    'JOB SUMMARY',
+                    languageProvider.strings.jobSummary,
                     style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452), letterSpacing: 0.5),
                   ),
                 ],
@@ -151,27 +165,27 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                       decoration: const BoxDecoration(color: Color(0xFF006A61), shape: BoxShape.circle),
                     ),
                     const SizedBox(width: 4),
-                    Text('Completed', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
+                    Text(languageProvider.strings.completed, style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
                   ],
                 ),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          _buildSummaryRow(icon: Icons.build_outlined, label: 'Service', value: 'Plumbing Service'),
+          _buildSummaryRow(icon: Icons.build_outlined, label: s.serviceLabel, value: languageProvider.strings.plumbingService),
           const SizedBox(height: 12),
-          _buildSummaryRow(icon: Icons.person_outline, label: 'Customer', value: 'Amit Sharma', isBoldValue: true),
+          _buildSummaryRow(icon: Icons.person_outline, label: languageProvider.strings.customer, value: s.amitSharma, isBoldValue: true),
           const SizedBox(height: 12),
-          _buildSummaryRow(icon: Icons.calendar_today_outlined, label: 'Date', value: 'Today'),
+          _buildSummaryRow(icon: Icons.calendar_today_outlined, label: s.dateLabel, value: languageProvider.strings.today),
           const SizedBox(height: 12),
-          _buildSummaryRow(icon: Icons.verified_outlined, label: 'Status', value: 'Completed', valueColor: const Color(0xFF006A61)),
+          _buildSummaryRow(icon: Icons.verified_outlined, label: languageProvider.strings.status, value: languageProvider.strings.completed, valueColor: const Color(0xFF006A61)),
           const SizedBox(height: 16),
           const Divider(color: Color(0xFFF2F4F6), height: 1),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Approved Service Amount', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+              Text(languageProvider.strings.approvedServiceAmount, style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
               Text('₹490.00', style: _appText(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
             ],
           ),
@@ -221,7 +235,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                 children: [
                   const Icon(Icons.account_balance_wallet_outlined, size: 18, color: Color(0xFF500088)),
                   const SizedBox(width: 8),
-                  Text('Your Earnings', style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  Text(languageProvider.strings.yourEarnings, style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
                 ],
               ),
               Container(
@@ -234,7 +248,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                   children: [
                     const Icon(Icons.gavel_outlined, size: 10, color: Color(0xFF500088)),
                     const SizedBox(width: 4),
-                    Text('Guild Rate', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF500088))),
+                    Text(languageProvider.strings.guildRate, style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF500088))),
                   ],
                 ),
               ),
@@ -244,7 +258,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Labour Earnings', style: _appText(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+              Text(languageProvider.strings.labourEarnings, style: _appText(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
               Text('₹390.00', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
             ],
           ),
@@ -256,9 +270,9 @@ class WorkerJobSuccessScreen extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Material Amount', style: _appText(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                  Text(languageProvider.strings.materialAmount, style: _appText(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
                   const SizedBox(height: 2),
-                  Text('Reimbursement', style: _appText(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF006A61))),
+                  Text(languageProvider.strings.reimbursement, style: _appText(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF006A61))),
                 ],
               ),
               Text('₹0.00', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
@@ -268,7 +282,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Visiting Charge', style: _appText(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+              Text(languageProvider.strings.visitingCharge, style: _appText(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
               Text('₹100.00', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
             ],
           ),
@@ -278,7 +292,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Total Job Value', style: _appText(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+              Text(languageProvider.strings.totalJobValue, style: _appText(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
               Text('₹490.00', style: _appText(fontSize: 24, fontWeight: FontWeight.w800, color: const Color(0xFF500088))),
             ],
           ),
@@ -295,7 +309,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'Rate follows Federation-approved pricing',
+                    s.rateFollowsFederation,
                     style: _appText(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF006A61)),
                   ),
                 ),
@@ -325,7 +339,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                 children: [
                   const Icon(Icons.account_balance_wallet, size: 18, color: Color(0xFF191C1E)),
                   const SizedBox(width: 8),
-                  Text('Customer Payment', style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  Text(languageProvider.strings.customerPayment, style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
                 ],
               ),
               Container(
@@ -338,7 +352,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                   children: [
                     const Icon(Icons.schedule, size: 10, color: Color(0xFF4C4452)),
                     const SizedBox(width: 4),
-                    Text('Processing / Pending', style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
+                    Text(languageProvider.strings.processingPending, style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
                   ],
                 ),
               ),
@@ -346,7 +360,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'You will see the payment status updated here after the customer completes the final payment.',
+            s.paymentStatusUpdatedHere,
             style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF6B7280), height: 1.4),
           ),
         ],
@@ -372,7 +386,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                 children: [
                   const Icon(Icons.check_circle_outline, size: 18, color: Color(0xFF006A61)),
                   const SizedBox(width: 8),
-                  Text('Job Evidence', style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  Text(languageProvider.strings.jobEvidence, style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
                   const SizedBox(width: 4),
                   const Icon(Icons.check, size: 16, color: Color(0xFF191C1E)), // Extra check based on mockup
                 ],
@@ -383,7 +397,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                   color: const Color(0xFFE5E7EB), // Gray
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text('Pending / Completed', style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
+                child: Text(s.pendingCompleted, style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
               ),
             ],
           ),
@@ -410,7 +424,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                                 color: Colors.black.withValues(alpha: 0.6),
                                 borderRadius: BorderRadius.circular(4),
                               ),
-                              child: Text('Before', style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: Colors.white)),
+                              child: Text(languageProvider.strings.before, style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: Colors.white)),
                             ),
                           ),
                         ],
@@ -424,7 +438,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                         color: const Color(0xFFF2F4F6),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: Center(child: Text('Before-service photo', style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)))),
+                      child: Center(child: Text(s.beforeServicePhoto, style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)))),
                     ),
                   ],
                 ),
@@ -454,7 +468,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                                 children: [
                                   const Icon(Icons.check, size: 10, color: Colors.white),
                                   const SizedBox(width: 4),
-                                  Text('After', style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: Colors.white)),
+                                  Text(languageProvider.strings.after, style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: Colors.white)),
                                 ],
                               ),
                             ),
@@ -482,7 +496,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
                         color: const Color(0xFFF2F4F6),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: Center(child: Text('After-service photo', style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)))),
+                      child: Center(child: Text(s.afterServicePhoto, style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)))),
                     ),
                   ],
                 ),
@@ -509,7 +523,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
               );
             },
             icon: const Icon(Icons.assignment_outlined, size: 18),
-            label: Text('View My Jobs', style: _appText(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white)),
+            label: Text(s.viewMyJobs, style: _appText(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white)),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF500088),
               foregroundColor: Colors.white,
@@ -527,7 +541,7 @@ class WorkerJobSuccessScreen extends StatelessWidget {
               // Action for earnings
             },
             icon: const Icon(Icons.account_balance, size: 18, color: Color(0xFF500088)),
-            label: Text('View Earnings', style: _appText(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF500088))),
+            label: Text(s.viewEarningsCard, style: _appText(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF500088))),
             style: OutlinedButton.styleFrom(
               backgroundColor: Colors.white,
               foregroundColor: const Color(0xFF500088),

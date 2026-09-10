@@ -1,43 +1,153 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'chat_screen.dart';
 import 'browse_services_screen.dart';
 import 'choose_worker_screen.dart';
 import 'ai_worker_matching_screen.dart';
+import 'booking_tracking_screen.dart';
 import '../../booking/views/work_purpose_screen.dart';
 import '../../booking/views/emergency_service_screen.dart';
+import 'select_service_screen.dart';
 
-class CustomerHomeScreen extends StatelessWidget {
+class CustomerHomeScreen extends StatefulWidget {
   const CustomerHomeScreen({super.key});
+
+  @override
+  State<CustomerHomeScreen> createState() => _CustomerHomeScreenState();
+}
+
+class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
+  bool _isFabExpanded = true;
+  double _fabBottom = 48.0;
+  double _fabRight = 16.0;
+  late ScrollController _scrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+    _scrollController.addListener(() {
+      if (_scrollController.position.userScrollDirection == ScrollDirection.reverse) {
+        if (_isFabExpanded) setState(() => _isFabExpanded = false);
+      } else if (_scrollController.position.userScrollDirection == ScrollDirection.forward) {
+        if (!_isFabExpanded) setState(() => _isFabExpanded = true);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+      body: Stack(
+        children: [
+          SafeArea(
+            child: SingleChildScrollView(
+              controller: _scrollController,
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeader(),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildSearchBar(),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildCategories(context),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildEmergencyCard(context),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildFeatureCards(context),
-              const SizedBox(height: 18),
-              _buildUpcomingBooking(),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
+              _buildUpcomingBooking(context),
+              const SizedBox(height: 12),
               _buildRecentBookings(),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               _buildNotificationsPreview(),
               const SizedBox(height: 80),
             ],
           ),
         ),
+      ),
+          Positioned(
+            bottom: _fabBottom,
+            right: _fabRight,
+            child: GestureDetector(
+              onPanUpdate: (details) {
+                setState(() {
+                  _fabBottom -= details.delta.dy;
+                  _fabRight -= details.delta.dx;
+                });
+              },
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SelectServiceScreen(),
+                      ),
+                    );
+                  },
+                  borderRadius: BorderRadius.circular(30),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    height: 50,
+                    padding: EdgeInsets.symmetric(horizontal: _isFabExpanded ? 16 : 0),
+                    width: _isFabExpanded ? 170 : 50,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF4B2183), // Dark purple
+                      borderRadius: BorderRadius.circular(30),
+                      boxShadow: const [
+                        BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 4)),
+                      ],
+                    ),
+                    child: ClipRect(
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        physics: const NeverScrollableScrollPhysics(),
+                        child: Container(
+                          width: _isFabExpanded ? 138 : 50, // 170 - 32 padding
+                          alignment: Alignment.center,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (_isFabExpanded) ...[
+                                Text(
+                                  'Book a Service',
+                                  style: GoogleFonts.inter(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                  ),
+                                  maxLines: 1,
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                              const Icon(
+                                Icons.event_note_rounded,
+                                color: Colors.white,
+                                size: 18,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -173,17 +283,6 @@ class CustomerHomeScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 10),
-        Container(
-          width: 46,
-          height: 46,
-          decoration: BoxDecoration(
-            color: const Color(0xFF3812A6),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: const Icon(Icons.filter_list_rounded,
-              color: Colors.white, size: 20),
-        ),
       ],
     );
   }
@@ -315,13 +414,20 @@ class CustomerHomeScreen extends StatelessWidget {
   }
 
   // ─── Upcoming Booking card ───────────────────────────────────────────────
-  Widget _buildUpcomingBooking() {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFF3F4F6)),
+  Widget _buildUpcomingBooking(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const BookingTrackingScreen()),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0xFFF3F4F6)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -478,23 +584,29 @@ class CustomerHomeScreen extends StatelessWidget {
             children: [
               _actionIconBtn(Icons.phone_outlined),
               const SizedBox(width: 10),
-              _actionIconBtn(Icons.chat_bubble_outline_rounded),
+              _actionIconBtn(Icons.chat_bubble_outline_rounded, onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen(workerName: 'Ramesh Kumar')));
+              }),
             ],
           ),
         ],
       ),
+    ),
     );
   }
 
-  Widget _actionIconBtn(IconData icon) {
-    return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-        borderRadius: BorderRadius.circular(8),
+  Widget _actionIconBtn(IconData icon, {VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 36,
+        height: 36,
+        decoration: BoxDecoration(
+          border: Border.all(color: const Color(0xFFE5E7EB)),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(icon, color: const Color(0xFF4B5563), size: 18),
       ),
-      child: Icon(icon, color: const Color(0xFF4B5563), size: 18),
     );
   }
 
@@ -502,7 +614,7 @@ class CustomerHomeScreen extends StatelessWidget {
   Widget _buildEmergencyCard(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: const Color(0xFFFFF5F5), // Light pinkish red
         borderRadius: BorderRadius.circular(16),
@@ -592,7 +704,7 @@ class CustomerHomeScreen extends StatelessWidget {
                 );
               },
               child: Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                 decoration: BoxDecoration(
                   color: const Color(0xFFEEF2FF), // Very soft blue
                   borderRadius: BorderRadius.circular(16),
@@ -627,17 +739,8 @@ class CustomerHomeScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'Book teams & save\nmoney on large jobs.',
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          color: const Color(0xFF1E3A8A),
-                          height: 1.4,
-                        ),
-                      ),
                       const Spacer(),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 8),
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
@@ -689,7 +792,7 @@ class CustomerHomeScreen extends StatelessWidget {
           // AI Worker Matching
           Expanded(
             child: Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               decoration: BoxDecoration(
                 color: const Color(0xFFF0FDF4), // Light green
                 borderRadius: BorderRadius.circular(16),
@@ -703,11 +806,10 @@ class CustomerHomeScreen extends StatelessWidget {
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(
                             child: Text(
-                              'AI Worker\nMatching',
+                              'Auto Match',
                               style: GoogleFonts.inter(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
@@ -725,17 +827,8 @@ class CustomerHomeScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'Auto-match with top\nexperts instantly.',
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          color: const Color(0xFF064E3B),
-                          height: 1.4,
-                        ),
-                      ),
                       const Spacer(),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 8),
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(

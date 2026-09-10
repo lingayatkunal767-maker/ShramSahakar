@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_estimate_approval_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerEstimateScreen extends StatefulWidget {
   const WorkerEstimateScreen({super.key});
@@ -28,8 +30,19 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -96,7 +109,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                   spacing: 8,
                   children: [
                     Text(
-                      'Service Estimate',
+                      languageProvider.strings.serviceEstimate,
                       style: GoogleFonts.ptSerif(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -110,7 +123,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        'DRAFT',
+                        languageProvider.strings.draft,
                         style: _appText(
                           fontSize: 9,
                           fontWeight: FontWeight.w700,
@@ -122,7 +135,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Dispatch #8492 • Step 2 of 2',
+                  languageProvider.strings.dispatchStep2Of2,
                   style: _appText(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
@@ -167,10 +180,10 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                     style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                     children: [
                       TextSpan(
-                        text: 'Stage 6 of 9 • ',
+                        text: languageProvider.strings.stage6Of9,
                         style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF6B21A8)),
                       ),
-                      const TextSpan(text: 'Estimate Prepared'),
+                      TextSpan(text: languageProvider.strings.estimatePrepared),
                     ],
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -193,7 +206,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      'Action Needed',
+                      languageProvider.strings.actionNeeded,
                       style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF0F766E)),
                     ),
                   ],
@@ -228,15 +241,15 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Stage 1-5 Done',
+                languageProvider.strings.stage1To5Done,
                 style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)),
               ),
               Text(
-                'Now: Estimate Ready',
+                languageProvider.strings.nowEstimateReady,
                 style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF6B21A8)),
               ),
               Text(
-                'Next: Approval',
+                languageProvider.strings.nextApproval,
                 style: _appText(fontSize: 9, fontWeight: FontWeight.w500, color: const Color(0xFF6B7280)),
               ),
             ],
@@ -263,12 +276,12 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                         height: 1.4,
                       ),
                       children: [
-                        const TextSpan(text: 'Inspection complete. Review transparent rate card estimate before sending to '),
+                        TextSpan(text: languageProvider.strings.inspectionCompleteReview),
                         TextSpan(
-                          text: 'Amit Sharma',
+                          text: languageProvider.strings.amitSharma2,
                           style: GoogleFonts.ptSerif(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                         ),
-                        const TextSpan(text: ' for digital sign-off.'),
+                        TextSpan(text: languageProvider.strings.forDigitalSignoff),
                       ],
                     ),
                   ),
@@ -362,7 +375,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                       runSpacing: 4,
                       children: [
                         Text(
-                          'Plumbing Service',
+                          languageProvider.strings.plumbingService,
                           style: _appText(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -376,7 +389,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
-                            'Urgent',
+                            languageProvider.strings.urgent,
                             style: _appText(
                               fontSize: 9,
                               fontWeight: FontWeight.w700,
@@ -388,7 +401,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Kitchen Mixer Tap Repair',
+                      languageProvider.strings.kitchenMixerRepair,
                       style: _appText(
                         fontSize: 11,
                         fontWeight: FontWeight.w400,
@@ -412,7 +425,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                   spacing: 6,
                   children: [
                     Text(
-                      'Amit Sharma',
+                      languageProvider.strings.amitSharma2,
                       style: GoogleFonts.ptSerif(fontSize: 14, fontWeight: FontWeight.w500, color: const Color(0xFF4C4452)),
                     ),
                     Container(
@@ -422,7 +435,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        'Verified Member',
+                        languageProvider.strings.verifiedMember,
                         style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)),
                       ),
                     ),
@@ -438,7 +451,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Flat 402, Greenwood Heights, Satara Central',
+                  languageProvider.strings.addressGreenwoodSatara,
                   style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)),
                 ),
               ),
@@ -462,13 +475,13 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                     const Icon(Icons.check_circle_outline, size: 14, color: Color(0xFF006A61)),
                     const SizedBox(width: 6),
                     Text(
-                      'Inspection Record Locked',
+                      languageProvider.strings.inspectionRecordLocked,
                       style: _appText(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF006A61)),
                     ),
                   ],
                 ),
                 Text(
-                  '2 Photos Attached',
+                  languageProvider.strings.twoPhotosAttached,
                   style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF9CA3AF)),
                 ),
               ],
@@ -488,7 +501,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(
-              'Labour Cost',
+              languageProvider.strings.laborCost,
               style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
             ),
             Container(
@@ -498,7 +511,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
-                'Fixed Rate',
+                languageProvider.strings.fixedRate,
                 style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF4C4452)),
               ),
             ),
@@ -506,7 +519,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          'Standard cooperative task wage',
+          languageProvider.strings.standardTaskWage,
           style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF6B7280)),
         ),
         const SizedBox(height: 12),
@@ -530,12 +543,12 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(
-                      '#PL-REP-204',
+                      languageProvider.strings.plRep204,
                       style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF6B21A8)),
                     ),
                   ),
                   Text(
-                    'Standard Overhaul',
+                    languageProvider.strings.standardOverhaul,
                     style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)),
                   ),
                 ],
@@ -547,13 +560,13 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      'Kitchen Mixer Tap Repair & Spindle Replacement',
+                      languageProvider.strings.kitchenMixerRepairSpindle,
                       style: _appText(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E), height: 1.4),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Text(
-                    '₹250',
+                    languageProvider.strings.rs250,
                     style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                   ),
                 ],
@@ -564,7 +577,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      'Disassembly, cartridge seating, valve re-alignment',
+                      languageProvider.strings.disassemblyDesc,
                       style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF6B7280), height: 1.4),
                     ),
                   ),
@@ -575,7 +588,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                       const Icon(Icons.edit, size: 12, color: Color(0xFF6B21A8)),
                       const SizedBox(width: 4),
                       Text(
-                        'Edit',
+                        languageProvider.strings.edit,
                         style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF6B21A8)),
                       ),
                     ],
@@ -602,7 +615,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
               spacing: 8,
               children: [
                 Text(
-                  'Materials',
+                  languageProvider.strings.materials,
                   style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                 ),
                 Container(
@@ -612,38 +625,38 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    'Co-op Verified',
+                    languageProvider.strings.coopVerified,
                     style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF0F766E)),
                   ),
                 ),
               ],
             ),
             Text(
-              '3 items added',
+              languageProvider.strings.threeItemsAdded,
               style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF6B7280)),
             ),
           ],
         ),
         const SizedBox(height: 16),
         _buildMaterialRow(
-          title: 'Tap Washer (Heavy Duty - 1/2 inch)',
-          qty: '1 pc',
-          code: '#WSH-12',
-          price: '₹35',
+          title: languageProvider.strings.tapWasher12inch,
+          qty: languageProvider.strings.onePc,
+          code: languageProvider.strings.wsh12,
+          price: languageProvider.strings.rs35,
         ),
         const SizedBox(height: 16),
         _buildMaterialRow(
-          title: 'Ceramic Disc Cartridge (35mm)',
-          qty: '1 pc',
-          code: '#CRT-35',
-          price: '₹180',
+          title: languageProvider.strings.ceramicDisc35mm,
+          qty: languageProvider.strings.onePc,
+          code: languageProvider.strings.crt35,
+          price: languageProvider.strings.rs180,
         ),
         const SizedBox(height: 16),
         _buildMaterialRow(
-          title: 'Teflon Thread Seal Tape',
-          qty: '1 roll',
-          code: '#TFL-01',
-          price: '₹25',
+          title: languageProvider.strings.teflonTapeTag,
+          qty: languageProvider.strings.oneRoll,
+          code: languageProvider.strings.tfl01,
+          price: languageProvider.strings.rs25,
         ),
         const SizedBox(height: 16),
         Container(
@@ -659,7 +672,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
               const Icon(Icons.add_circle_outline, size: 16, color: Color(0xFF500088)),
               const SizedBox(width: 8),
               Text(
-                'Add Federation Verified Part',
+                languageProvider.strings.addFederationPart,
                 style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF500088)),
               ),
             ],
@@ -686,11 +699,11 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
-                    'Qty: $qty • ',
+                    '${languageProvider.strings.qtyLabel}$qty${languageProvider.strings.dotSeparator}',
                     style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF6B7280)),
                   ),
                   Text(
-                    'Co-op Stock Code $code',
+                    '${languageProvider.strings.coopStockCode}$code',
                     style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)),
                   ),
                 ],
@@ -743,7 +756,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                   children: [
                     Flexible(
                       child: Text(
-                        'Visiting Charge — ₹100',
+                        languageProvider.strings.visitingCharge100,
                         style: _appText(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -756,7 +769,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        'Secured',
+                        languageProvider.strings.securedTag,
                         style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: Colors.white),
                       ),
                     ),
@@ -764,7 +777,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Already settled by customer into Co-op Escrow',
+                  languageProvider.strings.alreadySettledEscrow,
                   style: _appText(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF006A61)),
                 ),
                 const SizedBox(height: 8),
@@ -772,9 +785,9 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                   text: TextSpan(
                     style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452), height: 1.4),
                     children: [
-                      const TextSpan(text: 'This ₹100 covered travel and diagnostic time, it is '),
-                      TextSpan(text: 'not added again', style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
-                      const TextSpan(text: ' to this service bill. Disbursed according to union dispatch rules.'),
+                      TextSpan(text: languageProvider.strings.this100Covered),
+                      TextSpan(text: languageProvider.strings.notAddedAgain, style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                      TextSpan(text: languageProvider.strings.toServiceBill),
                     ],
                   ),
                 ),
@@ -795,29 +808,28 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(
-              'Cost Summary',
+              languageProvider.strings.costSummaryTitle,
               style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
             ),
             Text(
-              'Rate ID: #RT-SAT-2024',
+              languageProvider.strings.rateIdSat,
               style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF6B21A8)),
             ),
           ],
         ),
-        const SizedBox(height: 16),
-        _buildCostRow('Labour Wage (1 task)', '₹250.00'),
+        _buildCostRow(languageProvider.strings.labourWage1Task, languageProvider.strings.rs250_00),
         const SizedBox(height: 12),
-        _buildCostRow('Materials Subtotal (3 items)', '₹240.00'),
+        _buildCostRow(languageProvider.strings.materialsSubtotal3Items, languageProvider.strings.rs240_00),
         const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Cooperative Guarantee Fee',
+              languageProvider.strings.coopGuaranteeFee,
               style: _appText(fontSize: 12, fontWeight: FontWeight.w500, color: const Color(0xFF006A61)),
             ),
             Text(
-              '₹0.00 (Included)',
+              languageProvider.strings.rs0Included,
               style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)),
             ),
           ],
@@ -833,18 +845,18 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Total Estimate',
+                  languageProvider.strings.totalEstimate,
                   style: GoogleFonts.ptSerif(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Payable upon work completion',
+                  languageProvider.strings.payableUponCompletion,
                   style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF6B7280)),
                 ),
               ],
             ),
             Text(
-              '₹490',
+              languageProvider.strings.rs490,
               style: _appText(fontSize: 32, fontWeight: FontWeight.w800, color: const Color(0xFF500088)),
             ),
           ],
@@ -860,12 +872,12 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Federation Fair-Price Certified',
+                    languageProvider.strings.fedFairPriceCert,
                     style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'No platform commission surge, customer convenience markups, or algorithmic penalties.',
+                    languageProvider.strings.noPlatformCommissionSurge,
                     style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452), height: 1.4),
                   ),
                 ],
@@ -910,12 +922,12 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Approval Protocol Required',
+                  languageProvider.strings.approvalProtocolReq,
                   style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Amit Sharma must confirm digitally before physical repair begins. Upon approval, the 90-day cooperative workmanship warranty initiates automatically.',
+                  languageProvider.strings.approvalProtocolDesc,
                   style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452), height: 1.4),
                 ),
               ],
@@ -952,7 +964,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       ),
                       child: Text(
-                        "Save Draft",
+                        languageProvider.strings.saveDraftBtn,
                         style: _appText(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                       ),
                     ),
@@ -981,7 +993,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            "Send Estimate",
+                            languageProvider.strings.sendEstimateBtn,
                             style: _appText(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white),
                           ),
                           const SizedBox(width: 8),
@@ -995,7 +1007,7 @@ class _WorkerEstimateScreenState extends State<WorkerEstimateScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              "Instant SMS and WhatsApp sign-off link sent directly to customer.",
+              languageProvider.strings.instantSMSLink,
               style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)),
               textAlign: TextAlign.center,
             ),

@@ -1,0 +1,23 @@
+
+--- worker_active_service_screen.dart ---
+Line 378: Text('4.9')
+Line 417: Text('₹490.00')
+
+--- worker_completed_job_details_screen.dart ---
+Line 342: Text('3.5')
+
+--- worker_complete_screen.dart ---
+Line 430: Text('10:28 AM')
+
+--- worker_emergency_request_screen.dart ---
+Line 478: label: 'Phone Number'
+
+--- worker_enroute_screen.dart ---
+Line 941: title: '₹100 Paid'
+
+--- worker_job_success_screen.dart ---
+Line 197: Text('₹490.00')
+Line 270: Text('₹390.00')
+Line 286: Text('₹0.00')
+Line 294: Text('₹100.00')
+Line 304: Text('₹490.00')

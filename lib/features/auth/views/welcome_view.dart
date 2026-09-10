@@ -8,87 +8,61 @@ class WelcomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color primaryPurple = Color(0xFF281198); // Matches the deep blue/purple in button
-    const Color primaryGreen = Color(0xFF15803D); 
-    const Color textDark = Color(0xFF111827); 
-    const Color textMedium = Color(0xFF4B5563);
+    const Color primaryPurple = Color(0xFF381498); 
+    const Color primaryGreen = Color(0xFF00916E); 
+    const Color textDark = Color(0xFF1F2937); 
+    const Color textMedium = Color(0xFF6B7280);
 
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: IntrinsicHeight(
-                  child: Column(
-                    children: [
+        bottom: false,
+        child: Column(
+          children: [
+            const Spacer(flex: 1),
             const Spacer(flex: 2),
-            // Logo Image
-            Image.asset(
-              'assets/images/coopserve_logo.jpg',
-              height: 120,
-              width: 120,
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) {
-                return const SizedBox(
-                  height: 120,
-                  width: 120,
-                  child: Icon(Icons.handshake, size: 80, color: primaryPurple),
-                );
-              },
-            ),
-            const SizedBox(height: 10),
-            // Brand Name "CoopServe"
-            RichText(
-              text: TextSpan(
-                style: GoogleFonts.inter(
-                  fontSize: 38,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
-                ),
-                children: const [
-                  TextSpan(
-                    text: 'Coop',
-                    style: TextStyle(color: primaryPurple),
-                  ),
-                  TextSpan(
-                    text: 'Serve',
-                    style: TextStyle(color: primaryGreen),
-                  ),
-                ],
+            // New Logo
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40.0),
+              child: Image.asset(
+                'assets/images/shramsahakar_logo_new.png',
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Text(
+                    'Logo image missing',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.red),
+                  );
+                },
               ),
             ),
-            const SizedBox(height: 12),
-            // Subtitle
+            const Spacer(flex: 2),
+            
+            // Title Text
             Text(
-              'Trusted Services.\nStronger Cooperatives.',
+              'Trusted Services.\nStronger Communities.',
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
                 color: textDark,
-                height: 1.4,
+                height: 1.3,
               ),
             ),
-            const Spacer(flex: 3),
             
-            // Workers Illustration
-            Expanded(
-              flex: 8,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                child: Image.asset(
-                  'assets/images/coopserve_workers.jpg',
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: Colors.grey[100],
-                      alignment: Alignment.center,
-                      child: const Text('Illustration goes here'),
-                    );
-                  },
+            const SizedBox(height: 12),
+            
+            // Subtext
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40.0),
+              child: Text(
+                'Connect with verified workers and\nget your household & community\nservices done with ease.',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  color: textMedium,
+                  height: 1.5,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ),
@@ -115,42 +89,75 @@ class WelcomeView extends StatelessWidget {
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(28),
                     ),
                   ),
-                  child: Text(
-                    'Get Started',
-                    style: GoogleFonts.inter(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Get Started',
+                        style: GoogleFonts.inter(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.arrow_forward_rounded, size: 20),
+                    ],
                   ),
                 ),
               ),
             ),
             
-            const SizedBox(height: 24),
+            const Spacer(flex: 1),
             
-            // Footer Text
-            Text(
-              'Powering cooperative workers\nand communities',
-              textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
-                fontSize: 13,
-                color: textMedium,
-                height: 1.4,
+            // Bottom Wavy Background
+            SizedBox(
+              height: 100,
+              width: double.infinity,
+              child: CustomPaint(
+                painter: BottomWavesPainter(),
               ),
             ),
-            
-            const SizedBox(height: 32),
-                  ],
-                ),
-              ),
-            ),
-          );
-          },
+          ],
         ),
       ),
     );
   }
+}
+
+class BottomWavesPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Green wave (right/bottom)
+    final paintGreen = Paint()
+      ..color = const Color(0xFF8CE4CA).withValues(alpha: 0.6)
+      ..style = PaintingStyle.fill;
+      
+    final pathGreen = Path();
+    pathGreen.moveTo(0, size.height * 0.8);
+    pathGreen.quadraticBezierTo(
+        size.width * 0.4, size.height * 0.3, size.width, size.height * 0.5);
+    pathGreen.lineTo(size.width, size.height);
+    pathGreen.lineTo(0, size.height);
+    pathGreen.close();
+    canvas.drawPath(pathGreen, paintGreen);
+
+    // Purple wave (left/bottom)
+    final paintPurple = Paint()
+      ..color = const Color(0xFFD6C1F7).withValues(alpha: 0.8)
+      ..style = PaintingStyle.fill;
+      
+    final pathPurple = Path();
+    pathPurple.moveTo(0, size.height * 0.4);
+    pathPurple.quadraticBezierTo(
+        size.width * 0.3, size.height * 0.9, size.width * 0.6, size.height);
+    pathPurple.lineTo(0, size.height);
+    pathPurple.close();
+    canvas.drawPath(pathPurple, paintPurple);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

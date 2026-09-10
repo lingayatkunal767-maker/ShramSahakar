@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'booking_tracking_screen.dart';
 
 class CustomerMyBookingsScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -496,7 +497,14 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
         Expanded(
           flex: 3,
           child: ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              if (primaryActionText == 'Track Live') {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const BookingTrackingScreen()),
+                );
+              }
+            },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF1C003D), // Deep Purple
               padding: const EdgeInsets.symmetric(vertical: 12),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'chat_screen.dart';
 import 'manual_final_payment_screen.dart';
 
 class FinalBillScreen extends StatefulWidget {
@@ -45,7 +46,6 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
           _buildFooter(context),
         ],
       ),
-      bottomNavigationBar: _buildBottomNav(context),
     );
   }
 
@@ -360,7 +360,9 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
               children: [
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Opening chat...'))),
+                    onPressed: () {
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen(workerName: 'Ramesh Kumar')));
+                    },
                     icon: const Icon(Icons.chat_bubble_outline, size: 16),
                     label: Text('Chat', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600)),
                     style: OutlinedButton.styleFrom(

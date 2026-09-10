@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sih_app/features/worker/views/worker_job_success_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerCompleteScreen extends StatefulWidget {
   const WorkerCompleteScreen({super.key});
@@ -26,8 +28,19 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -91,7 +104,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Complete Service',
+                        languageProvider.strings.completeServiceTitle,
                         style: GoogleFonts.ptSerif(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
                       ),
                     ),
@@ -103,7 +116,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        'In Progress',
+                        languageProvider.strings.inProgress,
                         style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF500088)),
                       ),
                     ),
@@ -111,7 +124,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Dispatch #8492 • Work Submission',
+                  languageProvider.strings.dispatch8492WorkSubmission,
                   style: _appText(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)),
                 ),
               ],
@@ -136,15 +149,15 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildStep(label: 'Request', isCompleted: true, isLast: false),
+            _buildStep(label: languageProvider.strings.request, isCompleted: true, isLast: false),
             _buildStepLine(isCompleted: true),
-            _buildStep(label: 'Paid', isCompleted: true, isLast: false),
+            _buildStep(label: languageProvider.strings.paid, isCompleted: true, isLast: false),
             _buildStepLine(isCompleted: true),
-            _buildStep(label: 'Inspection', isCompleted: true, isLast: false),
+            _buildStep(label: languageProvider.strings.inspectionStep, isCompleted: true, isLast: false),
             _buildStepLine(isCompleted: true),
-            _buildStep(label: 'Repair', isCompleted: true, isLast: false),
+            _buildStep(label: languageProvider.strings.repair, isCompleted: true, isLast: false),
             _buildStepLine(isCompleted: true),
-            _buildCurrentStep(label: 'Submit\nFinal'),
+            _buildCurrentStep(label: languageProvider.strings.submitFinalStep),
           ],
         ),
       ),
@@ -251,11 +264,11 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'PLUMBING SERVICE',
+                            languageProvider.strings.plumbingServiceCaps,
                             style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF500088), letterSpacing: 0.5),
                           ),
                           Text(
-                            'Amit Sharma',
+                            languageProvider.strings.amitSharma2,
                             style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -271,7 +284,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                   color: const Color(0xFFE5E7EB),
                   borderRadius: BorderRadius.circular(4),
                 ),
-                child: Text('Fixed Tariff', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
+                child: Text(languageProvider.strings.fixedTariff, style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
               ),
             ],
           ),
@@ -280,7 +293,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
             children: [
               const Icon(Icons.location_on_outlined, size: 14, color: Color(0xFF4C4452)),
               const SizedBox(width: 4),
-              Expanded(child: Text('Flat 402, Greenwood Heights, Sector 14', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)))),
+              Expanded(child: Text(languageProvider.strings.flat402GreenwoodSec14, style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)))),
             ],
           ),
           const SizedBox(height: 16),
@@ -297,13 +310,13 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Approved Job Total', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                    Text(languageProvider.strings.approvedJobTotal, style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
                     const SizedBox(height: 4),
                     Row(
                       children: [
                         const Icon(Icons.check_circle_outline, size: 12, color: Color(0xFF006A61)),
                         const SizedBox(width: 4),
-                        Expanded(child: Text('Customer-approved estimate', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)))),
+                        Expanded(child: Text(languageProvider.strings.customerApprovedEstimate, style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61)))),
                       ],
                     ),
                   ],
@@ -313,9 +326,9 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text('₹490.00', style: _appText(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                      Text(languageProvider.strings.rs490, style: _appText(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
                       const SizedBox(height: 2),
-                      Text('₹100 visiting fee pre-settled', style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)), textAlign: TextAlign.right),
+                      Text(languageProvider.strings.rs100VisitingFeePreSettled, style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)), textAlign: TextAlign.right),
                     ],
                   ),
                 ),
@@ -338,9 +351,9 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('After-Service Evidence', style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  Text(languageProvider.strings.afterServiceEvidence, style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
                   const SizedBox(height: 2),
-                  Text('Upload photo to activate 90-day cooperative warranty.', style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                  Text(languageProvider.strings.uploadPhotoForWarranty, style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
                 ],
               ),
             ),
@@ -350,7 +363,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                 color: const Color(0xFF90F2E2),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Text('Mandatory', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
+              child: Text(languageProvider.strings.mandatoryTag, style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
             ),
           ],
         ),
@@ -405,7 +418,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                       children: [
                         const Icon(Icons.access_time, size: 10, color: Colors.white),
                         const SizedBox(width: 4),
-                        Text('10:28 AM', style: _appText(fontSize: 9, fontWeight: FontWeight.w400, color: Colors.white)),
+                        Text(languageProvider.strings.time1028AM, style: _appText(fontSize: 9, fontWeight: FontWeight.w400, color: Colors.white)),
                       ],
                     ),
                   ),
@@ -417,12 +430,12 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(child: Text('Before Service', style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)))),
+              Expanded(child: Text(languageProvider.strings.beforeServiceTag, style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)))),
               const Icon(Icons.check_circle_outline, size: 14, color: Color(0xFF006A61)),
             ],
           ),
           const SizedBox(height: 2),
-          Text('Diagnosed fixture leak', style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+          Text(languageProvider.strings.diagnosedFixtureLeak, style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
         ],
       ),
     );
@@ -458,8 +471,8 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                     child: const Icon(Icons.camera_alt, color: Colors.white, size: 20),
                   ),
                   const SizedBox(height: 8),
-                  Text('Take After Photo', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
-                  Text('Fixed mixer in position', style: _appText(fontSize: 9, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                  Text(languageProvider.strings.takeAfterPhoto, style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  Text(languageProvider.strings.fixedMixerInPosition, style: _appText(fontSize: 9, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
                 ],
               ),
             ),
@@ -468,12 +481,12 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(child: Text('After Service', style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)))),
-              Text('+ Attach', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF500088))),
+              Expanded(child: Text(languageProvider.strings.afterServiceTag, style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)))),
+              Text(languageProvider.strings.attachAction, style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF500088))),
             ],
           ),
           const SizedBox(height: 2),
-          Text('Ready for capture', style: _appText(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF006A61))),
+          Text(languageProvider.strings.readyForCapture, style: _appText(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF006A61))),
         ],
       ),
     );
@@ -486,8 +499,8 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Technician Note', style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
-            Text('Optional', style: _appText(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF4C4452))),
+            Text(languageProvider.strings.technicianNote, style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+            Text(languageProvider.strings.optionalTag, style: _appText(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF4C4452))),
           ],
         ),
         const SizedBox(height: 12),
@@ -512,7 +525,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                   maxLines: null,
                   decoration: InputDecoration(
                     border: InputBorder.none,
-                    hintText: 'e.g., Replaced 35mm ceramic cartridge, verified water pressure for 5 mins, workspace cleaned.',
+                    hintText: languageProvider.strings.technicianNoteHint,
                     hintStyle: _appText(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF6B7280), height: 1.5),
                     isDense: true,
                     contentPadding: EdgeInsets.zero,
@@ -524,8 +537,8 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Recorded in mutual audit log', style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
-                  Text('0/120 chars', style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                  Text(languageProvider.strings.recordedInMutualAuditLog, style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                  Text(languageProvider.strings.chars0of120, style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
                 ],
               ),
             ],
@@ -539,7 +552,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Quick Verification', style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+        Text(languageProvider.strings.quickVerification, style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(16),
@@ -551,31 +564,31 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
           child: Column(
             children: [
               _buildVerificationItem(
-                title: 'Approved repair work complete',
+                title: languageProvider.strings.approvedRepairWorkComplete,
                 icon: Icons.check,
                 iconColor: Colors.white,
                 iconBgColor: const Color(0xFF006A61),
-                status: 'Done',
+                status: languageProvider.strings.done,
                 statusColor: const Color(0xFF006A61),
                 bgColor: const Color(0xFFF2F4F6),
               ),
               const SizedBox(height: 12),
               _buildVerificationItem(
-                title: 'Line tested & verified leak-free',
+                title: languageProvider.strings.lineTestedLeakFree,
                 icon: Icons.check,
                 iconColor: Colors.white,
                 iconBgColor: const Color(0xFF006A61),
-                status: 'Tested',
+                status: languageProvider.strings.testedStatus,
                 statusColor: const Color(0xFF006A61),
                 bgColor: const Color(0xFFF2F4F6),
               ),
               const SizedBox(height: 12),
               _buildVerificationItem(
-                title: 'After-service photo documented',
+                title: languageProvider.strings.afterServicePhotoDocumented,
                 icon: Icons.camera_alt,
                 iconColor: Colors.white,
                 iconBgColor: const Color(0xFF500088),
-                status: 'Required',
+                status: languageProvider.strings.requiredTag,
                 statusColor: const Color(0xFF500088),
                 bgColor: const Color(0xFFF3E8FF), // Light purple bg
               ),
@@ -634,12 +647,12 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
             children: [
               const Icon(Icons.info_outline, size: 18, color: Color(0xFF006A61)),
               const SizedBox(width: 8),
-              Text('What happens next?', style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
+              Text(languageProvider.strings.whatHappensNext, style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
             ],
           ),
           const SizedBox(height: 12),
           Text(
-            'Resident Amit Sharma receives an instant prompt to inspect work and release the remaining ₹390 balance directly from their phone. No cash collection or paper invoicing needed.',
+            languageProvider.strings.whatHappensNextDesc,
             style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF006A61), height: 1.5),
           ),
           const SizedBox(height: 12),
@@ -650,7 +663,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  'Escrow releases automatically upon resident approval.',
+                  languageProvider.strings.escrowReleasesAutomatically,
                   style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61), height: 1.4),
                 ),
               ),
@@ -694,7 +707,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('Submit Completed Job', style: _appText(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
+                    Text(languageProvider.strings.submitCompletedJob, style: _appText(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
                     const SizedBox(width: 8),
                     const Icon(Icons.arrow_forward, size: 18, color: Colors.white),
                   ],
@@ -707,9 +720,9 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
               text: TextSpan(
                 style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)),
                 children: [
-                  const TextSpan(text: 'Notifies customer '),
-                  TextSpan(text: 'Amit Sharma', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
-                  const TextSpan(text: ' to inspect & release escrow.'),
+                  TextSpan(text: languageProvider.strings.notifiesCustomer),
+                  TextSpan(text: languageProvider.strings.amitSharma2, style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  TextSpan(text: languageProvider.strings.toInspectReleaseEscrow),
                 ],
               ),
             ),

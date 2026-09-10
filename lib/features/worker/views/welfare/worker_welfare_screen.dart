@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'worker_welfare_profile_screen.dart';
 import 'worker_scheme_details_screen.dart';
 import 'worker_application_status_screen.dart';
+import '../../../../l10n/language_provider.dart';
+import '../../../../l10n/worker_strings.dart';
 
 class WorkerWelfareScreen extends StatefulWidget {
   final VoidCallback onBack;
@@ -35,8 +37,19 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
     super.dispose();
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: bgGray,
       appBar: AppBar(
@@ -48,7 +61,7 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
           onPressed: widget.onBack,
         ),
         title: Text(
-          'Welfare',
+          languageProvider.strings.welfare,
           style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -103,10 +116,10 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
         labelStyle: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600),
         unselectedLabelStyle: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w500),
         dividerColor: Colors.transparent,
-        tabs: const [
-          Tab(text: 'Benefits'),
-          Tab(text: 'Schemes'),
-          Tab(text: 'Applications'),
+        tabs: [
+          Tab(text: languageProvider.strings.welfare),
+          Tab(text: languageProvider.strings.availableSchemes),
+          Tab(text: languageProvider.strings.myApplications),
         ],
       ),
     );
@@ -121,8 +134,8 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeaderCard(
-            title: 'My Benefits',
-            subtitle: 'View and manage your welfare benefits',
+            title: languageProvider.strings.myBenefits,
+            subtitle: languageProvider.strings.viewManageBenefits,
             icon: Icons.people_alt_rounded,
             onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerWelfareProfileScreen()));
@@ -130,42 +143,42 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
           ),
           const SizedBox(height: 24),
           Text(
-            'Available Benefits',
+            languageProvider.strings.availableBenefits,
             style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: textDark),
           ),
           const SizedBox(height: 12),
           _buildBenefitItem(
             icon: Icons.health_and_safety_rounded,
-            title: 'Health Insurance',
-            subtitle: 'Medical coverage for you and your family',
-            status: 'Active',
+            title: languageProvider.strings.accidentInsurance,
+            subtitle: languageProvider.strings.medicalCoverage,
+            status: languageProvider.strings.active,
             statusColor: const Color(0xFF059669),
             statusBg: const Color(0xFFD1FAE5),
           ),
           const SizedBox(height: 12),
           _buildBenefitItem(
             icon: Icons.shield_rounded,
-            title: 'Accident Insurance',
-            subtitle: 'Financial support in case of accident',
-            status: 'Active',
+            title: languageProvider.strings.accidentInsurance,
+            subtitle: languageProvider.strings.accidentFinancialSupport,
+            status: languageProvider.strings.active,
             statusColor: const Color(0xFF059669),
             statusBg: const Color(0xFFD1FAE5),
           ),
           const SizedBox(height: 12),
           _buildBenefitItem(
             icon: Icons.savings_rounded,
-            title: 'Pension Scheme',
-            subtitle: 'Long term financial security',
-            status: 'Active',
+            title: languageProvider.strings.pensionSchemeName,
+            subtitle: languageProvider.strings.longTermSecurity,
+            status: languageProvider.strings.active,
             statusColor: const Color(0xFF059669),
             statusBg: const Color(0xFFD1FAE5),
           ),
           const SizedBox(height: 12),
           _buildBenefitItem(
             icon: Icons.school_rounded,
-            title: 'Education Support',
-            subtitle: "Support for your children's education",
-            status: 'Active',
+            title: languageProvider.strings.educationSupport,
+            subtitle: s.educationSupportDesc,
+            status: languageProvider.strings.active,
             statusColor: const Color(0xFF059669),
             statusBg: const Color(0xFFD1FAE5),
           ),
@@ -245,21 +258,21 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeaderCard(
-            title: 'Welfare Schemes',
-            subtitle: 'Government & cooperative welfare schemes for registered workers',
+            title: languageProvider.strings.welfareSchemes,
+            subtitle: languageProvider.strings.schemesDescription,
             icon: Icons.article_rounded,
           ),
           const SizedBox(height: 24),
           Text(
-            'Available Schemes',
+            languageProvider.strings.availableSchemes,
             style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: textDark),
           ),
           const SizedBox(height: 12),
           _buildSchemeItem(
             icon: Icons.account_balance_rounded,
             iconColor: const Color(0xFF059669),
-            title: 'Pradhan Mantri Shram Yogi Maan-dhan Yojana',
-            subtitle: 'Pension scheme for unorganized workers',
+            title: languageProvider.strings.pensionSchemeName,
+            subtitle: languageProvider.strings.pensionSchemeDesc,
             onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerSchemeDetailsScreen()));
             },
@@ -268,8 +281,8 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
           _buildSchemeItem(
             icon: Icons.health_and_safety_rounded,
             iconColor: const Color(0xFF059669),
-            title: 'Ayushman Bharat Health Scheme',
-            subtitle: 'Health insurance up to ₹5 lakh',
+            title: languageProvider.strings.ayushmanName,
+            subtitle: s.healthInsuranceUpTo5Lakh,
             onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerSchemeDetailsScreen()));
             },
@@ -278,8 +291,8 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
           _buildSchemeItem(
             icon: Icons.build_rounded,
             iconColor: const Color(0xFF2563EB),
-            title: 'Skill Development Scheme',
-            subtitle: 'Free training & certification',
+            title: languageProvider.strings.skillSchemeName,
+            subtitle: languageProvider.strings.skillSchemeDesc,
             onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerSchemeDetailsScreen()));
             },
@@ -288,8 +301,8 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
           _buildSchemeItem(
             icon: Icons.home_rounded,
             iconColor: const Color(0xFF2563EB),
-            title: 'Housing Scheme',
-            subtitle: 'Affordable housing for workers',
+            title: languageProvider.strings.housingSchemeName,
+            subtitle: languageProvider.strings.housingSchemeDesc,
             onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerSchemeDetailsScreen()));
             },
@@ -360,8 +373,8 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeaderCard(
-            title: 'My Applications',
-            subtitle: 'Track your welfare scheme applications',
+            title: languageProvider.strings.myApplications,
+            subtitle: languageProvider.strings.trackApplications,
             icon: Icons.library_books_rounded,
           ),
           const SizedBox(height: 20),
@@ -370,10 +383,10 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
           _buildApplicationItem(
             icon: Icons.health_and_safety_rounded,
             iconColor: const Color(0xFF059669),
-            title: 'Ayushman Bharat Health Scheme',
-            applicationId: '#WB123456',
-            appliedOn: '12 Aug 2025',
-            status: 'Approved',
+            title: languageProvider.strings.ayushmanName,
+            applicationId: s.applicationWB123456,
+            appliedOn: s.aug12_2025,
+            status: languageProvider.strings.approved,
             statusColor: const Color(0xFF059669),
             statusBg: const Color(0xFFD1FAE5),
             onTap: () {
@@ -384,10 +397,10 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
           _buildApplicationItem(
             icon: Icons.account_balance_rounded,
             iconColor: const Color(0xFF059669),
-            title: 'Pradhan Mantri Shram Yogi Maan-dhan Yojana',
-            applicationId: '#WB789012',
-            appliedOn: '05 Aug 2025',
-            status: 'Under Review',
+            title: languageProvider.strings.pensionSchemeName,
+            applicationId: s.applicationWB789012,
+            appliedOn: s.aug5_2025,
+            status: languageProvider.strings.underReview,
             statusColor: const Color(0xFFD97706),
             statusBg: const Color(0xFFFEF3C7),
             onTap: () {
@@ -398,10 +411,10 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
           _buildApplicationItem(
             icon: Icons.build_rounded,
             iconColor: primaryPurple,
-            title: 'Skill Development Scheme',
-            applicationId: '#WB345678',
-            appliedOn: '28 Jul 2025',
-            status: 'Rejected',
+            title: languageProvider.strings.skillSchemeName,
+            applicationId: s.applicationWB345678,
+            appliedOn: s.jul28_2025,
+            status: languageProvider.strings.rejected,
             statusColor: const Color(0xFFDC2626),
             statusBg: const Color(0xFFFEE2E2),
             onTap: () {
@@ -420,13 +433,13 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
       physics: const BouncingScrollPhysics(),
       child: Row(
         children: [
-          _buildFilterPill('All', 0),
+          _buildFilterPill(s.allFilter, 0),
           const SizedBox(width: 8),
-          _buildFilterPill('Pending', 1),
+          _buildFilterPill(languageProvider.strings.pending, 1),
           const SizedBox(width: 8),
-          _buildFilterPill('Approved', 2),
+          _buildFilterPill(languageProvider.strings.approved, 2),
           const SizedBox(width: 8),
-          _buildFilterPill('Rejected', 3),
+          _buildFilterPill(languageProvider.strings.rejected, 3),
         ],
       ),
     );
@@ -501,12 +514,12 @@ class _WorkerWelfareScreenState extends State<WorkerWelfareScreen> with SingleTi
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Application ID: $applicationId',
+                    s.applicationIdLabel(applicationId),
                     style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: textGray),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Applied on: $appliedOn',
+                    s.appliedOnLabel(appliedOn),
                     style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w400, color: textGray),
                   ),
                 ],

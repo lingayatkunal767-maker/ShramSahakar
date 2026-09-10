@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'membership_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerProfileScreen extends StatelessWidget {
   const WorkerProfileScreen({super.key});
@@ -15,8 +17,19 @@ class WorkerProfileScreen extends StatelessWidget {
   static const Color lightGreen = Color(0xFFD1FAE5);
   static const Color redColor = Color(0xFFE11D48);
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     return Scaffold(
       backgroundColor: bgGray,
       body: SafeArea(
@@ -32,15 +45,15 @@ class WorkerProfileScreen extends StatelessWidget {
                 const SizedBox(height: 24),
                 _buildProfileCard(),
                 const SizedBox(height: 24),
-                _buildSectionTitle('COOPERATIVE'),
+                _buildSectionTitle(languageProvider.strings.cooperative),
                 const SizedBox(height: 12),
                 _buildCooperativeSection(context),
                 const SizedBox(height: 24),
-                _buildSectionTitle('WORKER SUPPORT'),
+                _buildSectionTitle(languageProvider.strings.workerSupport),
                 const SizedBox(height: 12),
                 _buildSupportSection(),
                 const SizedBox(height: 24),
-                _buildSectionTitle('APP SETTINGS'),
+                _buildSectionTitle(languageProvider.strings.appSettings),
                 const SizedBox(height: 12),
                 _buildSettingsSection(),
                 const SizedBox(height: 24),
@@ -82,7 +95,7 @@ class WorkerProfileScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'My Profile',
+              languageProvider.strings.myProfile,
               style: GoogleFonts.inter(
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
@@ -91,7 +104,7 @@ class WorkerProfileScreen extends StatelessWidget {
               ),
             ),
             Text(
-              'SERVICES WORKER GUILD',
+              languageProvider.strings.servicesWorkerGuild,
               style: GoogleFonts.inter(
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
@@ -189,7 +202,7 @@ class WorkerProfileScreen extends StatelessWidget {
                             children: [
                               Flexible(
                                 child: Text(
-                                  'Rajesh Kumar',
+                                  languageProvider.strings.rajeshKumar,
                                   style: GoogleFonts.inter(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w700,
@@ -207,7 +220,7 @@ class WorkerProfileScreen extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(999),
                                 ),
                                 child: Text(
-                                  'Active Member',
+                                  languageProvider.strings.activeMember,
                                   style: GoogleFonts.inter(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
@@ -245,9 +258,9 @@ class WorkerProfileScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Membership ID', style: _labelStyle()),
+                          Text(languageProvider.strings.membershipId, style: _labelStyle()),
                           const SizedBox(height: 8),
-                          Text('Cooperative Society', style: _labelStyle()),
+                          Text(languageProvider.strings.cooperativeSociety, style: _labelStyle()),
                         ],
                       ),
                     ),
@@ -263,7 +276,7 @@ class WorkerProfileScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
-                              '#GW-4409',
+                              languageProvider.strings.gw4409,
                               style: GoogleFonts.inter(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
@@ -273,7 +286,7 @@ class WorkerProfileScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            'Bandra Trades Co-op',
+                            languageProvider.strings.bandraTradesCoop,
                             style: GoogleFonts.inter(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
@@ -300,7 +313,7 @@ class WorkerProfileScreen extends StatelessWidget {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Verified membership ledger synced with Federation records.',
+                          languageProvider.strings.verifiedMembershipLedger,
                           style: GoogleFonts.inter(
                             fontSize: 11,
                             fontWeight: FontWeight.w500,
@@ -337,8 +350,8 @@ class WorkerProfileScreen extends StatelessWidget {
         icon: Icons.verified_user_outlined,
         iconColor: greenColor,
         iconBg: lightGreen,
-        title: 'Membership',
-        trailing: _buildPill('Active', lightGreen, greenColor),
+        title: languageProvider.strings.membership,
+        trailing: _buildPill(languageProvider.strings.activeMemberStatus, lightGreen, greenColor),
         onTap: () {
           Navigator.push(
             context,
@@ -353,9 +366,9 @@ class WorkerProfileScreen extends StatelessWidget {
         icon: Icons.domain_outlined,
         iconColor: primaryPurple,
         iconBg: lightPurple,
-        title: 'My Society',
+        title: languageProvider.strings.mySociety,
         trailing: Text(
-          'Bandra Trades Co-op',
+          languageProvider.strings.bandraTradesCoop,
           style: GoogleFonts.inter(
             fontSize: 12,
             fontWeight: FontWeight.w500,
@@ -369,8 +382,8 @@ class WorkerProfileScreen extends StatelessWidget {
         icon: Icons.campaign_outlined,
         iconColor: const Color(0xFFD97706),
         iconBg: const Color(0xFFFEF3C7),
-        title: 'Society Announcements',
-        subtitle: 'AGM Notice & Dividend update',
+        title: languageProvider.strings.societyAnnouncements,
+        subtitle: languageProvider.strings.agmNoticeDividend,
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -393,8 +406,8 @@ class WorkerProfileScreen extends StatelessWidget {
         icon: Icons.favorite_border_rounded,
         iconColor: primaryPurple,
         iconBg: const Color(0xFFFAEDFF), // Matches the very light purple
-        title: 'Welfare & Insurance',
-        subtitle: 'Accident cover & Society relief',
+        title: languageProvider.strings.welfareInsurance,
+        subtitle: languageProvider.strings.accidentCoverSociety,
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -406,7 +419,7 @@ class WorkerProfileScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Text(
-                'Active Policy',
+                languageProvider.strings.activePolicy,
                 style: GoogleFonts.inter(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
@@ -424,7 +437,7 @@ class WorkerProfileScreen extends StatelessWidget {
         icon: Icons.warning_amber_rounded,
         iconColor: const Color(0xFFD97706),
         iconBg: const Color(0xFFFEF3C7).withValues(alpha: 0.5),
-        title: 'Complaints & Disputes',
+        title: languageProvider.strings.complaintsDisputes,
         trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1), size: 20),
       ),
       _buildDivider(),
@@ -432,8 +445,8 @@ class WorkerProfileScreen extends StatelessWidget {
         icon: Icons.health_and_safety_outlined,
         iconColor: redColor,
         iconBg: const Color(0xFFFFE4E6),
-        title: 'Worker Safety & SOS',
-        subtitle: 'Emergency support & protocols',
+        title: languageProvider.strings.workerSafety,
+        subtitle: languageProvider.strings.emergencySupportProtocols,
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -444,7 +457,7 @@ class WorkerProfileScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
-                'SOS ACTIVE',
+                languageProvider.strings.sosActive,
                 style: GoogleFonts.inter(
                   fontSize: 9,
                   fontWeight: FontWeight.w800,
@@ -463,8 +476,8 @@ class WorkerProfileScreen extends StatelessWidget {
         icon: Icons.menu_book_rounded,
         iconColor: const Color(0xFF0F766E),
         iconBg: const Color(0xFFD1FAE5).withValues(alpha: 0.5),
-        title: 'Training & Certifications',
-        subtitle: 'Level 2 Plumbing Badge',
+        title: languageProvider.strings.trainingCertifications,
+        subtitle: languageProvider.strings.level2PlumbingBadge,
         trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1), size: 20),
       ),
     ]);
@@ -476,12 +489,12 @@ class WorkerProfileScreen extends StatelessWidget {
         icon: Icons.translate_rounded,
         iconColor: const Color(0xFF4338CA),
         iconBg: const Color(0xFFE0E7FF),
-        title: 'Language',
+        title: languageProvider.strings.language,
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'English',
+              languageProvider.strings.englishLang,
               style: GoogleFonts.inter(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
@@ -498,7 +511,7 @@ class WorkerProfileScreen extends StatelessWidget {
         icon: Icons.notifications_none_rounded,
         iconColor: primaryPurple,
         iconBg: lightPurple,
-        title: 'Notifications',
+        title: languageProvider.strings.notifications,
         trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1), size: 20),
       ),
       _buildDivider(),
@@ -506,7 +519,7 @@ class WorkerProfileScreen extends StatelessWidget {
         icon: Icons.support_agent_rounded,
         iconColor: const Color(0xFF0369A1),
         iconBg: const Color(0xFFE0F2FE),
-        title: 'Help & Support',
+        title: languageProvider.strings.helpSupport,
         trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1), size: 20),
       ),
     ]);
@@ -527,7 +540,7 @@ class WorkerProfileScreen extends StatelessWidget {
           const Icon(Icons.logout_rounded, color: redColor, size: 20),
           const SizedBox(width: 8),
           Text(
-            'Log Out',
+            languageProvider.strings.logOut,
             style: GoogleFonts.inter(
               fontSize: 15,
               fontWeight: FontWeight.w700,
@@ -542,7 +555,7 @@ class WorkerProfileScreen extends StatelessWidget {
   Widget _buildFooter() {
     return Center(
       child: Text(
-        'SERVICES Co-op Worker App • Version 2.4.1 (Build 4409)',
+        languageProvider.strings.workerAppVersion,
         style: GoogleFonts.inter(
           fontSize: 10,
           fontWeight: FontWeight.w500,

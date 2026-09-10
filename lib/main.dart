@@ -17,7 +17,7 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
-        // Add providers here later
+        // Add more providers here later
         Provider(create: (_) => 'PlaceholderProvider'),
       ],
       child: const CooperativeGigApp(),

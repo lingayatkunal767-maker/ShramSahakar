@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'worker_emergency_screen.dart';
 
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 import '../../worker/views/worker_service_request_screen.dart';
 import '../../worker/views/worker_enroute_screen.dart';
 import '../../worker/views/worker_emergency_request_screen.dart';
 import '../../worker/views/worker_earnings_screen.dart';
+import '../../worker/views/worker_jobs_screen.dart';
 import '../../profile/views/worker_profile_screen.dart';
 import '../../worker/views/welfare/worker_welfare_screen.dart';
 
@@ -29,6 +33,18 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // ListenableBuilder watches the global languageProvider singleton
+    // and rebuilds this screen whenever the language changes.
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final s = languageProvider.strings;
+        return _buildScaffold(context, s);
+      },
+    );
+  }
+
+  Widget _buildScaffold(BuildContext context, WorkerStrings s) {
     return Scaffold(
       backgroundColor: bgGray,
       body: _currentIndex == 4
@@ -46,50 +62,47 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 14),
-                      _buildAppBar(),
+                      _buildAppBar(s),
                       const SizedBox(height: 18),
-                      _buildGreeting(),
+                      _buildGreeting(s),
                       const SizedBox(height: 16),
                       Row(
                         children: [
-                          Expanded(flex: 3, child: _buildAvailabilityCard()),
+                          Expanded(flex: 3, child: _buildAvailabilityCard(s)),
                           const SizedBox(width: 10),
-                          Expanded(flex: 2, child: _buildEmergencyJobsCard()),
+                          Expanded(flex: 2, child: _buildEmergencyJobsCard(s)),
                         ],
                       ),
                       const SizedBox(height: 20),
-                      _buildTodaysSummary(),
+                      _buildTodaysSummary(s),
                       const SizedBox(height: 20),
-                      _buildCurrentJobSection(),
+                      _buildCurrentJobSection(s),
                       const SizedBox(height: 20),
-                      _buildUpcomingBookingBanner(),
+                      _buildUpcomingBookingBanner(s),
                       const SizedBox(height: 20),
-                      _buildNewServiceRequestSection(),
+                      _buildNewServiceRequestSection(s),
                       const SizedBox(height: 28),
                     ],
                   ),
                 ),
               ),
             ),
-      bottomNavigationBar: _buildBottomNav(),
+      bottomNavigationBar: _buildBottomNav(s),
     );
   }
 
   // ── APP BAR ──────────────────────────────────────────────────────────────
-  Widget _buildAppBar() {
+  Widget _buildAppBar(s) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
           children: [
-            Container(
-              width: 42,
+            Image.asset(
+              'assets/images/shramsahakar_logo_new.png',
               height: 42,
-              decoration: BoxDecoration(
-                color: primaryPurple,
-                borderRadius: BorderRadius.circular(13),
-              ),
-              child: const Icon(Icons.handshake_rounded, color: Colors.white, size: 22),
+              fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => const Icon(Icons.handyman, color: Colors.grey),
             ),
             const SizedBox(width: 10),
             Column(
@@ -98,7 +111,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 Row(
                   children: [
                     Text(
-                      'SERVICES',
+                      s.services,
                       style: GoogleFonts.inter(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
@@ -114,7 +127,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        'PRO',
+                        s.pro,
                         style: GoogleFonts.inter(
                           color: const Color(0xFF2D0050),
                           fontSize: 9,
@@ -126,7 +139,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   ],
                 ),
                 Text(
-                  'Society Member Co-op',
+                  s.societyMember,
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     color: const Color(0xFF6B7280),
@@ -168,19 +181,29 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               ),
             ),
             const SizedBox(width: 8),
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: const Color(0xFFE6E8EA),
-                borderRadius: BorderRadius.circular(13),
-                boxShadow: const [BoxShadow(color: cardShadow, blurRadius: 8, offset: Offset(0, 2))],
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: Image.asset(
-                'assets/images/worker_avatar.jpg',
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const Icon(Icons.person, color: Colors.grey),
+            GestureDetector(
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerEmergencyScreen()));
+              },
+              child: Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFF0000), // Vibrant Emergency Red
+                  borderRadius: BorderRadius.circular(13),
+                  boxShadow: [BoxShadow(color: const Color(0xFFFF0000).withValues(alpha: 0.5), blurRadius: 10, offset: const Offset(0, 4))],
+                ),
+                child: Center(
+                  child: Text(
+                    languageProvider.strings.sos,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 14,
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                ),
               ),
             ),
           ],
@@ -190,12 +213,12 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   }
 
   // ── GREETING ─────────────────────────────────────────────────────────────
-  Widget _buildGreeting() {
+  Widget _buildGreeting(s) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Good morning, Ramesh 👋',
+          s.rameshNameWave,
           style: GoogleFonts.inter(
             fontSize: 22,
             fontWeight: FontWeight.w700,
@@ -216,7 +239,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               const Icon(Icons.verified_rounded, color: Color(0xFF006F66), size: 14),
               const SizedBox(width: 5),
               Text(
-                'Verified Worker Member',
+                s.verifiedWorkerMember,
                 style: GoogleFonts.inter(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
@@ -232,7 +255,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   }
 
   // ── AVAILABILITY CARD ─────────────────────────────────────────────────────
-  Widget _buildAvailabilityCard() {
+  Widget _buildAvailabilityCard(s) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
@@ -247,7 +270,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Availability',
+                s.availability,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -286,7 +309,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  _isAvailable ? 'Online' : 'Offline',
+                  _isAvailable ? s.online : s.offline,
                   style: GoogleFonts.inter(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -302,7 +325,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   }
 
   // ── EMERGENCY JOBS CARD ───────────────────────────────────────────────────
-  Widget _buildEmergencyJobsCard() {
+  Widget _buildEmergencyJobsCard(s) {
     return GestureDetector(
       onTap: () {
         if (_emergencyMode) {
@@ -346,7 +369,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             ),
             const SizedBox(height: 10),
             Text(
-              'Emergency',
+              s.emergency,
               style: GoogleFonts.inter(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
@@ -355,7 +378,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             ),
             const SizedBox(height: 2),
             Text(
-              _emergencyMode ? 'Active' : 'Standby',
+              _emergencyMode ? s.active : s.standby,
               style: GoogleFonts.inter(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
@@ -369,14 +392,14 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   }
 
   // ── TODAY'S SUMMARY ───────────────────────────────────────────────────────
-  Widget _buildTodaysSummary() {
+  Widget _buildTodaysSummary(s) {
     return Column(
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "Today's Summary",
+              s.todaysSummary,
               style: GoogleFonts.inter(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -391,7 +414,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                'Shift: 09:00 - 18:00',
+                '${s.shift}: ${s.shiftTime0918}',
                 style: GoogleFonts.inter(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
@@ -407,30 +430,30 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(child: _buildSummaryCard(
-                label: 'Jobs',
+                label: s.jobs,
                 icon: Icons.assignment_outlined,
                 iconColor: primaryPurple,
                 valueWidget: Text(
                   '2',
                   style: GoogleFonts.inter(fontSize: 32, fontWeight: FontWeight.w800, color: const Color(0xFF191C1E), letterSpacing: -1),
                 ),
-                subLabel: 'Assigned',
+                subLabel: s.assigned,
                 accent: const Color(0xFFF1DBFF),
               )),
               const SizedBox(width: 10),
               Expanded(child: _buildSummaryCard(
-                label: 'Done',
+                label: s.done,
                 icon: Icons.check_circle_outline_rounded,
                 iconColor: const Color(0xFF006A61),
                 valueWidget: Text(
                   '1',
                   style: GoogleFonts.inter(fontSize: 32, fontWeight: FontWeight.w800, color: const Color(0xFF006A61), letterSpacing: -1),
                 ),
-                subLabel: 'Completed',
+                subLabel: s.completed,
                 accent: const Color(0xFFDCFDF6),
               )),
               const SizedBox(width: 10),
-              Expanded(child: _buildEarningsCard()),
+              Expanded(child: _buildEarningsCard(s)),
             ],
           ),
         ),
@@ -481,7 +504,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
     );
   }
 
-  Widget _buildEarningsCard() {
+  Widget _buildEarningsCard(s) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -497,7 +520,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Earnings',
+                s.earnings,
                 style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF6B7280), letterSpacing: 0.5),
               ),
               GestureDetector(
@@ -517,7 +540,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            _earningsVisible ? '₹1,840' : '₹ ···',
+            _earningsVisible ? s.rupees1840 : s.rupeesEllipsis,
             style: GoogleFonts.inter(
               fontSize: _earningsVisible ? 22 : 22,
               fontWeight: FontWeight.w800,
@@ -527,7 +550,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           ),
           const SizedBox(height: 1),
           Text(
-            '+ Dividend pool',
+            s.dividendPool,
             style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61)),
           ),
         ],
@@ -536,7 +559,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   }
 
   // ── CURRENT JOB ───────────────────────────────────────────────────────────
-  Widget _buildCurrentJobSection() {
+  Widget _buildCurrentJobSection(s) {
     return Column(
       children: [
         Row(
@@ -545,7 +568,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             Row(
               children: [
                 Text(
-                  'Current Job',
+                  s.currentJob,
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -567,7 +590,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                'Active dispatch',
+                s.activeDispatch,
                 style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: primaryPurple),
               ),
             ),
@@ -600,11 +623,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Plumbing Service',
+                          s.plumbingService,
                           style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                         ),
                         Text(
-                          'Amit Sharma',
+                          s.amitSharma,
                           style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF6B7280)),
                         ),
                       ],
@@ -617,7 +640,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
-                      'On The Way',
+                      s.onTheWay,
                       style: GoogleFonts.inter(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.3),
                     ),
                   ),
@@ -639,7 +662,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                           const SizedBox(width: 5),
                           Flexible(
                             child: Text(
-                              'Greenwood Heights, Flat 402',
+                              s.greenwoodHeightsFlat402,
                               style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF191C1E), fontWeight: FontWeight.w500),
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -655,10 +678,10 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                             color: tealBg,
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: Text('2.4 km', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
+                          child: Text(s.distance2_4km, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
                         ),
                         const SizedBox(width: 8),
-                        Text('In 18 mins', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
+                        Text(s.inMins, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
                       ],
                     ),
                   ],
@@ -684,7 +707,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('View Job Details', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700)),
+                      Text(s.viewJobDetails, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700)),
                       const SizedBox(width: 6),
                       const Icon(Icons.arrow_forward_rounded, size: 14),
                     ],
@@ -699,7 +722,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   }
 
   // ── UPCOMING BOOKING BANNER ───────────────────────────────────────────────
-  Widget _buildUpcomingBookingBanner() {
+  Widget _buildUpcomingBookingBanner(s) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
@@ -727,11 +750,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Upcoming Booking',
+                  s.upcomingBooking,
                   style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
                 ),
                 Text(
-                  'Electrical Repair  ·  Today, 02:00 PM',
+                  s.electricalRepairToday,
                   style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w400, color: Colors.white.withValues(alpha: 0.7)),
                 ),
               ],
@@ -743,7 +766,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               color: tealBg,
               borderRadius: BorderRadius.circular(999),
             ),
-            child: Text('1 new', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006F66))),
+            child: Text(s.oneNew, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006F66))),
           ),
           const SizedBox(width: 6),
           const Icon(Icons.chevron_right_rounded, color: Colors.white54, size: 18),
@@ -753,7 +776,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   }
 
   // ── NEW SERVICE REQUEST ───────────────────────────────────────────────────
-  Widget _buildNewServiceRequestSection() {
+  Widget _buildNewServiceRequestSection(s) {
     return Column(
       children: [
         Row(
@@ -765,7 +788,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 children: [
                   Flexible(
                     child: Text(
-                      'New Service Request',
+                      s.newServiceRequest,
                       style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -774,14 +797,14 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(color: tealBg, borderRadius: BorderRadius.circular(999)),
-                    child: Text('1 new', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006F66))),
+                    child: Text(s.oneNew, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006F66))),
                   ),
                 ],
               ),
             ),
             const SizedBox(width: 8),
             Text(
-              'Co-op Direct',
+              s.coopDirect,
               style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: primaryPurple, letterSpacing: 0.3),
             ),
           ],
@@ -806,7 +829,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                       color: const Color(0xFFF1DBFF),
                       borderRadius: BorderRadius.circular(13),
                     ),
-                    child: const Icon(Icons.electrical_services_rounded, color: primaryPurple, size: 22),
+                    child: const Icon(Icons.plumbing_rounded, color: primaryPurple, size: 22),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -818,18 +841,18 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                           children: [
                             Flexible(
                               child: Text(
-                                'Electrical Repair',
+                                s.pipeLeakRepair,
                                 style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
                             const SizedBox(width: 8),
-                            Text('1.8 km', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: primaryPurple)),
+                            Text(s.distance1_8km, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: primaryPurple)),
                           ],
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Socket Replacement & Breaker Check',
+                          s.tapReplacementPipeInspection,
                           style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280), fontWeight: FontWeight.w400),
                         ),
                         const SizedBox(height: 5),
@@ -837,7 +860,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                           children: [
                             const Icon(Icons.calendar_today_outlined, color: Color(0xFF6B7280), size: 12),
                             const SizedBox(width: 4),
-                            Text('Today, 02:00 PM', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                            Text(s.today0200PM, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
                           ],
                         ),
                       ],
@@ -853,7 +876,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 children: [
                   Flexible(
                     child: Text(
-                      'Est. Payout: Standard rate',
+                      s.estPayout,
                       style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF4C4452), letterSpacing: 0.2),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -864,16 +887,16 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const WorkerServiceRequestScreen(
+                          builder: (_) => WorkerServiceRequestScreen(
                             worker: {
-                              'name': 'Amit Sharma',
+                              'name': s.amitSharma,
                               'rating': 4.8,
-                              'color': Color(0xFF6B21A8),
+                              'color': const Color(0xFF6B21A8),
                               'initials': 'AS',
                             },
-                            scheduledDate: 'Today',
+                            scheduledDate: languageProvider.strings.today,
                             scheduledTime: '10:30 AM',
-                            problem: 'Kitchen tap is leaking constantly and water pressure is fluctuating. Needs urgent inspection and replacement if required.',
+                            problem: s.kitchenTapLeaking,
                           ),
                         ),
                       );
@@ -885,7 +908,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        'View Request',
+                        s.viewRequest,
                         style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: 0.1),
                       ),
                     ),
@@ -900,7 +923,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   }
 
   // ── BOTTOM NAV ────────────────────────────────────────────────────────────
-  Widget _buildBottomNav() {
+  Widget _buildBottomNav(s) {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
@@ -912,11 +935,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildNavItem(0, Icons.home_rounded, 'Home'),
-              _buildNavItem(1, Icons.work_outline_rounded, 'Jobs'),
-              _buildNavItem(2, Icons.account_balance_wallet_outlined, 'Earnings'),
-              _buildNavItem(3, Icons.health_and_safety_outlined, 'Welfare'),
-              _buildNavItem(4, Icons.person_outline_rounded, 'Profile'),
+              _buildNavItem(0, Icons.home_rounded, s.navHome),
+              _buildNavItem(1, Icons.work_outline_rounded, s.navJobs),
+              _buildNavItem(2, Icons.account_balance_wallet_outlined, s.navEarnings),
+              _buildNavItem(3, Icons.health_and_safety_outlined, s.navWelfare),
+              _buildNavItem(4, Icons.person_outline_rounded, s.navProfile),
             ],
           ),
         ),
@@ -928,7 +951,9 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
     final isSelected = _currentIndex == index;
     return GestureDetector(
       onTap: () {
-        if (index == 2) {
+        if (index == 1) {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerJobsScreen()));
+        } else if (index == 2) {
           Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerEarningsScreen()));
         } else {
           setState(() => _currentIndex = index);

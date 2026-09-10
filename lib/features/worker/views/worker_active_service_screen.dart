@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_complete_screen.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerActiveServiceScreen extends StatefulWidget {
   const WorkerActiveServiceScreen({super.key});
@@ -28,8 +30,20 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
     );
   }
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
+    final s = languageProvider.strings;
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
@@ -92,13 +106,13 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   spacing: 6,
                   children: [
-                    Text('DISPATCH #8492', style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF500088))),
+                    Text(languageProvider.strings.dispatch8492, style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF500088))),
                     Container(width: 3, height: 3, decoration: const BoxDecoration(color: Color(0xFFCFC2D4), shape: BoxShape.circle)),
-                    Text('ACTIVE SERVICE', style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
+                    Text(languageProvider.strings.activeService, style: _appText(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
                   ],
                 ),
                 const SizedBox(height: 2),
-                Text('Service In Progress', style: GoogleFonts.ptSerif(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+                Text(languageProvider.strings.serviceInProgress, style: GoogleFonts.ptSerif(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
               ],
             ),
           ),
@@ -109,7 +123,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
               children: [
                 Container(width: 6, height: 6, decoration: const BoxDecoration(color: Color(0xFF006A61), shape: BoxShape.circle)),
                 const SizedBox(width: 4),
-                Text('LIVE', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
+                Text(languageProvider.strings.liveStatus, style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
               ],
             ),
           ),
@@ -149,13 +163,13 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                     height: 8,
                     decoration: const BoxDecoration(color: Color(0xFF500088), shape: BoxShape.rectangle),
                   ),
-                  Text('Stage 8 of 11', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+                  Text(languageProvider.strings.stage8Of11, style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
                 ],
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(color: const Color(0xFFF1DBFF), borderRadius: BorderRadius.circular(12)),
-                child: Text('Active Execution', style: _appText(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF500088))),
+                child: Text(languageProvider.strings.activeExecution, style: _appText(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF500088))),
               ),
             ],
           ),
@@ -164,21 +178,21 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                _buildStepperItem('Request', done: true),
+                _buildStepperItem(languageProvider.strings.request, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Paid', done: true),
+                _buildStepperItem(languageProvider.strings.paid, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('On Way', done: true),
+                _buildStepperItem(languageProvider.strings.onWayStatus, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Arrived', done: true),
+                _buildStepperItem(languageProvider.strings.arrivedStatus, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Inspect', done: true),
+                _buildStepperItem(languageProvider.strings.inspect, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Estm', done: true),
+                _buildStepperItem(s.estm, done: true),
                 _buildStepperDivider(done: true),
-                _buildStepperItem('Work', active: true),
+                _buildStepperItem(languageProvider.strings.work, active: true),
                 _buildStepperDivider(),
-                _buildStepperItem('Done', pending: true),
+                _buildStepperItem(languageProvider.strings.done, pending: true),
               ],
             ),
           ),
@@ -249,10 +263,10 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Service Started', style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF005049))),
+                    Text(languageProvider.strings.serviceStartedMsg, style: _appText(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF005049))),
                     const SizedBox(height: 4),
                     Text(
-                      'Customer-approved work is now in progress under Cooperative Guild warranty protection.',
+                      languageProvider.strings.serviceStartedDesc,
                       style: _appText(fontSize: 12, fontWeight: FontWeight.w400, color: const Color(0xFF005049), height: 1.4),
                     ),
                   ],
@@ -271,7 +285,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                 children: [
                   const Icon(Icons.access_time, size: 14, color: Color(0xFF005049)),
                   const SizedBox(width: 6),
-                  Text('Started at 10:45 AM', style: _appText(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF005049))),
+                  Text(languageProvider.strings.startedAtTime, style: _appText(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF005049))),
                 ],
               ),
               Container(
@@ -282,7 +296,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                   children: [
                     const Icon(Icons.timer_outlined, size: 12, color: Color(0xFF006A61)),
                     const SizedBox(width: 4),
-                    Text('18 mins elapsed', style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
+                    Text(languageProvider.strings.minsElapsed18, style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
                   ],
                 ),
               ),
@@ -312,7 +326,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(color: const Color(0xFFECEEF0), borderRadius: BorderRadius.circular(4)),
-                child: Text('PLUMBING SERVICE', style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
+                child: Text(languageProvider.strings.plumbingServiceCap, style: _appText(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -322,7 +336,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                   children: [
                     const Icon(Icons.check_circle_outline, size: 12, color: Color(0xFF006A61)),
                     const SizedBox(width: 4),
-                    Text('Estimate Approved', style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
+                    Text(languageProvider.strings.estimateApproved, style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
                   ],
                 ),
               ),
@@ -345,7 +359,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Amit Sharma', style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                        Text(languageProvider.strings.amitSharma, style: GoogleFonts.ptSerif(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(color: const Color(0xFFFFF9C4), borderRadius: BorderRadius.circular(4)),
@@ -360,7 +374,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                       ],
                     ),
                     const SizedBox(height: 2),
-                    Text('Flat 402, Greenwood Heights, Sector 14', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                    Text(languageProvider.strings.addressGreenwood, style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
                   ],
                 ),
               ),
@@ -381,16 +395,16 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Authorized Task', style: _appText(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF6B7280))),
+                          Text(languageProvider.strings.authorizedTask, style: _appText(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF6B7280))),
                           const SizedBox(height: 4),
-                          Text('Kitchen Mixer Tap Repair & Seal Replacement', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+                          Text(languageProvider.strings.taskMixerTapRepair, style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
                         ],
                       ),
                     ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text('Approved Total', style: _appText(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF6B7280))),
+                        Text(languageProvider.strings.approvedTotalTitle, style: _appText(fontSize: 10, fontWeight: FontWeight.w500, color: const Color(0xFF6B7280))),
                         const SizedBox(height: 4),
                         Text('₹490.00', style: _appText(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF500088))),
                       ],
@@ -408,10 +422,10 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                       children: [
                         const Icon(Icons.lock_outline, size: 12, color: Color(0xFF006A61)),
                         const SizedBox(width: 4),
-                        Text('Locked Tariff • Co-op Verified', style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
+                        Text(languageProvider.strings.lockedTariffCoopVerified, style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
                       ],
                     ),
-                    Text('Escrow secured', style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                    Text(languageProvider.strings.escrowSecured, style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
                   ],
                 ),
               ],
@@ -425,7 +439,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Visiting / Diagnostic Charge ₹100 was already paid & settled in escrow (not added again).',
+                  languageProvider.strings.visitingChargeEscrowNote,
                   style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452), height: 1.4),
                 ),
               ),
@@ -448,24 +462,24 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Work Progress', style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  Text(languageProvider.strings.workProgressTitle, style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
                   const SizedBox(height: 4),
-                  Text('Follow guild standard repair & safety procedure', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                  Text(languageProvider.strings.followGuildStandard, style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
                 ],
               ),
             ),
             const SizedBox(width: 8),
-            Text('1 of 4 completed', style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
+            Text(languageProvider.strings.completed1Of4, style: _appText(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
           ],
         ),
         const SizedBox(height: 12),
-        _buildTaskItem('Inspect existing problem & isolate main water valve', done: true, time: 'Completed at 10:46 AM'),
+        _buildTaskItem(languageProvider.strings.inspectProblemValve, done: true, time: languageProvider.strings.completedAtTime),
         const SizedBox(height: 8),
-        _buildTaskItem('Complete approved repair (Cartridge overhaul & Teflon sealing)', subtitle: 'Guild spec torque: Hand-tighten + quarter turn'),
+        _buildTaskItem(languageProvider.strings.completeApprovedRepair, subtitle: languageProvider.strings.guildSpecTorque),
         const SizedBox(height: 8),
-        _buildTaskItem('Test completed work (Turn on valve & inspect leak integrity)', subtitle: 'Mandatory 3-minute sustained pressure check'),
+        _buildTaskItem(languageProvider.strings.testCompletedWork, subtitle: languageProvider.strings.mandatoryPressureCheck),
         const SizedBox(height: 8),
-        _buildTaskItem('Confirm customer satisfaction & clean workspace', subtitle: 'Wipe down sink bay & test smooth lever motion'),
+        _buildTaskItem(languageProvider.strings.confirmCustomerSatisfaction, subtitle: languageProvider.strings.wipeSinkBay),
       ],
     );
   }
@@ -536,9 +550,9 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Service Evidence', style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                  Text(languageProvider.strings.serviceEvidenceTitle, style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
                   const SizedBox(height: 4),
-                  Text('Tamper-proof photos for 90-day cooperative warranty', style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
+                  Text(languageProvider.strings.tamperproofPhotosFor90day, style: _appText(fontSize: 11, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452))),
                 ],
               ),
             ),
@@ -575,7 +589,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                           children: [
                             const Icon(Icons.check, size: 10, color: Color(0xFF006A61)),
                             const SizedBox(width: 4),
-                            Text('Before', style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
+                            Text(languageProvider.strings.before, style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
                           ],
                         ),
                       ),
@@ -591,9 +605,9 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text('Recorded (10:28 AM)', style: _appText(fontSize: 9, fontWeight: FontWeight.w600, color: Colors.white)),
+                            Text(languageProvider.strings.recordedTime1028, style: _appText(fontSize: 9, fontWeight: FontWeight.w600, color: Colors.white)),
                             const SizedBox(height: 2),
-                            Text('Base seal seepage', style: _appText(fontSize: 9, fontWeight: FontWeight.w400, color: Colors.white)),
+                            Text(languageProvider.strings.baseSealSeepage, style: _appText(fontSize: 9, fontWeight: FontWeight.w400, color: Colors.white)),
                           ],
                         ),
                       ),
@@ -620,12 +634,12 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                       child: const Icon(Icons.camera_alt_outlined, color: Color(0xFF500088)),
                     ),
                     const SizedBox(height: 12),
-                    Text('After Photo', style: _appText(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                    Text(languageProvider.strings.afterPhotoTitle, style: _appText(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
                     const SizedBox(height: 4),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
-                        'Record completed work with an after-service photo',
+                        languageProvider.strings.recordCompletedWorkPhoto,
                         style: _appText(fontSize: 9, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452), height: 1.3),
                         textAlign: TextAlign.center,
                       ),
@@ -639,7 +653,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                         children: [
                           const Icon(Icons.add, size: 14, color: Colors.white),
                           const SizedBox(width: 4),
-                          Text('Add Photo', style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white)),
+                          Text(languageProvider.strings.addPhotoTitle, style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white)),
                         ],
                       ),
                     ),
@@ -673,10 +687,10 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Smart Worker Assistance', style: GoogleFonts.ptSerif(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+                Text(languageProvider.strings.smartWorkerAssistanceTitle, style: GoogleFonts.ptSerif(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
                 const SizedBox(height: 2),
                 Text(
-                  'Get contextual help with plumbing torque specs, materials, or troubleshooting.',
+                  languageProvider.strings.getContextualHelpText,
                   style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452), height: 1.4),
                 ),
               ],
@@ -686,7 +700,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
-            child: Text('Assist', style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF500088))),
+            child: Text(languageProvider.strings.assistButton, style: _appText(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF500088))),
           ),
         ],
       ),
@@ -700,7 +714,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Customer Contact', style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
+            Text(languageProvider.strings.customerContactTitle, style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(color: const Color(0xFFE0F8F5), borderRadius: BorderRadius.circular(12)),
@@ -708,7 +722,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                 children: [
                   const Icon(Icons.shield_outlined, size: 10, color: Color(0xFF006A61)),
                   const SizedBox(width: 4),
-                  Text('Private & Masked', style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
+                  Text(languageProvider.strings.privateMaskedTitle, style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
                 ],
               ),
             ),
@@ -726,7 +740,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                   children: [
                     const Icon(Icons.chat_bubble_outline, size: 16, color: Color(0xFF500088)),
                     const SizedBox(width: 8),
-                    Text('Message', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
+                    Text(languageProvider.strings.messageTitle, style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E))),
                   ],
                 ),
               ),
@@ -741,7 +755,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                   children: [
                     const Icon(Icons.call_outlined, size: 16, color: Color(0xFF006A61)),
                     const SizedBox(width: 8),
-                    Text('Call (VoIP)', style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
+                    Text(languageProvider.strings.callVoipTitle, style: _appText(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF006A61))),
                   ],
                 ),
               ),
@@ -750,7 +764,7 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
         ),
         const SizedBox(height: 12),
         Text(
-          'Amit\'s private phone number is strictly protected by Co-op secure tele-proxy.',
+          languageProvider.strings.privatePhoneProtectedInfo,
           style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF6B7280)),
           textAlign: TextAlign.center,
         ),
@@ -788,14 +802,14 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('Complete Service', style: _appText(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
+                    Text(languageProvider.strings.completeServiceBtn, style: _appText(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
                   ],
                 ),
               ),
             ),
             const SizedBox(height: 12),
             Text(
-              'Finish only after approved work is completed, leak tested, and verified with an after photo.',
+              languageProvider.strings.finishOnlyAfterApproved,
               style: _appText(fontSize: 10, fontWeight: FontWeight.w400, color: const Color(0xFF4C4452)),
               textAlign: TextAlign.center,
             ),

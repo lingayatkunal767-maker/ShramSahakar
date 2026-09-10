@@ -47,7 +47,6 @@ class PaymentSuccessScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(context),
     );
   }
 

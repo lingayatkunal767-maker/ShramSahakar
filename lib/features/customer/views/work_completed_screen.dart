@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'final_bill_screen.dart';
+import 'chat_screen.dart';
 
 class WorkCompletedScreen extends StatelessWidget {
   const WorkCompletedScreen({super.key});
@@ -55,7 +56,6 @@ class WorkCompletedScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(context),
     );
   }
 
@@ -129,7 +129,9 @@ class WorkCompletedScreen extends StatelessWidget {
           Column(children: [
             _iconCircle(Icons.phone_outlined, () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Calling...')))),
             const SizedBox(height: 6),
-            _iconCircle(Icons.message_outlined, () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Opening chat...')))),
+            _iconCircle(Icons.message_outlined, () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen(workerName: 'Ramesh Kumar')));
+            }),
           ]),
         ],
       ),

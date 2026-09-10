@@ -1,11 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/worker_strings.dart';
 
 class WorkerTransactionDetailsScreen extends StatelessWidget {
   const WorkerTransactionDetailsScreen({super.key});
 
+  WorkerStrings get s => languageProvider.strings;
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        return _buildContent(context);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
+    final s = languageProvider.strings;
     const Color bgGray = Color(0xFFF9FAFB);
     const Color primaryPurple = Color(0xFF5B21B6);
     const Color textDark = Color(0xFF191C1E);
@@ -24,7 +38,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Transaction Details',
+          languageProvider.strings.transactionDetails,
           style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -73,7 +87,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                                 fit: BoxFit.scaleDown,
                                 alignment: Alignment.centerLeft,
                                 child: Text(
-                                  '20 May 2025, 10:30 AM',
+                                  s.may20_1030,
                                   style: GoogleFonts.inter(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
@@ -90,7 +104,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Text(
-                                'Completed',
+                                languageProvider.strings.completed,
                                 style: GoogleFonts.inter(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w600,
@@ -102,7 +116,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Job ID: #REQ-250520-00123',
+                          s.jobIdReq,
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
@@ -119,7 +133,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
 
             // SERVICE DETAILS
             Text(
-              'Service Details',
+              languageProvider.strings.serviceDetails,
               style: GoogleFonts.inter(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
@@ -153,7 +167,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Plumbing Service',
+                          languageProvider.strings.plumbingService,
                           style: GoogleFonts.inter(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -180,7 +194,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
 
             // CUSTOMER
             Text(
-              'Customer',
+              languageProvider.strings.customer,
               style: GoogleFonts.inter(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
@@ -210,7 +224,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Amit Sharma',
+                          s.amitSharma,
                           style: GoogleFonts.inter(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -219,7 +233,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '+91 98765 43210',
+                          s.phoneDummy,
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
@@ -253,7 +267,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
 
             // EARNINGS BREAKDOWN
             Text(
-              'Earnings Breakdown',
+              languageProvider.strings.earningsBreakdown,
               style: GoogleFonts.inter(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
@@ -280,7 +294,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Labour Earnings',
+                            languageProvider.strings.labourEarnings,
                             style: GoogleFonts.inter(
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
@@ -289,7 +303,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '2 verified visits @ ₹600 each',
+                            s.visits2at600,
                             style: GoogleFonts.inter(
                               fontSize: 11,
                               fontWeight: FontWeight.w400,
@@ -299,7 +313,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                         ],
                       ),
                       Text(
-                        '₹1,200',
+                        s.rupees1200,
                         style: GoogleFonts.inter(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -317,7 +331,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Visiting / Inspection Charges',
+                            languageProvider.strings.visitingInspectionCharges,
                             style: GoogleFonts.inter(
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
@@ -326,7 +340,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '2 visits @ ₹150 each',
+                            s.visits2at150,
                             style: GoogleFonts.inter(
                               fontSize: 11,
                               fontWeight: FontWeight.w400,
@@ -336,7 +350,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                         ],
                       ),
                       Text(
-                        '₹300',
+                        s.rupees300,
                         style: GoogleFonts.inter(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -353,7 +367,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Total Earnings',
+                        languageProvider.strings.totalEarnings,
                         style: GoogleFonts.inter(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -361,7 +375,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '₹1,500',
+                        s.rupees1500,
                         style: GoogleFonts.inter(
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
@@ -380,7 +394,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Payment Status',
+                  languageProvider.strings.paymentStatus,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -394,7 +408,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    'Paid',
+                    languageProvider.strings.paid,
                     style: GoogleFonts.inter(
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
@@ -429,7 +443,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          'Bank Transfer',
+                          languageProvider.strings.bankTransfer,
                           style: GoogleFonts.inter(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -454,7 +468,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                       const Icon(Icons.check_circle_rounded, color: successGreen, size: 16),
                       const SizedBox(width: 6),
                       Text(
-                        '20 May 2025, 03:45 PM',
+                        s.may20_0345,
                         style: GoogleFonts.inter(
                           fontSize: 11,
                           fontWeight: FontWeight.w400,
@@ -467,7 +481,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
                     children: [
                       const SizedBox(width: 34),
                       Text(
-                        'Ref. #TXN456721',
+                        s.refTxn456721,
                         style: GoogleFonts.inter(
                           fontSize: 11,
                           fontWeight: FontWeight.w400,
@@ -483,7 +497,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
 
             // NOTE
             Text(
-              'Note',
+              languageProvider.strings.note,
               style: GoogleFonts.inter(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
@@ -492,7 +506,7 @@ class WorkerTransactionDetailsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Amount will be credited to your bank account within 1-2 business days.',
+              s.amountCreditedDesc,
               style: GoogleFonts.inter(
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
