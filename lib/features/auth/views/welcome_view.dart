@@ -24,7 +24,7 @@ class WelcomeView extends StatelessWidget {
             // Logo Image
             Image.asset(
               'assets/images/app_logo.png',
-              height: 140, // Adjust height as needed
+              height: 200, // Increased height to accommodate the text in the image
               fit: BoxFit.contain,
               errorBuilder: (context, error, stackTrace) {
                 return Text(
@@ -33,37 +33,6 @@ class WelcomeView extends StatelessWidget {
                   style: TextStyle(color: Colors.red),
                 );
               },
-            ),
-            const SizedBox(height: 8),
-            // Brand Name "ShramSahakar"
-            RichText(
-              text: TextSpan(
-                style: GoogleFonts.inter(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
-                ),
-                children: const [
-                  TextSpan(
-                    text: 'Shram',
-                    style: TextStyle(color: Color(0xFF00916E)), // primaryGreen
-                  ),
-                  TextSpan(
-                    text: 'Sahakar',
-                    style: TextStyle(color: Color(0xFF381498)), // primaryPurple
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 4),
-            // Tagline
-            Text(
-              'People • Services • Stronger Together',
-              style: GoogleFonts.inter(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF4B5563),
-              ),
             ),
             
             const Spacer(flex: 2),

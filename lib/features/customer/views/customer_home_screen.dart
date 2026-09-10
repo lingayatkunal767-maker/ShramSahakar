@@ -628,15 +628,6 @@ class CustomerHomeScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'Book teams & save\nmoney on large jobs.',
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          color: const Color(0xFF1E3A8A),
-                          height: 1.4,
-                        ),
-                      ),
                       const Spacer(),
                       const SizedBox(height: 16),
                       SizedBox(
@@ -708,7 +699,7 @@ class CustomerHomeScreen extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              'AI Worker\nMatching',
+                              'Auto Matching\nWorker',
                               style: GoogleFonts.inter(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
@@ -725,15 +716,6 @@ class CustomerHomeScreen extends StatelessWidget {
                             child: const Icon(Icons.psychology_rounded, color: Colors.white, size: 20),
                           ),
                         ],
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'Auto-match with top\nexperts instantly.',
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          color: const Color(0xFF064E3B),
-                          height: 1.4,
-                        ),
                       ),
                       const Spacer(),
                       const SizedBox(height: 16),
