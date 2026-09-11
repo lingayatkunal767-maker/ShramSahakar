@@ -519,9 +519,8 @@ class CustomerStrings {
   String get pay100 => _t('Pay ₹100', '₹100 का भुगतान करें', '₹100 भरा');
   String get confirmWorkCompletedSatisfactorily => _t('I have reviewed the final bill and confirm the work is completed satisfactorily.', 'मैंने अंतिम बिल की समीक्षा कर ली है और पुष्टि करता हूँ कि कार्य संतोषजनक ढंग से पूरा हो गया है।', 'मी अंतिम बिलाचे पुनरावलोकन केले आहे आणि काम समाधानकारकरित्या पूर्ण झाल्याची पुष्टी करतो.');
   String get agreeToPay550 => _t('I have reviewed the final bill and agree to pay ₹550.', 'मैंने अंतिम बिल की समीक्षा कर ली है और ₹550 का भुगतान करने के लिए सहमत हूँ।', 'मी अंतिम बिलाचे पुनरावलोकन केले आहे आणि ₹550 भरण्यास सहमत आहे.');
-  String get howWasRameshPatilsService => _t('How was Ramesh Patil's service?', 'रमेश पाटिल की सेवा कैसी थी?', 'रमेश पाटील यांची सेवा कशी होती?');
-  String get experiencedPlumberSpecializingDesc => _t('Experienced plumber specializing in leaks and pipe repairs.', 'लीक और पाइप की मरम्मत में विशेषज्ञ अनुभवी प्लंबर।', 'गळती आणि पाईप दुरुस्तीमध्ये तज्ञ असलेला अनुभवी प्लंबर.');
-  String get bookingIdLabel => _t('Booking ID:', 'बुकिंग आईडी:', 'बुकिंग आयडी:');
+  String get howWasRameshPatilsService => _t("How was Ramesh Patil's service?", 'रमेश पाटिल की सेवा कैसी थी?', 'रमेश पाटील यांची सेवा कशी होती?');
+
   String get rameshPatilCustomer => _t('Ramesh Patil (Customer)', 'रमेश पाटिल (ग्राहक)', 'रमेश पाटील (ग्राहक)');
   String ratingSubmittedThankYou(int rating) => _t('Rating submitted: $rating stars. Thank you!', 'रेटिंग सबमिट की गई: $rating स्टार। धन्यवाद!', 'रेटिंग सबमिट केली: $rating स्टार. धन्यवाद!');
   String get visitingPlusServiceTotal => _t('Visiting (Paid earlier): ₹100  +  Service (Paid now): ₹550  =  ₹650', 'विज़िटिंग (पहले भुगतान किया गया): ₹100 + सेवा (अब भुगतान किया गया): ₹550 = ₹650', 'भेट (आधी दिलेले): ₹100 + सेवा (आता दिलेले): ₹550 = ₹650');
