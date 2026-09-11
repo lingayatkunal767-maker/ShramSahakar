@@ -1,3 +1,5 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -11,6 +13,8 @@ class ChatScreen extends StatefulWidget {
 }
 
 class _ChatScreenState extends State<ChatScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   final TextEditingController _messageController = TextEditingController();
   final List<Map<String, dynamic>> _messages = [
     {
@@ -46,11 +50,11 @@ class _ChatScreenState extends State<ChatScreen> {
     });
     if (_isRecording) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Recording voice message...')),
+        SnackBar(content: Text(c.recordingVoiceMessage)),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Voice message sent!')),
+        SnackBar(content: Text(c.voiceMessageSent)),
       );
       setState(() {
         _messages.add({
@@ -113,7 +117,7 @@ class _ChatScreenState extends State<ChatScreen> {
             icon: const Icon(Icons.call_outlined, color: Color(0xFF4B2183)),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Calling...')),
+                SnackBar(content: Text(c.calling)),
               );
             },
           ),

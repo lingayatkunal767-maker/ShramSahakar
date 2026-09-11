@@ -1,3 +1,5 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'booking_tracking_screen.dart';
@@ -10,6 +12,8 @@ class ConfirmVisitScreen extends StatefulWidget {
 }
 
 class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   String _selectedPaymentMethod = 'UPI';
 
   @override
@@ -396,7 +400,7 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
               showDialog(
                 context: context,
                 builder: (context) => AlertDialog(
-                  title: const Text('Payment Successful'),
+                  title: Text(c.paymentSuccessful),
                   content: Text('Your visit is confirmed via $_selectedPaymentMethod!'),
                   actions: [
                     TextButton(
@@ -407,7 +411,7 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
                           MaterialPageRoute(builder: (_) => const BookingTrackingScreen()),
                         );
                       },
-                      child: const Text('Track Worker'),
+                      child: Text(c.trackWorker),
                     ),
                   ],
                 ),

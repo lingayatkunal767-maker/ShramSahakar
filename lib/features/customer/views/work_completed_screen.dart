@@ -1,9 +1,13 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'final_bill_screen.dart';
 import 'chat_screen.dart';
 
 class WorkCompletedScreen extends StatelessWidget {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   const WorkCompletedScreen({super.key});
 
   @override
@@ -127,7 +131,7 @@ class WorkCompletedScreen extends StatelessWidget {
             ),
           ),
           Column(children: [
-            _iconCircle(Icons.phone_outlined, () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Calling...')))),
+            _iconCircle(Icons.phone_outlined, () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.calling)))),
             const SizedBox(height: 6),
             _iconCircle(Icons.message_outlined, () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen(workerName: 'Ramesh Kumar')));

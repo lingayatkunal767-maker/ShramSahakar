@@ -1,3 +1,5 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -22,6 +24,8 @@ class CustomerProfileScreen extends StatefulWidget {
 }
 
 class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   bool _notificationsEnabled = true;
 
   @override
@@ -131,8 +135,8 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                 icon: Icons.translate_rounded,
                 iconColor: const Color(0xFF10B981),
                 iconBg: const Color(0xFFD1FAE5),
-                title: 'Language',
-                subtitle: 'हिन्दी • मराठी • Others',
+                title: c.language,
+                subtitle: c.languageSubtitle,
                 badgeText: 'English',
                 badgeBgColor: const Color(0xFFEDE9FE),
                 badgeTextColor: const Color(0xFF8B5CF6),

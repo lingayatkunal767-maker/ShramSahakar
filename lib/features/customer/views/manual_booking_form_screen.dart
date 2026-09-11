@@ -1,3 +1,5 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -18,6 +20,8 @@ class ManualBookingFormScreen extends StatefulWidget {
 }
 
 class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   final TextEditingController _problemController = TextEditingController();
   File? _image;
   final ImagePicker _picker = ImagePicker();
@@ -44,7 +48,7 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
     final problem = _problemController.text.trim();
     if (problem.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please describe the problem.')),
+        SnackBar(content: Text(c.pleaseDescribeTheProblem)),
       );
       return;
     }

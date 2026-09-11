@@ -1,8 +1,12 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 class ManualInvoiceScreen extends StatelessWidget {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   final String workerName;
   final String service;
 
@@ -242,7 +246,7 @@ class ManualInvoiceScreen extends StatelessWidget {
       SizedBox(
         width: double.infinity,
         child: ElevatedButton.icon(
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Downloading invoice...'))),
+          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.downloadingInvoice))),
           icon: const Icon(Icons.download_outlined, size: 18),
           label: Text('Download Invoice', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700)),
           style: ElevatedButton.styleFrom(
@@ -257,7 +261,7 @@ class ManualInvoiceScreen extends StatelessWidget {
       SizedBox(
         width: double.infinity,
         child: OutlinedButton.icon(
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sharing invoice...'))),
+          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.sharingInvoice))),
           icon: const Icon(Icons.share_outlined, size: 18),
           label: Text('Share Invoice', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600)),
           style: OutlinedButton.styleFrom(
@@ -270,7 +274,7 @@ class ManualInvoiceScreen extends StatelessWidget {
       ),
       const SizedBox(height: 10),
       GestureDetector(
-        onTap: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Opening booking details...'))),
+        onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.openingBookingDetails))),
         child: Text('View Booking Details >', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183), fontWeight: FontWeight.w600)),
       ),
     ]);

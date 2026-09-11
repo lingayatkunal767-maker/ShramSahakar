@@ -1,3 +1,5 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'customer_home_screen.dart';
@@ -13,6 +15,8 @@ class CustomerMainScreen extends StatefulWidget {
 }
 
 class _CustomerMainScreenState extends State<CustomerMainScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   int _currentIndex = 0;
 
 
@@ -48,7 +52,7 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
               onPressed: () {
                 // Voice search / navigation mock
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Listening for voice commands...')),
+                  SnackBar(content: Text(c.listeningForVoiceCommands)),
                 );
               },
               backgroundColor: const Color(0xFF3812A6), // Premium purple

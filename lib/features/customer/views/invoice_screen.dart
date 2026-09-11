@@ -1,8 +1,12 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 class InvoiceScreen extends StatelessWidget {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   const InvoiceScreen({super.key});
 
   @override
@@ -42,7 +46,7 @@ class InvoiceScreen extends StatelessWidget {
       leading: IconButton(icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)), onPressed: () => Navigator.pop(context)),
       title: Text('Invoice', style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
       actions: [
-        IconButton(icon: const Icon(Icons.share_outlined, color: Color(0xFF4B2183)), onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sharing invoice...')))),
+        IconButton(icon: const Icon(Icons.share_outlined, color: Color(0xFF4B2183)), onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.sharingInvoice)))),
         const SizedBox(width: 4),
       ],
     );
@@ -219,7 +223,7 @@ class InvoiceScreen extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton.icon(
-            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Invoice downloaded!'))),
+            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.invoiceDownloaded))),
             icon: const Icon(Icons.download_outlined, size: 18),
             label: Text('Download Invoice', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600)),
             style: ElevatedButton.styleFrom(
@@ -286,6 +290,8 @@ class _RatingStars extends StatefulWidget {
 }
 
 class _RatingStarsState extends State<_RatingStars> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   int _rating = 0;
 
   @override

@@ -1,8 +1,12 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'request_sent_screen.dart';
 
 class WorkerProfileScreen extends StatelessWidget {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   const WorkerProfileScreen({super.key});
 
   @override
@@ -46,7 +50,7 @@ class WorkerProfileScreen extends StatelessWidget {
                       InkWell(
                         onTap: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Opening Schedule...')),
+                            SnackBar(content: Text(c.openingSchedule)),
                           );
                         },
                         child: Text('View Schedule >', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF2563EB), fontWeight: FontWeight.w500)),
@@ -55,7 +59,7 @@ class WorkerProfileScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   _buildAvailabilityBox(),
-                  const SizedBox(height: 28),
+                  SizedBox(height: 28),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -304,7 +308,7 @@ class WorkerProfileScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: 12),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
@@ -469,7 +473,7 @@ class WorkerProfileScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   'Kitchen sink is leaking.',
-                  style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563)),
+                  style: GoogleFonts.inter(fontSize: 13, color: Color(0xFF4B5563)),
                 ),
                 const SizedBox(height: 8),
                 Row(
@@ -512,8 +516,8 @@ class WorkerProfileScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               const Icon(Icons.star, color: Color(0xFFF59E0B), size: 24),
-              const SizedBox(width: 4),
-              Text('4.8/5', style: GoogleFonts.inter(fontSize: 24, fontWeight: FontWeight.w800, color: const Color(0xFF111827), height: 1.0)),
+              SizedBox(width: 4),
+              Text('4.8/5', style: GoogleFonts.inter(fontSize: 24, fontWeight: FontWeight.w800, color: Color(0xFF111827), height: 1.0)),
               const SizedBox(width: 8),
               Expanded(
                 child: Padding(
@@ -533,7 +537,7 @@ class WorkerProfileScreen extends StatelessWidget {
         InkWell(
           onTap: () {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Opening all reviews...')),
+              SnackBar(content: Text(c.openingAllReviews)),
             );
           },
           child: Text('View All Reviews→', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF2563EB), fontWeight: FontWeight.w600)),
@@ -570,7 +574,7 @@ class WorkerProfileScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              Text('2 days ago', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
+              Text('2 days ago', style: GoogleFonts.inter(fontSize: 12, color: Color(0xFF6B7280))),
             ],
           ),
           const SizedBox(height: 12),

@@ -1,9 +1,13 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'rate_review_screen.dart';
 
 class PaymentSuccessScreen extends StatelessWidget {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   final String workerName;
   final String service;
   final String paymentMethod;
@@ -286,7 +290,7 @@ class PaymentSuccessScreen extends StatelessWidget {
       SizedBox(
         width: double.infinity,
         child: OutlinedButton(
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Opening booking details...'))),
+          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.openingBookingDetails))),
           style: OutlinedButton.styleFrom(
             side: const BorderSide(color: Color(0xFFD1D5DB)),
             foregroundColor: const Color(0xFF374151),

@@ -1,3 +1,5 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'service_in_progress_screen.dart';
@@ -11,6 +13,8 @@ class EstimateReviewScreen extends StatefulWidget {
 }
 
 class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -353,10 +357,10 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
                     showDialog(
                       context: context,
                       builder: (dialogContext) => AlertDialog(
-                        title: const Text('Decline Service?'),
-                        content: const Text('Are you sure you want to decline? The worker will be notified.'),
+                        title: Text(c.declineService),
+                        content: Text(c.areYouSureYou),
                         actions: [
-                          TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('No')),
+                          TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(c.no)),
                           TextButton(
                             onPressed: () {
                               Navigator.pop(dialogContext); // Close dialog

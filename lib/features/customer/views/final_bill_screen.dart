@@ -1,3 +1,5 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'chat_screen.dart';
@@ -11,6 +13,8 @@ class FinalBillScreen extends StatefulWidget {
 }
 
 class _FinalBillScreenState extends State<FinalBillScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   bool _reviewConfirmed = false;
 
   @override
@@ -338,7 +342,7 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
               child: ElevatedButton(
                 onPressed: _reviewConfirmed
                     ? () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ManualFinalPaymentScreen()))
-                    : () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please confirm you have reviewed the bill first.'))),
+                    : () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.pleaseConfirmYouHave))),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _reviewConfirmed ? const Color(0xFF4B2183) : const Color(0xFF9CA3AF),
                   foregroundColor: Colors.white,
@@ -376,7 +380,7 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Calling worker...'))),
+                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.callingWorker))),
                     icon: const Icon(Icons.phone_outlined, size: 16),
                     label: Text('Call', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600)),
                     style: OutlinedButton.styleFrom(
