@@ -103,8 +103,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     widget.workerName,
                     style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF111827)),
                   ),
-                  Text(
-                    'Online',
+                  Text(languageProvider.customerStrings.online,
                     style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF16A34A)),
                   ),
                 ],

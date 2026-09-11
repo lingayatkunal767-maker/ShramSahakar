@@ -63,7 +63,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
         icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)),
         onPressed: () => Navigator.pop(context),
       ),
-      title: Text('Requests', style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
+      title: Text(languageProvider.customerStrings.requests, style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
       actions: [
         IconButton(icon: const Icon(Icons.notifications_none, color: Color(0xFF4B2183)), onPressed: () {}),
         const CircleAvatar(radius: 16, backgroundColor: Color(0xFF4B2183), child: Icon(Icons.person, color: Colors.white, size: 18)),
@@ -86,7 +86,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
           Row(children: [
             const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 20),
             const SizedBox(width: 8),
-            Text('Estimate Ready', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF166534))),
+            Text(languageProvider.customerStrings.estimateReady, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF166534))),
           ]),
           const SizedBox(height: 6),
           Text('Ramesh Patil has completed the inspection and sent you a service estimate.', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF166534))),
@@ -94,7 +94,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(color: const Color(0xFFF0FDF4), borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFF86EFAC))),
-            child: Text('Waiting for your approval', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
+            child: Text(languageProvider.customerStrings.waitingForYourApproval, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
           ),
         ],
       ),
@@ -116,11 +116,11 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Ramesh Patil', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
-                    Text('Plumber', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
+                    Text(languageProvider.customerStrings.plumber, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
                     Row(children: [
                       const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 12),
                       const SizedBox(width: 4),
-                      Expanded(child: Text('Verified Cooperative Worker', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF16A34A)))),
+                      Expanded(child: Text(languageProvider.customerStrings.verifiedCooperativeWorker, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF16A34A)))),
                     ]),
                   ],
                 ),
@@ -141,7 +141,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
               children: [
                 const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 14),
                 const SizedBox(width: 6),
-                Text('Inspection Completed', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
+                Text(languageProvider.customerStrings.inspectionCompleted, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
               ],
             ),
           ),
@@ -157,7 +157,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Problem', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
+          Text(languageProvider.customerStrings.problem, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -184,7 +184,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Estimated Service Cost', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
+                Text(languageProvider.customerStrings.estimatedServiceCost, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
                 const SizedBox(height: 12),
                 _costRow('Labour Charges', '₹300'),
                 const SizedBox(height: 8),
@@ -204,7 +204,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Service Cost', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
+                Text(languageProvider.customerStrings.serviceCost, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
                 Text('₹550', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
               ],
             ),
@@ -231,12 +231,12 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Visiting / Inspection Charge', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
+          Text(languageProvider.customerStrings.visitingInspectionCharge, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
           const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Amount', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
+              Text(languageProvider.customerStrings.amount, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
               Row(children: [
                 Text('₹100', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF16A34A))),
                 const SizedBox(width: 6),
@@ -258,7 +258,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Project Summary', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
+          Text(languageProvider.customerStrings.projectSummary, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
           const SizedBox(height: 12),
           _costRow('Service Cost', '₹550'),
           const SizedBox(height: 8),
@@ -269,7 +269,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Amount Due Now', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B2183))),
+              Text(languageProvider.customerStrings.amountDueNow, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B2183))),
               Text('₹0', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF4B2183))),
             ],
           ),
@@ -285,7 +285,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Completion & Work Details', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
+          Text(languageProvider.customerStrings.completionWorkDetails, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
           const SizedBox(height: 8),
           Row(children: [
             const Icon(Icons.access_time, size: 14, color: Color(0xFF6B7280)),
@@ -293,7 +293,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
             Expanded(child: Text('Estimated Completion: 2–3 hours (Expected today)', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563)))),
           ]),
           const SizedBox(height: 12),
-          Text('Work Included:', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF374151))),
+          Text(languageProvider.customerStrings.workIncluded, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF374151))),
           const SizedBox(height: 6),
           ...[
             'Remove damaged pipe',
@@ -322,7 +322,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
         children: [
           const Icon(Icons.info_outline, size: 16, color: Color(0xFF6B7280)),
           const SizedBox(width: 8),
-          Expanded(child: Text('Please review the estimate carefully. Service will begin only after you accept.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563), height: 1.4))),
+          Expanded(child: Text(languageProvider.customerStrings.pleaseReviewEstimate, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563), height: 1.4))),
         ],
       ),
     );
@@ -346,7 +346,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 15),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                 ),
-                child: Text('Accept & Start Service', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
+                child: Text(languageProvider.customerStrings.acceptStartService, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
               ),
             ),
             const SizedBox(height: 10),
@@ -368,7 +368,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
                               // Show cancellation message
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text('Service has been cancelled.', style: GoogleFonts.inter()),
+                                  content: Text(languageProvider.customerStrings.serviceHasBeenCancelled, style: GoogleFonts.inter()),
                                   backgroundColor: const Color(0xFFDC2626), // Red color for cancellation
                                   behavior: SnackBarBehavior.floating,
                                 ),
@@ -381,7 +381,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
                                 (route) => false, // Remove all previous routes
                               );
                             }, 
-                            child: const Text('Yes, Decline', style: TextStyle(color: Colors.red)),
+                            child: Text(languageProvider.customerStrings.yesDecline, style: TextStyle(color: Colors.red)),
                           ),
                         ],
                       ),
@@ -392,7 +392,7 @@ class _EstimateReviewScreenState extends State<EstimateReviewScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 15),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   ),
-                  child: Text('Decline Service', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: const Color(0xFF374151))),
+                  child: Text(languageProvider.customerStrings.declineService, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: const Color(0xFF374151))),
                 ),
               ),
           ],

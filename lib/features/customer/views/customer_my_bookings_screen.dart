@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'booking_tracking_screen.dart';
 
@@ -56,8 +58,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'My Bookings',
+                      Text(languageProvider.customerStrings.myBookings,
                         style: GoogleFonts.inter(
                           fontSize: 24,
                           fontWeight: FontWeight.w800,
@@ -65,8 +66,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        'View and manage all your bookings',
+                      Text(languageProvider.customerStrings.viewAndManageAllYourBookings,
                         style: GoogleFonts.inter(
                           fontSize: 13,
                           color: const Color(0xFF6B7280),
@@ -129,8 +129,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(
-                  child: Text(
-                    'Upcoming',
+                  child: Text(languageProvider.customerStrings.upcoming,
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: _isUpcoming ? FontWeight.w700 : FontWeight.w500,
@@ -151,8 +150,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(
-                  child: Text(
-                    'History',
+                  child: Text(languageProvider.customerStrings.history,
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: !_isUpcoming ? FontWeight.w700 : FontWeight.w500,
@@ -184,8 +182,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
           ),
           Row(
             children: [
-              Text(
-                'View All',
+              Text(languageProvider.customerStrings.viewAll,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,

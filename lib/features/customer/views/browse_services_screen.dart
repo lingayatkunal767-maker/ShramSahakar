@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'choose_worker_screen.dart';
 class BrowseServicesScreen extends StatefulWidget {
@@ -95,8 +97,7 @@ class _BrowseServicesScreenState extends State<BrowseServicesScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 20),
-                    Text(
-                      'Popular Services',
+                    Text(languageProvider.customerStrings.popularServices,
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -139,8 +140,7 @@ class _BrowseServicesScreenState extends State<BrowseServicesScreen> {
             ),
           ),
           Expanded(
-            child: Text(
-              'Browse Services',
+            child: Text(languageProvider.customerStrings.browseServices,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 17,
@@ -324,8 +324,7 @@ class _BrowseServicesScreenState extends State<BrowseServicesScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  'Verified & Trusted Professionals',
+                Text(languageProvider.customerStrings.verifiedAndTrustedProfessionals,
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -333,8 +332,7 @@ class _BrowseServicesScreenState extends State<BrowseServicesScreen> {
                   ),
                 ),
                 const SizedBox(height: 3),
-                Text(
-                  'All professionals are background verified for your safety and peace of mind.',
+                Text(languageProvider.customerStrings.allProfessionalsAreBackgroundVerified,
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     color: const Color(0xFF4B5563),
@@ -444,8 +442,7 @@ class _ServiceCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                'Starts at',
+              Text(languageProvider.customerStrings.startsAt,
                 style: GoogleFonts.inter(
                   fontSize: 10,
                   color: const Color(0xFF9CA3AF),

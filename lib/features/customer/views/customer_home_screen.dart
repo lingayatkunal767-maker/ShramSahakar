@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'chat_screen.dart';
@@ -121,8 +123,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               if (_isFabExpanded) ...[
-                                Text(
-                                  'Book a Service',
+                                Text(languageProvider.customerStrings.bookAService,
                                   style: GoogleFonts.inter(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
@@ -173,8 +174,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 2),
-              Text(
-                'Good morning!',
+              Text(languageProvider.customerStrings.goodMorning,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF6B7280),
@@ -445,8 +445,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: Text(
-                  'Upcoming Booking',
+                child: Text(languageProvider.customerStrings.upcomingBooking,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -515,8 +514,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             color: const Color(0xFFDCFCE7),
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: Text(
-                            'Confirmed',
+                          child: Text(languageProvider.customerStrings.confirmed,
                             style: GoogleFonts.inter(
                               fontSize: 9,
                               fontWeight: FontWeight.w600,
@@ -625,8 +623,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         children: [
           Row(
             children: [
-              Text(
-                'Emergency',
+              Text(languageProvider.customerStrings.emergency,
                 style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
@@ -671,8 +668,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   ),
                   elevation: 0,
                 ),
-                child: Text(
-                  'Request Now',
+                child: Text(languageProvider.customerStrings.requestNow,
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -720,8 +716,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
-                            child: Text(
-                              'Bulk Booking',
+                            child: Text(languageProvider.customerStrings.bulkBooking,
                               style: GoogleFonts.inter(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
@@ -761,8 +756,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             ),
                             elevation: 0,
                           ),
-                          child: Text(
-                            'Book Now',
+                          child: Text(languageProvider.customerStrings.bookNow,
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -808,8 +802,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
-                            child: Text(
-                              'Auto Match',
+                            child: Text(languageProvider.customerStrings.autoMatch,
                               style: GoogleFonts.inter(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
@@ -849,8 +842,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             ),
                             elevation: 0,
                           ),
-                          child: Text(
-                            'Find Best Match',
+                          child: Text(languageProvider.customerStrings.findBestMatch,
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -889,8 +881,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: Text(
-                'Recent Bookings',
+              child: Text(languageProvider.customerStrings.recentBookings,
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -944,8 +935,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      'Wall Painting',
+                    Text(languageProvider.customerStrings.wallPainting,
                       style: GoogleFonts.inter(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -983,8 +973,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             color: const Color(0xFFDCFCE7),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: Text(
-                            'Completed',
+                          child: Text(languageProvider.customerStrings.completed,
                             style: GoogleFonts.inter(
                               fontSize: 8,
                               fontWeight: FontWeight.w600,
@@ -1029,8 +1018,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: Text(
-                'Notifications',
+              child: Text(languageProvider.customerStrings.notifications,
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,

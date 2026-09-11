@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'estimate_review_screen.dart';
 import 'chat_screen.dart';
@@ -43,7 +45,7 @@ class InspectionInProgressScreen extends StatelessWidget {
                     child: ElevatedButton(
                       onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const EstimateReviewScreen())),
                       style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF59E0B), foregroundColor: Colors.white),
-                      child: Text('Simulate: Worker Generated Estimate', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
+                      child: Text(languageProvider.customerStrings.simulateWorkerGeneratedEstimate, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
                     ),
                   ),
                 ],
@@ -65,7 +67,7 @@ class InspectionInProgressScreen extends StatelessWidget {
         icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)),
         onPressed: () => Navigator.pop(context),
       ),
-      title: Text('Requests', style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
+      title: Text(languageProvider.customerStrings.requests, style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
       actions: [
         IconButton(icon: const Icon(Icons.notifications_none, color: Color(0xFF4B2183)), onPressed: () {}),
         const CircleAvatar(radius: 16, backgroundColor: Color(0xFF4B2183), child: Icon(Icons.person, color: Colors.white, size: 18)),
@@ -93,7 +95,7 @@ class InspectionInProgressScreen extends StatelessWidget {
             child: const Icon(Icons.check, color: Colors.white, size: 24),
           ),
           const SizedBox(height: 12),
-          Text('Worker Has Arrived', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF166534))),
+          Text(languageProvider.customerStrings.workerHasArrived, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF166534))),
           const SizedBox(height: 4),
           Text('Ramesh Patil has reached your location.', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF166534))),
           const SizedBox(height: 16),
@@ -108,7 +110,7 @@ class InspectionInProgressScreen extends StatelessWidget {
               children: [
                 const Icon(Icons.visibility, color: Color(0xFF166534), size: 14),
                 const SizedBox(width: 6),
-                Text('Ready for Inspection', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
+                Text(languageProvider.customerStrings.readyForInspection, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
               ],
             ),
           ),
@@ -168,7 +170,7 @@ class InspectionInProgressScreen extends StatelessWidget {
                         children: [
                           const Icon(Icons.verified_user, color: Colors.white, size: 10),
                           const SizedBox(width: 4),
-                          Text('VERIFIED COOPERATIVE WORKER', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w700, color: Colors.white)),
+                          Text(languageProvider.customerStrings.verifiedCooperativeWorkerCaps, style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w700, color: Colors.white)),
                         ],
                       ),
                     ),
@@ -186,7 +188,7 @@ class InspectionInProgressScreen extends StatelessWidget {
                     Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen(workerName: 'Ramesh Kumar')));
                   },
                   icon: const Icon(Icons.chat_bubble_outline, size: 16, color: Color(0xFF4B2183)),
-                  label: Text('Chat', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183))),
+                  label: Text(languageProvider.customerStrings.chat, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183))),
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -200,7 +202,7 @@ class InspectionInProgressScreen extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: () {},
                   icon: const Icon(Icons.message_outlined, size: 16, color: Color(0xFF4B2183)),
-                  label: Text('Message', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183))),
+                  label: Text(languageProvider.customerStrings.message, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183))),
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -214,7 +216,7 @@ class InspectionInProgressScreen extends StatelessWidget {
                 child: ElevatedButton.icon(
                   onPressed: () {},
                   icon: const Icon(Icons.phone, size: 16, color: Colors.white),
-                  label: Text('Call', style: GoogleFonts.inter(fontSize: 13, color: Colors.white)),
+                  label: Text(languageProvider.customerStrings.call, style: GoogleFonts.inter(fontSize: 13, color: Colors.white)),
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -234,7 +236,7 @@ class InspectionInProgressScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('ORIGINAL REQUEST DETAILS', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF6B7280), letterSpacing: 0.5)),
+        Text(languageProvider.customerStrings.originalRequestDetailsCaps, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF6B7280), letterSpacing: 0.5)),
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.all(12),
@@ -253,7 +255,7 @@ class InspectionInProgressScreen extends StatelessWidget {
                   children: [
                     Text('Plumbing Service', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
                     const SizedBox(height: 4),
-                    Text('Kitchen sink is leaking rapidly, water pooling underneath...', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
+                    Text(languageProvider.customerStrings.kitchenSinkIsLeakingRapidly, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
                     const SizedBox(height: 6),
                     Text('Today, 6:00 PM', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF4B2183))),
                   ],
@@ -270,7 +272,7 @@ class InspectionInProgressScreen extends StatelessWidget {
             children: [
               const Icon(Icons.location_on_outlined, size: 16, color: Color(0xFF4B5563)),
               const SizedBox(width: 8),
-              Expanded(child: Text('Ahmednagar, Maharashtra', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563)))),
+              Expanded(child: Text(languageProvider.customerStrings.ahmednagarMaharashtra, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563)))),
             ],
           ),
         ),
@@ -289,11 +291,11 @@ class InspectionInProgressScreen extends StatelessWidget {
             children: [
               const Icon(Icons.design_services, size: 18, color: Color(0xFF4B2183)),
               const SizedBox(width: 8),
-              Text('Inspection in Progress', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+              Text(languageProvider.customerStrings.inspectionInProgress, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
             ],
           ),
           const SizedBox(height: 8),
-          Text('The worker will inspect the problem and prepare an estimate.', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
+          Text(languageProvider.customerStrings.workerWillInspectAndPrepareEstimate, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
           const SizedBox(height: 24),
           
           _timelineStep('Request Sent', true),
@@ -322,7 +324,7 @@ class InspectionInProgressScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Inspection', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF4B2183))),
+                    Text(languageProvider.customerStrings.inspection, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF4B2183))),
                     const SizedBox(height: 12),
                     Container(
                       padding: const EdgeInsets.all(12),
@@ -330,7 +332,7 @@ class InspectionInProgressScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('WORKER IS CHECKING:', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF6B7280), letterSpacing: 0.5)),
+                          Text(languageProvider.customerStrings.workerIsCheckingCaps, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF6B7280), letterSpacing: 0.5)),
                           const SizedBox(height: 8),
                           _checkItem('Actual problem', true),
                           _checkItem('Required labour', true),
@@ -358,7 +360,7 @@ class InspectionInProgressScreen extends StatelessWidget {
               children: [
                 const Icon(Icons.info_outline, size: 16, color: Color(0xFF1E3A8A)),
                 const SizedBox(width: 8),
-                Expanded(child: Text('Final charges will be shown before service begins. You can review the estimate before approving.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF1E3A8A)))),
+                Expanded(child: Text(languageProvider.customerStrings.finalChargesWillBeShown, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF1E3A8A)))),
               ],
             ),
           ),

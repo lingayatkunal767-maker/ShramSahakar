@@ -92,8 +92,7 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         const SizedBox(height: 28),
-                        Text(
-                          'Voice',
+                        Text(languageProvider.customerStrings.voice,
                           style: GoogleFonts.inter(
                             fontSize: 10,
                             fontWeight: FontWeight.w600,

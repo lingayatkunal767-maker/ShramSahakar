@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'chat_screen.dart';
 import 'work_completed_screen.dart';
@@ -51,7 +53,7 @@ class ServiceInProgressScreen extends StatelessWidget {
                     child: ElevatedButton(
                       onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkCompletedScreen())),
                       style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF59E0B), foregroundColor: Colors.white),
-                      child: Text('Simulate: Worker Marked Work Complete', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
+                      child: Text(languageProvider.customerStrings.simulateWorkerMarkedWorkComplete, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
                     ),
                   ),
                 ],
@@ -70,7 +72,7 @@ class ServiceInProgressScreen extends StatelessWidget {
       elevation: 0,
       scrolledUnderElevation: 0,
       leading: IconButton(icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)), onPressed: () => Navigator.pop(context)),
-      title: Text('Requests', style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
+      title: Text(languageProvider.customerStrings.requests, style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
       actions: [
         IconButton(icon: const Icon(Icons.notifications_none, color: Color(0xFF4B2183)), onPressed: () {}),
         const CircleAvatar(radius: 16, backgroundColor: Color(0xFF4B2183), child: Icon(Icons.person, color: Colors.white, size: 18)),
@@ -95,7 +97,7 @@ class ServiceInProgressScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Service Started', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                Text(languageProvider.customerStrings.serviceStarted, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
                 Text('Ramesh Patil is working on your request.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
               ],
             ),
@@ -130,7 +132,7 @@ class ServiceInProgressScreen extends StatelessWidget {
                     Row(children: [
                       const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 12),
                       const SizedBox(width: 4),
-                      Text('Verified Worker', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF16A34A), fontWeight: FontWeight.w600)),
+                      Text(languageProvider.customerStrings.verifiedWorker, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF16A34A), fontWeight: FontWeight.w600)),
                     ]),
                   ],
                 ),
@@ -186,7 +188,7 @@ class ServiceInProgressScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Service Details', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+          Text(languageProvider.customerStrings.serviceDetails, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
           const SizedBox(height: 12),
           _detailRow(Icons.build_outlined, 'Service', 'Plumbing'),
           const SizedBox(height: 8),
@@ -219,14 +221,14 @@ class ServiceInProgressScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Approved Estimate', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+              Text(languageProvider.customerStrings.approvedEstimate, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(8)),
                 child: Row(children: [
                   const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 12),
                   const SizedBox(width: 4),
-                  Text('Approved', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
+                  Text(languageProvider.customerStrings.approved, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
                 ]),
               ),
             ],
@@ -239,7 +241,7 @@ class ServiceInProgressScreen extends StatelessWidget {
           _estimateRow('Additional', '₹0'),
           const Divider(height: 16, color: Color(0xFFE5E7EB)),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('Service Total', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+            Text(languageProvider.customerStrings.serviceTotal, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
             Text('₹550', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
           ]),
         ],
@@ -268,7 +270,7 @@ class ServiceInProgressScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Service Progress', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+          Text(languageProvider.customerStrings.serviceProgress, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
           const SizedBox(height: 16),
           ...List.generate(steps.length, (i) {
             final s = steps[i];
@@ -318,20 +320,20 @@ class ServiceInProgressScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Payment Summary', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+          Text(languageProvider.customerStrings.paymentSummary, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
           const SizedBox(height: 12),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('Visiting / Inspection\n₹100', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563), height: 1.4)),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(8)),
-              child: Text('PAID', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF166534))),
+              child: Text(languageProvider.customerStrings.paidCaps, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF166534))),
             ),
           ]),
           const Divider(height: 20, color: Color(0xFFE5E7EB)),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Service Payment', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
+              Text(languageProvider.customerStrings.servicePayment, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
               Text('Est. ₹550', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF9CA3AF))),
             ])),
             Text('Not Paid Yet\nPay after completion', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF9CA3AF), height: 1.4), textAlign: TextAlign.right),
@@ -350,7 +352,7 @@ class ServiceInProgressScreen extends StatelessWidget {
         children: [
           const Icon(Icons.info_outline, size: 16, color: Color(0xFF1E3A8A)),
           const SizedBox(width: 8),
-          Expanded(child: Text('Your service is currently in progress. You will receive the final bill after the worker completes the work.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF1E3A8A), height: 1.4))),
+          Expanded(child: Text(languageProvider.customerStrings.yourServiceIsCurrentlyInProgress, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF1E3A8A), height: 1.4))),
         ],
       ),
     );

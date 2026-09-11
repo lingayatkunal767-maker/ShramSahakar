@@ -68,7 +68,7 @@ class WorkerProfileScreen extends StatelessWidget {
                         onTap: () {
                           Navigator.pop(context); // Go back to edit request
                         },
-                        child: Text('Edit Request', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF2563EB), fontWeight: FontWeight.w500)),
+                        child: Text(languageProvider.customerStrings.editRequest, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF2563EB), fontWeight: FontWeight.w500)),
                       ),
                     ],
                   ),
@@ -101,8 +101,7 @@ class WorkerProfileScreen extends StatelessWidget {
         icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)),
         onPressed: () => Navigator.pop(context),
       ),
-      title: Text(
-        'SERVICES',
+      title: Text(languageProvider.customerStrings.servicesCaps,
         style: GoogleFonts.inter(
           fontSize: 16,
           fontWeight: FontWeight.w800,
@@ -157,8 +156,7 @@ class WorkerProfileScreen extends StatelessWidget {
               const SizedBox(height: 4),
               Row(
                 children: [
-                  Text(
-                    'Plumber',
+                  Text(languageProvider.customerStrings.plumber,
                     style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF4B5563)),
                   ),
                   const SizedBox(width: 8),
@@ -173,8 +171,7 @@ class WorkerProfileScreen extends StatelessWidget {
                       children: [
                         const Icon(Icons.auto_awesome, color: Color(0xFF166534), size: 12),
                         const SizedBox(width: 4),
-                        Text(
-                          'AI Recommended',
+                        Text(languageProvider.customerStrings.aiRecommended,
                           style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF166534)),
                         ),
                       ],
@@ -266,11 +263,11 @@ class WorkerProfileScreen extends StatelessWidget {
             children: [
               const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 14),
               const SizedBox(width: 4),
-              Text('Identity Verified', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500, color: const Color(0xFF16A34A))),
+              Text(languageProvider.customerStrings.identityVerified, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500, color: const Color(0xFF16A34A))),
               const SizedBox(width: 16),
               const Icon(Icons.build_circle, color: Color(0xFF16A34A), size: 14),
               const SizedBox(width: 4),
-              Text('Skills Verified', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500, color: const Color(0xFF16A34A))),
+              Text(languageProvider.customerStrings.skillsVerified, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500, color: const Color(0xFF16A34A))),
             ],
           ),
         ],
@@ -303,7 +300,7 @@ class WorkerProfileScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Experience', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+              Text(languageProvider.customerStrings.experience, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
               Text('5+ Years', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
             ],
           ),
@@ -319,7 +316,7 @@ class WorkerProfileScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Total Jobs', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+              Text(languageProvider.customerStrings.totalJobs, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
               Text('128 Jobs', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
             ],
           ),
@@ -363,7 +360,7 @@ class WorkerProfileScreen extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Basic Labour', style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF374151))),
+                Text(languageProvider.customerStrings.basicLabour, style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF374151))),
                 Text('from ₹300', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
               ],
             ),
@@ -374,7 +371,7 @@ class WorkerProfileScreen extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Visiting/Inspection', style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF374151))),
+                Text(languageProvider.customerStrings.visitingSlashInspection, style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF374151))),
                 Text('₹100', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
               ],
             ),
@@ -385,8 +382,8 @@ class WorkerProfileScreen extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Material', style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF374151))),
-                Text('at cost', style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF4B5563))),
+                Text(languageProvider.customerStrings.material, style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF374151))),
+                Text(languageProvider.customerStrings.atCost, style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF4B5563))),
               ],
             ),
           ),
@@ -403,8 +400,7 @@ class WorkerProfileScreen extends StatelessWidget {
                 const Icon(Icons.info_outline, size: 16, color: Color(0xFF6B7280)),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(
-                    'Final service cost will be provided after inspection.',
+                  child: Text(languageProvider.customerStrings.finalServiceCostWillBeProvided,
                     style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280)),
                   ),
                 ),
@@ -431,7 +427,7 @@ class WorkerProfileScreen extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Today Available', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
+              Text(languageProvider.customerStrings.todayAvailable, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
               const SizedBox(height: 2),
               Text('Requested Time: 6:00 PM', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
             ],
@@ -466,8 +462,7 @@ class WorkerProfileScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Plumbing',
+                Text(languageProvider.customerStrings.plumbing,
                   style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827)),
                 ),
                 const SizedBox(height: 4),
@@ -489,8 +484,7 @@ class WorkerProfileScreen extends StatelessWidget {
                     const Icon(Icons.location_on_outlined, size: 14, color: Color(0xFF6B7280)),
                     const SizedBox(width: 4),
                     Expanded(
-                      child: Text(
-                        'Ahmednagar',
+                      child: Text(languageProvider.customerStrings.ahmednagar,
                         style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -570,7 +564,7 @@ class WorkerProfileScreen extends StatelessWidget {
                   children: [
                     const Icon(Icons.check_circle_outline, color: Colors.white, size: 12),
                     const SizedBox(width: 4),
-                    Text('Verified Customer', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white)),
+                    Text(languageProvider.customerStrings.verifiedCustomer, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white)),
                   ],
                 ),
               ),
@@ -621,7 +615,7 @@ class WorkerProfileScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('Request Visit', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700)),
+                    Text(languageProvider.customerStrings.requestVisit, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700)),
                     const SizedBox(width: 8),
                     const Icon(Icons.arrow_forward, size: 20),
                   ],

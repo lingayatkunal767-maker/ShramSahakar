@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'inspection_in_progress_screen.dart';
@@ -64,7 +66,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                           child: ElevatedButton(
                             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const InspectionInProgressScreen())),
                             style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF59E0B), foregroundColor: Colors.white),
-                            child: Text('Simulate: Worker Arrived', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
+                            child: Text(languageProvider.customerStrings.simulateWorkerArrived, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
                           ),
                         ),
                       ],
@@ -89,7 +91,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
         icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)),
         onPressed: () => Navigator.pop(context),
       ),
-      title: Text('Requests', style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
+      title: Text(languageProvider.customerStrings.requests, style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
       actions: [
         IconButton(icon: const Icon(Icons.notifications_none, color: Color(0xFF4B2183)), onPressed: () {}),
         const CircleAvatar(radius: 16, backgroundColor: Color(0xFF4B2183), child: Icon(Icons.person, color: Colors.white, size: 18)),
@@ -107,7 +109,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
         children: [
           const Icon(Icons.check_circle, color: Colors.white, size: 28),
           const SizedBox(height: 8),
-          Text('Your Visit is Confirmed!', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
+          Text(languageProvider.customerStrings.yourVisitIsConfirmed, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
           Text('Ramesh Patil will visit you for inspection.', style: GoogleFonts.inter(fontSize: 12, color: Colors.white70)),
           const SizedBox(height: 12),
           Container(
@@ -151,7 +153,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Worker is on the way', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF4B5563))),
+                      Text(languageProvider.customerStrings.workerIsOnTheWay, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF4B5563))),
                       Text('ETA: 12 min', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
                     ],
                   ),
@@ -159,7 +161,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text('Distance', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF4B5563))),
+                      Text(languageProvider.customerStrings.distance, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF4B5563))),
                       Text('2.4 km', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
                     ],
                   ),
@@ -205,7 +207,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
                     children: [
                       const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 12),
                       const SizedBox(width: 4),
-                      Text('Verified Worker', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
+                      Text(languageProvider.customerStrings.verifiedWorker, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF166534))),
                     ],
                   ),
                 ),
@@ -262,7 +264,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Visit Details', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+              Text(languageProvider.customerStrings.visitDetails, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
               Text('ID: #SRV-9082', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
             ],
           ),
@@ -274,7 +276,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
           _detailRow(Icons.location_on_outlined, 'Location\nAhmednagar, Maharashtra'),
           const Divider(height: 24, color: Color(0xFFE5E7EB)),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('Visiting Charge', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
+            Text(languageProvider.customerStrings.visitingCharge, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
             Row(children: [
               Text('₹100', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF16A34A))),
               const SizedBox(width: 4),
@@ -283,8 +285,8 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
           ]),
           const SizedBox(height: 8),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('Service Amount', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
-            Text('Not estimated yet', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF9CA3AF))),
+            Text(languageProvider.customerStrings.serviceAmount, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
+            Text(languageProvider.customerStrings.notEstimatedYet, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF9CA3AF))),
           ]),
         ],
       ),
@@ -320,7 +322,7 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Request Progress', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+          Text(languageProvider.customerStrings.requestProgress, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
           const SizedBox(height: 16),
           ...List.generate(steps.length, (i) {
             final s = steps[i];

@@ -52,8 +52,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
               child: const Icon(Icons.share_outlined, color: Colors.white, size: 18),
             ),
             const SizedBox(width: 10),
-            Text(
-              'Profile',
+            Text(languageProvider.customerStrings.profile,
               style: GoogleFonts.inter(
                 color: const Color(0xFF3812A6),
                 fontSize: 22,
@@ -199,8 +198,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                     children: [
                       const Icon(Icons.logout_rounded, color: Color(0xFFDC2626), size: 20),
                       const SizedBox(width: 8),
-                      Text(
-                        'Log Out',
+                      Text(languageProvider.customerStrings.logOut,
                         style: GoogleFonts.inter(
                           color: const Color(0xFFDC2626),
                           fontSize: 15,
@@ -224,8 +222,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                     children: [
                       const Icon(Icons.delete_outline_rounded, color: Color(0xFF6B7280), size: 16),
                       const SizedBox(width: 6),
-                      Text(
-                        'Delete Citizen Account',
+                      Text(languageProvider.customerStrings.deleteCitizenAccount,
                         style: GoogleFonts.inter(
                           color: const Color(0xFF6B7280),
                           fontSize: 13,
@@ -248,8 +245,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                       children: [
                         const Icon(Icons.verified_user_outlined, color: Color(0xFF16A34A), size: 16),
                         const SizedBox(width: 6),
-                        Text(
-                          'Secure • Inclusive • Cooperative',
+                        Text(languageProvider.customerStrings.secureInclusiveCooperative,
                           style: GoogleFonts.inter(
                             color: const Color(0xFF374151),
                             fontSize: 12,
@@ -259,8 +255,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      'Thank you for using Services Cooperative Gig Platform.',
+                    Text(languageProvider.customerStrings.thankYouForUsingPlatform,
                       style: GoogleFonts.inter(
                         color: const Color(0xFF6B7280),
                         fontSize: 12,
@@ -354,8 +349,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                                 children: [
                                   const Icon(Icons.edit_rounded, color: Color(0xFF3812A6), size: 12),
                                   const SizedBox(width: 4),
-                                  Text(
-                                    'Edit',
+                                  Text(languageProvider.customerStrings.edit,
                                     style: GoogleFonts.inter(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
@@ -387,8 +381,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                         children: [
                           const Icon(Icons.location_on_outlined, color: Color(0xFF16A34A), size: 14),
                           const SizedBox(width: 4),
-                          Text(
-                            'Ahmednagar, Maharashtra',
+                          Text(languageProvider.customerStrings.ahmednagarMaharashtra,
                             style: GoogleFonts.inter(
                               fontSize: 13,
                               color: const Color(0xFF4B5563),
@@ -426,8 +419,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Verified Citizen Member',
+                      Text(languageProvider.customerStrings.verifiedCitizenMember,
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -450,8 +442,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                     color: const Color(0xFF86EFAC),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Text(
-                    'Tier 1',
+                  child: Text(languageProvider.customerStrings.tier1,
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,

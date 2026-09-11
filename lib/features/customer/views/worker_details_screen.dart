@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'manual_booking_form_screen.dart';
 
@@ -18,8 +20,7 @@ class WorkerDetailsScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text(
-          'Worker Details',
+        title: Text(languageProvider.customerStrings.workerDetails,
           style: GoogleFonts.inter(
             color: Colors.black,
             fontWeight: FontWeight.bold,
@@ -122,8 +123,7 @@ class WorkerDetailsScreen extends StatelessWidget {
                 const SizedBox(height: 24),
                 
                 // Skills & Expertise
-                Text(
-                  'Skills & Expertise',
+                Text(languageProvider.customerStrings.skillsExpertise,
                   style: GoogleFonts.inter(
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
@@ -165,8 +165,7 @@ class WorkerDetailsScreen extends StatelessWidget {
                 const SizedBox(height: 24),
 
                 // Pricing Info
-                Text(
-                  'Service & Pricing',
+                Text(languageProvider.customerStrings.servicePricing,
                   style: GoogleFonts.inter(
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
@@ -186,8 +185,7 @@ class WorkerDetailsScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Visiting Charges',
+                          Text(languageProvider.customerStrings.visitingCharges,
                             style: GoogleFonts.inter(
                               fontSize: 14,
                               color: const Color(0xFF475569),
@@ -209,8 +207,7 @@ class WorkerDetailsScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Base Working Charges',
+                          Text(languageProvider.customerStrings.baseWorkingCharges,
                             style: GoogleFonts.inter(
                               fontSize: 14,
                               color: const Color(0xFF475569),
@@ -356,8 +353,7 @@ class WorkerDetailsScreen extends StatelessWidget {
               ),
               elevation: 0,
             ),
-            child: Text(
-              'Send Request',
+            child: Text(languageProvider.customerStrings.sendRequest,
               style: GoogleFonts.inter(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_profile_screen.dart';
 
@@ -26,8 +28,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
             const SizedBox(height: 24),
             _buildTitleAndFilter(),
             const SizedBox(height: 16),
-            Text(
-              'Top matches for your request',
+            Text(languageProvider.customerStrings.topMatchesForYourRequest,
               style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: const Color(0xFF111827)),
             ),
             const SizedBox(height: 24),
@@ -76,16 +77,14 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Auto Match Workers',
+          Text(languageProvider.customerStrings.autoMatchWorkers,
             style: GoogleFonts.inter(
               fontSize: 18,
               fontWeight: FontWeight.w800,
               color: const Color(0xFF3B0764),
             ),
           ),
-          Text(
-            'Based on your requirements, we found the best matches.',
+          Text(languageProvider.customerStrings.basedOnYourRequirements,
             style: GoogleFonts.inter(
               fontSize: 11,
               color: const Color(0xFF4B5563),
@@ -132,12 +131,10 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'Plumbing',
+                    Text(languageProvider.customerStrings.plumbing,
                       style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF111827)),
                     ),
-                    Text(
-                      'Edit Request',
+                    Text(languageProvider.customerStrings.editRequest,
                       style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF2563EB)),
                     ),
                   ],
@@ -164,8 +161,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                     const SizedBox(width: 4),
                     Expanded(
                       flex: 2,
-                      child: Text(
-                        'Ahmednagar, MH',
+                      child: Text(languageProvider.customerStrings.ahmednagarMh,
                         style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280), height: 1.3),
                       ),
                     ),
@@ -187,8 +183,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
           children: [
             const Icon(Icons.star_rounded, color: Color(0xFF4B2183), size: 22),
             const SizedBox(width: 8),
-            Text(
-              'Auto Match',
+            Text(languageProvider.customerStrings.autoMatch,
               style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.w700, color: const Color(0xFF4B2183)),
             ),
           ],
@@ -198,8 +193,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: Text(
-                'We matched workers based on skills, availability, location, experience and ratings.',
+              child: Text(languageProvider.customerStrings.weMatchedWorkersBasedOn,
                 style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF4B5563), height: 1.4),
               ),
             ),
@@ -275,8 +269,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                'Plumber',
+                              Text(languageProvider.customerStrings.plumber,
                                 style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563)),
                               ),
                               Row(
@@ -318,7 +311,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                                   minimumSize: Size.zero,
                                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 ),
-                                child: Text('Book Now', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
+                                child: Text(languageProvider.customerStrings.bookNow, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
                               ),
                             ],
                           ),
@@ -361,8 +354,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
               children: [
                 const Icon(Icons.star_rounded, color: Colors.white, size: 14),
                 const SizedBox(width: 4),
-                Text(
-                  'Best Match',
+                Text(languageProvider.customerStrings.bestMatch,
                   style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white),
                 ),
               ],
@@ -449,8 +441,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                'Plumber',
+                              Text(languageProvider.customerStrings.plumber,
                                 style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563)),
                               ),
                               Text(
@@ -486,7 +477,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                                   minimumSize: Size.zero,
                                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 ),
-                                child: Text('Book Now', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
+                                child: Text(languageProvider.customerStrings.bookNow, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600)),
                               ),
                             ],
                           ),
@@ -513,8 +504,7 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
               children: [
                 const Icon(Icons.star_rounded, color: Color(0xFF166534), size: 14),
                 const SizedBox(width: 4),
-                Text(
-                  'Good Match',
+                Text(languageProvider.customerStrings.goodMatch,
                   style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF166534)),
                 ),
               ],
