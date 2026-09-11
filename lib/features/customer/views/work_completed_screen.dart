@@ -96,12 +96,12 @@ class WorkCompletedScreen extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text('Work Completed', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF166534))),
-          Text('Ramesh Patil has completed your service.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF166534))),
+          Text(c.rameshPatilCompletedService, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF166534))),
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             decoration: BoxDecoration(color: const Color(0xFF16A34A), borderRadius: BorderRadius.circular(20)),
-            child: Text('Completed', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white)),
+            child: Text(c.completed, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white)),
           ),
         ],
       ),
@@ -121,7 +121,7 @@ class WorkCompletedScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Ramesh Patil', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
-                Text('Plumber · ✓ Verified · Shivshakti Kamgar', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
+                Text(c.plumberVerifiedShivshakti, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
                 Row(children: [
                   const Icon(Icons.star, color: Color(0xFFF59E0B), size: 14),
                   const SizedBox(width: 4),
@@ -164,17 +164,17 @@ class WorkCompletedScreen extends StatelessWidget {
           const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(child: _detailCol('Service', 'Plumbing')),
-              Expanded(child: _detailCol('Location', 'Ahmednagar', textAlign: TextAlign.end)),
+              Expanded(child: _detailCol(c.service, 'Plumbing')),
+              Expanded(child: _detailCol(c.location, c.ahmednagar, textAlign: TextAlign.end)),
             ],
           ),
           const SizedBox(height: 8),
-          _detailFullRow('Problem', 'Kitchen sink is leaking.'),
+          _detailFullRow(c.problem, c.kitchenSinkIsLeaking),
           const SizedBox(height: 8),
           Row(
             children: [
-              Expanded(child: _detailCol('Started', 'Today · 6:20 PM')),
-              Expanded(child: _detailCol('Completed', 'Today · 8:05 PM', textAlign: TextAlign.end)),
+              Expanded(child: _detailCol(c.started, c.today620pm)),
+              Expanded(child: _detailCol(c.completed, c.today805pm, textAlign: TextAlign.end)),
             ],
           ),
         ],
@@ -204,10 +204,10 @@ class WorkCompletedScreen extends StatelessWidget {
 
   Widget _buildWorkSummaryCard() {
     final items = [
-      'Problem inspected',
-      'Required repair completed',
-      'Water connection checked',
-      'Service tested',
+      c.problemInspected,
+      c.requiredRepairCompleted,
+      c.waterConnectionChecked,
+      c.serviceTested,
     ];
 
     return Container(
@@ -218,7 +218,7 @@ class WorkCompletedScreen extends StatelessWidget {
         children: [
           Text('Work Summary', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
           const SizedBox(height: 8),
-          Text('Damaged pipe replaced, water connection repaired, and sink leakage tested successfully.', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563), height: 1.4)),
+          Text(c.workDoneDescription, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563), height: 1.4)),
           const SizedBox(height: 12),
           ...items.map((i) => Padding(
             padding: const EdgeInsets.only(bottom: 6),
@@ -284,7 +284,7 @@ class WorkCompletedScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Payment Summary', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+          Text(c.paymentSummary, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
           const SizedBox(height: 12),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('Visiting/Inspection', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
@@ -311,7 +311,7 @@ class WorkCompletedScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(color: const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(8)),
                 child: Column(children: [
-                  Text('Final Service\nPayment', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF1E3A8A), height: 1.3), textAlign: TextAlign.center),
+                  Text(c.finalServicePaymentMultiline, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF1E3A8A), height: 1.3), textAlign: TextAlign.center),
                   const SizedBox(height: 4),
                   Text('₹550', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF1E3A8A))),
                 ]),
@@ -321,7 +321,7 @@ class WorkCompletedScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(color: const Color(0xFFFEF3C7), borderRadius: BorderRadius.circular(8)),
                 child: Column(children: [
-                  Text('Pending Final\nBill', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF92400E), height: 1.3), textAlign: TextAlign.center),
+                  Text(c.pendingFinalBill, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF92400E), height: 1.3), textAlign: TextAlign.center),
                   const SizedBox(height: 4),
                   Text('Due Now', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF92400E))),
                 ]),
@@ -334,7 +334,7 @@ class WorkCompletedScreen extends StatelessWidget {
   }
 
   Widget _buildStatusBar() {
-    final steps = ['Req Sent', 'Worker Arrived', 'Work Complete', 'Final Bill', 'Invoice'];
+    final steps = [c.reqSent, c.workerArrived, c.workComplete, c.finalBill, c.invoice];
     const doneUpTo = 2; // 0-indexed
 
     return Row(
@@ -369,11 +369,11 @@ class WorkCompletedScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _navItem(Icons.home_outlined, 'Home', false),
-            _navItem(Icons.calendar_today_outlined, 'Bookings', true),
+            _navItem(Icons.home_outlined, c.home, false),
+            _navItem(Icons.calendar_today_outlined, c.bookings, true),
             Container(padding: const EdgeInsets.all(14), decoration: const BoxDecoration(color: Color(0xFF4B2183), shape: BoxShape.circle), child: const Icon(Icons.mic, color: Colors.white, size: 24)),
-            _navItem(Icons.location_on_outlined, 'Tracking', false),
-            _navItem(Icons.person_outline, 'Profile', false),
+            _navItem(Icons.location_on_outlined, c.tracking, false),
+            _navItem(Icons.person_outline, c.profile, false),
           ],
         ),
       ),

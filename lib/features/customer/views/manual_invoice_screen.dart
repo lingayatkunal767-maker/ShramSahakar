@@ -8,12 +8,12 @@ class ManualInvoiceScreen extends StatelessWidget {
   CustomerStrings get c => languageProvider.customerStrings;
 
   final String workerName;
-  final String service;
+  final String? service;
 
   const ManualInvoiceScreen({
     super.key,
     this.workerName = 'Ramesh Patil',
-    this.service = 'Kitchen Sink Repair',
+    this.service,
   });
 
   @override
@@ -120,19 +120,19 @@ class ManualInvoiceScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _sectionLabel('Parties'),
+                _sectionLabel(c.parties),
                 const SizedBox(height: 8),
-                _partyRow('Customer', 'Aakanksha'),
+                _partyRow(c.customer, c.aakanksha),
                 _partyRow('Worker', '$workerName (Plumber)'),
-                _partyRow('Society', 'Shivshakti Kamgar Seva Society'),
+                _partyRow(c.society, c.shivshaktiKamgarSevaSociety),
                 const Divider(height: 24, color: Color(0xFFE5E7EB)),
 
-                _sectionLabel('Service Summary'),
+                _sectionLabel(c.serviceSummary),
                 const SizedBox(height: 8),
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('Plumbing ($service)', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
-                    Text('Problem: Kitchen sink is leaking.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280), height: 1.4)),
+                    Text(c.problemKitchenSinkIsLeaking, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280), height: 1.4)),
                   ])),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -142,12 +142,12 @@ class ManualInvoiceScreen extends StatelessWidget {
                 ]),
                 const Divider(height: 24, color: Color(0xFFE5E7EB)),
 
-                _sectionLabel('Bill Breakdown'),
+                _sectionLabel(c.billBreakdown),
                 const SizedBox(height: 8),
-                _billRow('Labour Charges', '₹300'),
-                _billRow('Materials', '₹250'),
-                _billRow('Additional Work', '₹0'),
-                _billRow('Subtotal (Service Amount)', '₹550'),
+                _billRow(c.labourCharges, '₹300'),
+                _billRow(c.materials, '₹250'),
+                _billRow(c.additionalWork, '₹0'),
+                _billRow(c.subtotalServiceAmount, '₹550'),
                 _billRow('Visiting / Inspection Charge', '₹100'),
                 const SizedBox(height: 6),
                 Container(
@@ -160,10 +160,10 @@ class ManualInvoiceScreen extends StatelessWidget {
                 ),
                 const Divider(height: 24, color: Color(0xFFE5E7EB)),
 
-                _sectionLabel('Payment Summary'),
+                _sectionLabel(c.paymentSummary),
                 const SizedBox(height: 8),
                 _paidRow('Visiting / Inspection', '₹100'),
-                _paidRow('Final Service Payment', '₹550'),
+                _paidRow(c.finalServicePayment, '₹550'),
                 const Divider(height: 14, color: Color(0xFFE5E7EB)),
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text('TOTAL PAID', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
@@ -171,10 +171,10 @@ class ManualInvoiceScreen extends StatelessWidget {
                 ]),
                 const Divider(height: 24, color: Color(0xFFE5E7EB)),
 
-                _sectionLabel('Transaction Details'),
+                _sectionLabel(c.transactionDetails),
                 const SizedBox(height: 8),
-                _detailRow2('Transaction ID', txnId),
-                _detailRow2('Method', 'UPI'),
+                _detailRow2(c.transactionId, txnId),
+                _detailRow2(c.method, 'UPI'),
                 const SizedBox(height: 6),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -275,17 +275,17 @@ class ManualInvoiceScreen extends StatelessWidget {
       const SizedBox(height: 10),
       GestureDetector(
         onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.openingBookingDetails))),
-        child: Text('View Booking Details >', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183), fontWeight: FontWeight.w600)),
+        child: Text(c.viewBookingDetails, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183), fontWeight: FontWeight.w600)),
       ),
     ]);
   }
 
   Widget _buildJourneyBar() {
     final steps = [
-      {'label': 'Requested', 'done': true},
-      {'label': 'Accepted', 'done': true},
-      {'label': 'Arrived', 'done': true},
-      {'label': 'Completed', 'done': true},
+      {'label': c.requested, 'done': true},
+      {'label': c.accepted, 'done': true},
+      {'label': c.arrived, 'done': true},
+      {'label': c.completed, 'done': true},
     ];
 
     return Column(
@@ -322,11 +322,11 @@ class ManualInvoiceScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _navItem(Icons.home_outlined, 'Home', false),
-            _navItem(Icons.work_outline, 'Services', false),
+            _navItem(Icons.home_outlined, c.home, false),
+            _navItem(Icons.work_outline, c.services, false),
             Container(padding: const EdgeInsets.all(14), decoration: const BoxDecoration(color: Color(0xFF4B2183), shape: BoxShape.circle), child: const Icon(Icons.mic, color: Colors.white, size: 24)),
-            _navItem(Icons.location_on_outlined, 'Tracking', false),
-            _navItem(Icons.person_outline, 'Profile', false),
+            _navItem(Icons.location_on_outlined, c.tracking, false),
+            _navItem(Icons.person_outline, c.profile, false),
           ],
         ),
       ),

@@ -235,8 +235,7 @@ class WorkerProfileScreen extends StatelessWidget {
                             children: [
                               const Icon(Icons.verified, color: greenColor, size: 14),
                               const SizedBox(width: 4),
-                              Text(
-                                'Verified Worker',
+                              Text(languageProvider.customerStrings.verifiedWorker,
                                 style: GoogleFonts.inter(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,

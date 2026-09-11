@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'payment_success_screen.dart';
 
 class ManualFinalPaymentScreen extends StatefulWidget {
   final String workerName;
-  final String service;
+  final String? service;
   const ManualFinalPaymentScreen({
     super.key,
     this.workerName = 'Ramesh Patil',
-    this.service = 'Kitchen Sink Repair',
+    this.service,
   });
 
   @override
@@ -16,15 +18,17 @@ class ManualFinalPaymentScreen extends StatefulWidget {
 }
 
 class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   String _selectedPayment = 'UPI';
   final _upiController = TextEditingController();
   bool _agreed = false;
 
-  final _paymentMethods = [
-    {'id': 'UPI', 'label': 'UPI', 'icon': Icons.account_balance_wallet_outlined, 'sub': 'Pay using your preferred UPI app.'},
+  late final _paymentMethods = [
+    {'id': 'UPI', 'label': 'UPI', 'icon': Icons.account_balance_wallet_outlined, 'sub': c.payUsingPreferredUpiApp},
     {'id': 'Debit/Credit Card', 'label': 'Debit/Credit Card', 'icon': Icons.credit_card_outlined, 'sub': null},
-    {'id': 'Net Banking', 'label': 'Net Banking', 'icon': Icons.account_balance_outlined, 'sub': null},
-    {'id': 'Wallet', 'label': 'Wallet', 'icon': Icons.wallet_outlined, 'sub': null},
+    {'id': c.netBanking, 'label': c.netBanking, 'icon': Icons.account_balance_outlined, 'sub': null},
+    {'id': c.wallet, 'label': c.wallet, 'icon': Icons.wallet_outlined, 'sub': null},
   ];
 
   @override
@@ -137,8 +141,8 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _detailCol('Service', widget.service),
-              _detailCol('Status', 'Completed', valueColor: const Color(0xFF16A34A)),
+              _detailCol(c.service, widget.service ?? c.kitchenSinkRepair),
+              _detailCol(c.status, c.completed, valueColor: const Color(0xFF16A34A)),
             ],
           ),
         ],
@@ -162,7 +166,7 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
         Text('AMOUNT DUE NOW', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white70, letterSpacing: 0.5)),
         const SizedBox(height: 4),
         Text('₹550', style: GoogleFonts.inter(fontSize: 36, fontWeight: FontWeight.w800, color: Colors.white)),
-        Text('Final Service Amount', style: GoogleFonts.inter(fontSize: 12, color: Colors.white70)),
+        Text(c.finalServiceAmount, style: GoogleFonts.inter(fontSize: 12, color: Colors.white70)),
       ]),
     );
   }
@@ -176,13 +180,13 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
         children: [
           Text('Payment Breakdown', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
           const SizedBox(height: 12),
-          _breakdownRow('Service Amount', '₹550'),
+          _breakdownRow(c.serviceAmount, '₹550'),
           const SizedBox(height: 8),
-          _breakdownRow('Visiting Charge', '₹100', strikethrough: true),
+          _breakdownRow(c.visitingCharge, '₹100', strikethrough: true),
           const SizedBox(height: 8),
-          _breakdownRow('Visiting Charge Status', '', isStatus: true),
+          _breakdownRow(c.visitingChargeStatus, '', isStatus: true),
           const Divider(height: 20, color: Color(0xFFE5E7EB)),
-          _breakdownRow('Total Project Cost', '₹650'),
+          _breakdownRow(c.totalProjectCost, '₹650'),
           const SizedBox(height: 8),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('Amount Due Now', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B2183))),
@@ -248,7 +252,7 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
                       controller: _upiController,
                       style: GoogleFonts.inter(fontSize: 13),
                       decoration: InputDecoration(
-                        hintText: 'Enter UPI ID (e.g., 9876543210@ybl)',
+                        hintText: c.enterUpiId,
                         hintStyle: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF9CA3AF)),
                         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
@@ -301,7 +305,7 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
             onTap: () => setState(() => _agreed = !_agreed),
             child: Padding(
               padding: const EdgeInsets.only(top: 14),
-              child: Text('I have reviewed the final bill and agree to pay ₹550.', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF374151), height: 1.4)),
+              child: Text(c.agreeToPay550, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF374151), height: 1.4)),
             ),
           ),
         ),
@@ -319,7 +323,7 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
           child: ElevatedButton.icon(
             onPressed: (_agreed) ? () => _processPayment(context) : null,
             icon: const Icon(Icons.lock_outline, size: 18),
-            label: Text('Pay ₹550', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700)),
+            label: Text(c.pay550, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700)),
             style: ElevatedButton.styleFrom(
               backgroundColor: _agreed ? const Color(0xFF4B2183) : const Color(0xFF9CA3AF),
               foregroundColor: Colors.white,
@@ -333,6 +337,6 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
   }
 
   void _processPayment(BuildContext context) {
-    Navigator.push(context, MaterialPageRoute(builder: (_) => PaymentSuccessScreen(workerName: widget.workerName, service: widget.service, paymentMethod: _selectedPayment)));
+    Navigator.push(context, MaterialPageRoute(builder: (_) => PaymentSuccessScreen(workerName: widget.workerName, service: widget.service ?? c.kitchenSinkRepair, paymentMethod: _selectedPayment)));
   }
 }
