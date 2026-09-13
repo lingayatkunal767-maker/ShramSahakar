@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'worker_estimate_screen.dart';
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/worker_strings.dart';
+import '../../customer/views/chat_screen.dart';
 
 class WorkerInProgressScreen extends StatefulWidget {
   const WorkerInProgressScreen({super.key});
@@ -12,6 +13,15 @@ class WorkerInProgressScreen extends StatefulWidget {
 }
 
 class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
+  final Set<String> _selectedWork = {'Repair', 'Replacement'};
+  final List<String> _materials = ['Tap Washer', 'Ceramic Disc', 'Pipe Wrench', 'Teflon Tape'];
+  final TextEditingController _materialController = TextEditingController();
+
+  @override
+  void dispose() {
+    _materialController.dispose();
+    super.dispose();
+  }
   
   TextStyle _appText({
     double? fontSize,
@@ -68,8 +78,6 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
                     const SizedBox(height: 24),
                     _buildEvidenceSection(),
                     const SizedBox(height: 24),
-                    _buildSmartAssistanceCard(),
-                    const SizedBox(height: 16),
                     _buildBottomDock(context),
                   ],
                 ),
@@ -502,75 +510,90 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: const Color(0xFFF9FAFB),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFF2F4F6)),
-          ),
-          child: Text(
-            languageProvider.strings.disassembledMixerText,
-            style: _appText(
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-              color: const Color(0xFF191C1E),
-              height: 1.5,
+        Align(
+          alignment: Alignment.centerRight,
+          child: Container(
+            margin: const EdgeInsets.only(left: 48),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: const BoxDecoration(
+              color: Color(0xFF006A61),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(16),
+                topRight: Radius.circular(16),
+                bottomLeft: Radius.circular(16),
+                bottomRight: Radius.circular(4),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  languageProvider.strings.disassembledMixerText,
+                  style: _appText(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                    color: Colors.white,
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '10:32 AM',
+                      style: _appText(
+                        fontSize: 10,
+                        color: Colors.white.withValues(alpha: 0.7),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Icon(
+                      Icons.done_all,
+                      size: 12,
+                      color: Colors.white.withValues(alpha: 0.7),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
         ),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF3E8FF),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.mic, size: 16, color: Color(0xFF6B21A8)),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        languageProvider.strings.voiceNoteLanguages,
-                        style: _appText(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFF6B21A8),
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: const Color(0xFFE5E7EB)),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  decoration: InputDecoration(
+                    hintText: 'Type your findings...',
+                    hintStyle: _appText(
+                      fontSize: 14,
+                      color: const Color(0xFF9CA3AF),
                     ),
-                  ],
+                    border: InputBorder.none,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Column(
-              children: [
-                Text(
-                  languageProvider.strings.secs21,
-                  style: _appText(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF4C4452),
-                  ),
+              Container(
+                margin: const EdgeInsets.only(right: 4),
+                decoration: const BoxDecoration(
+                  color: Color(0xFF006A61),
+                  shape: BoxShape.circle,
                 ),
-                Text(
-                  languageProvider.strings.secsLabel,
-                  style: _appText(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w400,
-                    color: const Color(0xFF6B7280),
-                  ),
+                child: IconButton(
+                  icon: const Icon(Icons.mic, color: Colors.white, size: 20),
+                  onPressed: () {},
                 ),
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -607,42 +630,54 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            _buildWorkChip(languageProvider.strings.repair, selected: true),
-            _buildWorkChip(languageProvider.strings.replacement, selected: true),
-            _buildWorkChip(languageProvider.strings.installation, selected: false, icon: Icons.add),
-            _buildWorkChip(languageProvider.strings.maintenance, selected: false, icon: Icons.add),
-            _buildWorkChip(languageProvider.strings.other, selected: false, icon: Icons.more_horiz),
+            _buildInteractiveWorkChip(languageProvider.strings.repair, 'Repair'),
+            _buildInteractiveWorkChip(languageProvider.strings.replacement, 'Replacement'),
+            _buildInteractiveWorkChip(languageProvider.strings.installation, 'Installation'),
+            _buildInteractiveWorkChip(languageProvider.strings.maintenance, 'Maintenance'),
+            _buildInteractiveWorkChip(languageProvider.strings.other, 'Other'),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildWorkChip(String label, {required bool selected, IconData? icon}) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: selected ? const Color(0xFF500088) : const Color(0xFFF3F4F6),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            selected ? Icons.check : (icon ?? Icons.add),
-            size: 14,
-            color: selected ? Colors.white : const Color(0xFF4C4452),
-          ),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: _appText(
-              fontSize: 12,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+  Widget _buildInteractiveWorkChip(String label, String key) {
+    final selected = _selectedWork.contains(key);
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          if (selected) {
+            _selectedWork.remove(key);
+          } else {
+            _selectedWork.add(key);
+          }
+        });
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: selected ? const Color(0xFF500088) : const Color(0xFFF3F4F6),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              selected ? Icons.check : Icons.add,
+              size: 14,
               color: selected ? Colors.white : const Color(0xFF4C4452),
             ),
-          ),
-        ],
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: _appText(
+                fontSize: 12,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                color: selected ? Colors.white : const Color(0xFF4C4452),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -673,41 +708,55 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
           children: [
             Expanded(
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF3F4F6),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text(
-                  languageProvider.strings.addMaterialHint,
-                  style: _appText(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                    color: const Color(0xFF9CA3AF),
+                child: TextField(
+                  controller: _materialController,
+                  decoration: InputDecoration(
+                    hintText: languageProvider.strings.addMaterialHint,
+                    hintStyle: _appText(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: const Color(0xFF9CA3AF),
+                    ),
+                    border: InputBorder.none,
                   ),
                 ),
               ),
             ),
             const SizedBox(width: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF3E8FF),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.add, size: 16, color: Color(0xFF6B21A8)),
-                  const SizedBox(width: 4),
-                  Text(
-                    languageProvider.strings.addLabel,
-                    style: _appText(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF6B21A8),
+            GestureDetector(
+              onTap: () {
+                if (_materialController.text.trim().isNotEmpty) {
+                  setState(() {
+                    _materials.add(_materialController.text.trim());
+                    _materialController.clear();
+                  });
+                }
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF3E8FF),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.add, size: 16, color: Color(0xFF6B21A8)),
+                    const SizedBox(width: 4),
+                    Text(
+                      languageProvider.strings.addLabel,
+                      style: _appText(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF6B21A8),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],
@@ -716,12 +765,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: [
-            _buildMaterialTag(languageProvider.strings.tapWasherTag),
-            _buildMaterialTag(languageProvider.strings.ceramicDiscTag),
-            _buildMaterialTag(languageProvider.strings.pipeWrenchTag),
-            _buildMaterialTag(languageProvider.strings.teflonTapeTag),
-          ],
+          children: _materials.map((m) => _buildMaterialTag(m)).toList(),
         ),
         const SizedBox(height: 16),
         Row(
@@ -749,7 +793,7 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
 
   Widget _buildMaterialTag(String label) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         color: const Color(0xFFF9FAFB),
         borderRadius: BorderRadius.circular(4),
@@ -767,7 +811,14 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
             ),
           ),
           const SizedBox(width: 6),
-          const Icon(Icons.close, size: 12, color: Color(0xFF9CA3AF)),
+          GestureDetector(
+            onTap: () {
+              setState(() {
+                _materials.remove(label);
+              });
+            },
+            child: const Icon(Icons.close, size: 12, color: Color(0xFF4C4452)),
+          ),
         ],
       ),
     );
@@ -832,225 +883,92 @@ class _WorkerInProgressScreenState extends State<WorkerInProgressScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(
-              child: Container(
-                height: 140,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE5E7EB),
+        Container(
+          height: 140,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: const Color(0xFFE5E7EB),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                ),
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Icon(Icons.image, size: 60, color: Colors.grey[400]),
-                      ),
-                    ),
-                    Positioned(
-                      top: 8,
-                      left: 8,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF006A61),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.check, size: 10, color: Colors.white),
-                            const SizedBox(width: 4),
-                            Text(
-                              languageProvider.strings.capturedTag,
-                              style: _appText(fontSize: 8, fontWeight: FontWeight.w700, color: Colors.white),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      top: 8,
-                      right: 8,
-                      child: Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.5),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.delete_outline, size: 14, color: Colors.white),
-                      ),
-                    ),
-                    Positioned(
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.9),
-                          borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(12),
-                            bottomRight: Radius.circular(12),
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              languageProvider.strings.faucetLeakImg,
-                              style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            Text(
-                              languageProvider.strings.capturedTime1028,
-                              style: _appText(fontSize: 9, color: const Color(0xFF6B7280)),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                  child: Icon(Icons.image, size: 60, color: Colors.grey[400]),
                 ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Container(
-                height: 140,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF3F4F6),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
+              Positioned(
+                top: 8,
+                left: 8,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF006A61),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.check, size: 10, color: Colors.white),
+                      const SizedBox(width: 4),
+                      Text(
+                        languageProvider.strings.capturedTag,
+                        style: _appText(fontSize: 8, fontWeight: FontWeight.w700, color: Colors.white),
                       ),
-                      child: const Icon(Icons.camera_alt_outlined, color: Color(0xFF6B21A8), size: 22),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      languageProvider.strings.takeAddPhoto,
-                      style: _appText(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: const Color(0xFF191C1E),
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      languageProvider.strings.imgSizeLimit,
-                      style: _appText(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w400,
-                        color: const Color(0xFF6B7280),
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+              Positioned(
+                top: 8,
+                right: 8,
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.5),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.delete_outline, size: 14, color: Colors.white),
+                ),
+              ),
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.9),
+                    borderRadius: const BorderRadius.only(
+                      bottomLeft: Radius.circular(12),
+                      bottomRight: Radius.circular(12),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        languageProvider.strings.faucetLeakImg,
+                        style: _appText(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF191C1E)),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        languageProvider.strings.capturedTime1028,
+                        style: _appText(fontSize: 9, color: const Color(0xFF6B7280)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildSmartAssistanceCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFFFDF4FF), // Very light pink/purple
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFF3E8FF)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.auto_awesome, color: Color(0xFF6B21A8), size: 20),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  languageProvider.strings.smartWorkerAssist,
-                  style: _appText(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF191C1E),
-                    height: 1.2,
-                  ),
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE9D5FF),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Text(
-                  languageProvider.strings.coopRateAnalyzer,
-                  style: _appText(
-                    fontSize: 9,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF500088),
-                    height: 1.2,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            languageProvider.strings.needHelpEstimate,
-            style: _appText(
-              fontSize: 11,
-              fontWeight: FontWeight.w400,
-              color: const Color(0xFF4C4452),
-              height: 1.4,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 4, offset: const Offset(0, 2)),
-              ],
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.support_agent, size: 16, color: Color(0xFF500088)),
-                const SizedBox(width: 6),
-                Text(
-                  languageProvider.strings.getEstimateHelp,
-                  style: _appText(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF500088),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBottomDock(BuildContext context) {
+    Widget _buildBottomDock(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       decoration: BoxDecoration(

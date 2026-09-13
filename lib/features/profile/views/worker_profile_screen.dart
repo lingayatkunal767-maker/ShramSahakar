@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'membership_screen.dart';
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/worker_strings.dart';
+import '../../auth/views/welcome_view.dart';
 
 class WorkerProfileScreen extends StatelessWidget {
   const WorkerProfileScreen({super.key});
@@ -57,7 +58,7 @@ class WorkerProfileScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 _buildSettingsSection(),
                 const SizedBox(height: 24),
-                _buildLogoutButton(),
+                _buildLogoutButton(context),
                 const SizedBox(height: 16),
                 _buildFooter(),
                 const SizedBox(height: 32),
@@ -524,9 +525,17 @@ class WorkerProfileScreen extends StatelessWidget {
     ]);
   }
 
-  Widget _buildLogoutButton() {
-    return Container(
-      width: double.infinity,
+  Widget _buildLogoutButton(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (_) => const WelcomeView()),
+          (route) => false,
+        );
+      },
+      child: Container(
+        width: double.infinity,
       height: 48,
       decoration: BoxDecoration(
         color: Colors.white,
@@ -548,7 +557,7 @@ class WorkerProfileScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildFooter() {
