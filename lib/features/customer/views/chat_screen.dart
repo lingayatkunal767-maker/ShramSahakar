@@ -2,6 +2,9 @@ import '../../../l10n/customer_strings.dart';
 import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
+import 'package:speech_to_text/speech_recognition_result.dart';
+
 
 class ChatScreen extends StatefulWidget {
   final String workerName;
@@ -29,6 +32,20 @@ class _ChatScreenState extends State<ChatScreen> {
     },
   ];
   bool _isRecording = false;
+  stt.SpeechToText _speechToText = stt.SpeechToText();
+  bool _speechEnabled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initSpeech();
+  }
+
+  void _initSpeech() async {
+    _speechEnabled = await _speechToText.initialize();
+    setState(() {});
+  }
+
 
   void _sendMessage() {
     final text = _messageController.text.trim();
@@ -44,25 +61,30 @@ class _ChatScreenState extends State<ChatScreen> {
     }
   }
 
-  void _toggleRecording() {
-    setState(() {
-      _isRecording = !_isRecording;
-    });
-    if (_isRecording) {
+    void _toggleRecording() async {
+    if (!_speechEnabled) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(c.recordingVoiceMessage)),
+        const SnackBar(content: Text('Speech recognition not available')),
+      );
+      return;
+    }
+
+    if (_speechToText.isNotListening) {
+      setState(() {
+        _isRecording = true;
+      });
+      await _speechToText.listen(
+        onResult: (SpeechRecognitionResult result) {
+          setState(() {
+            _messageController.text = result.recognizedWords;
+          });
+        },
       );
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(c.voiceMessageSent)),
-      );
       setState(() {
-        _messages.add({
-          'text': '🎤 Voice message (0:04)',
-          'isMe': true,
-          'time': TimeOfDay.now().format(context),
-        });
+        _isRecording = false;
       });
+      await _speechToText.stop();
     }
   }
 

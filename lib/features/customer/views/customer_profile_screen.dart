@@ -13,7 +13,7 @@ import 'customer_privacy_security_screen.dart';
 import 'customer_terms_conditions_screen.dart';
 import 'customer_about_services_screen.dart';
 import '../../auth/views/language_screen.dart';
-import '../../auth/views/login_screen.dart';
+import '../../auth/views/welcome_view.dart';
 
 class CustomerProfileScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -182,7 +182,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                 onTap: () {
                   Navigator.pushAndRemoveUntil(
                     context,
-                    MaterialPageRoute(builder: (_) => const LoginScreen()),
+                    MaterialPageRoute(builder: (_) => const WelcomeView()),
                     (route) => false,
                   );
                 },
