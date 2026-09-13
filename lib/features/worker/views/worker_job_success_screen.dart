@@ -335,13 +335,22 @@ class WorkerJobSuccessScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  const Icon(Icons.account_balance_wallet, size: 18, color: Color(0xFF191C1E)),
-                  const SizedBox(width: 8),
-                  Text(languageProvider.strings.customerPayment, style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E))),
-                ],
+              Expanded(
+                child: Row(
+                  children: [
+                    const Icon(Icons.account_balance_wallet, size: 18, color: Color(0xFF191C1E)),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        languageProvider.strings.customerPayment, 
+                        style: GoogleFonts.ptSerif(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
               ),
+              const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
