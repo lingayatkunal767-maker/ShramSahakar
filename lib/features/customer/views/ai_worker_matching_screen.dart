@@ -95,8 +95,6 @@ class _AiWorkerMatchingScreenState extends State<AiWorkerMatchingScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildIntroBox(),
-            const SizedBox(height: 24),
             _buildProblemInput(),
             const SizedBox(height: 24),
             _buildPhotoSection(),
@@ -126,7 +124,7 @@ class _AiWorkerMatchingScreenState extends State<AiWorkerMatchingScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'AI Worker Matching',
+            'Auto worker matching',
             style: GoogleFonts.inter(
               fontSize: 20,
               fontWeight: FontWeight.w800,
