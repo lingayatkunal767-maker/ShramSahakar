@@ -1,6 +1,8 @@
+import '../../../l10n/customer_strings.dart';
+import 'payment_success_screen.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'booking_tracking_screen.dart';
 
 class ConfirmVisitScreen extends StatefulWidget {
   const ConfirmVisitScreen({super.key});
@@ -10,6 +12,8 @@ class ConfirmVisitScreen extends StatefulWidget {
 }
 
 class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   String _selectedPaymentMethod = 'UPI';
 
   @override
@@ -17,10 +21,11 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: _buildAppBar(context),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
+      bottomNavigationBar: _buildBottomFooter(context),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,7 +42,7 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
                   const SizedBox(height: 24),
                   _buildBillSummaryCard(),
                   const SizedBox(height: 24),
-                  Text('Payment Method', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
+                  Text(languageProvider.customerStrings.paymentMethod, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
                   const SizedBox(height: 12),
                   _buildPaymentMethodOption('UPI', Icons.account_balance_wallet),
                   const SizedBox(height: 12),
@@ -46,9 +51,8 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
                 ],
               ),
             ),
-          ),
-          _buildBottomFooter(context),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -63,8 +67,7 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
         icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)),
         onPressed: () => Navigator.pop(context),
       ),
-      title: Text(
-        'Confirm Visit',
+      title: Text(languageProvider.customerStrings.confirmVisit,
         style: GoogleFonts.inter(
           fontSize: 18,
           fontWeight: FontWeight.w800,
@@ -162,7 +165,7 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
                     ),
                   ],
                 ),
-                Text('Plumber', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
+                Text(languageProvider.customerStrings.plumber, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B5563))),
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -213,9 +216,9 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Plumbing', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF6D28D9))),
+                Text(languageProvider.customerStrings.plumbing, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF6D28D9))),
                 const SizedBox(height: 4),
-                Text('Kitchen sink is leaking', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                Text(languageProvider.customerStrings.kitchenSinkIsLeaking, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
                 const SizedBox(height: 6),
                 Row(
                   children: [
@@ -233,7 +236,7 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
                       child: Icon(Icons.location_on_outlined, size: 12, color: Color(0xFF6B7280)),
                     ),
                     const SizedBox(width: 4),
-                    Expanded(child: Text('Ahmednagar, Maharashtra', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                    Expanded(child: Text(languageProvider.customerStrings.ahmednagarMaharashtra, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280)), maxLines: 1, overflow: TextOverflow.ellipsis)),
                   ],
                 ),
               ],
@@ -251,14 +254,14 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Visiting / Inspection Charge', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF4B5563))),
+            Text(languageProvider.customerStrings.visitingInspectionCharge, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF4B5563))),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 color: const Color(0xFFFEE2E2), // Light red
                 borderRadius: BorderRadius.circular(4),
               ),
-              child: Text('DUE', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFFDC2626))),
+              child: Text(languageProvider.customerStrings.dueCaps, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFFDC2626))),
             ),
           ],
         ),
@@ -312,7 +315,7 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Visiting / Inspection', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
+              Text(languageProvider.customerStrings.visitingInspection, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
               Text('₹100', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
             ],
           ),
@@ -320,8 +323,8 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Service Charge', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
-              Text('Not estimated yet', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
+              Text(languageProvider.customerStrings.serviceCharge, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
+              Text(languageProvider.customerStrings.notEstimatedYet, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
             ],
           ),
           const SizedBox(height: 16),
@@ -330,7 +333,7 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Total Due Now', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+              Text(languageProvider.customerStrings.totalDueNow, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
               Text('₹100', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w800, color: const Color(0xFF111827))),
             ],
           ),
@@ -393,23 +396,14 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
           width: double.infinity,
           child: ElevatedButton(
             onPressed: () {
-              showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: const Text('Payment Successful'),
-                  content: Text('Your visit is confirmed via $_selectedPaymentMethod!'),
-                  actions: [
-                    TextButton(
-                      onPressed: () {
-                        Navigator.pop(context); // close dialog
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => const BookingTrackingScreen()),
-                        );
-                      },
-                      child: const Text('Track Worker'),
-                    ),
-                  ],
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => PaymentSuccessScreen(
+                    workerName: 'Worker',
+                    service: 'Visit & Inspection',
+                    paymentMethod: _selectedPaymentMethod,
+                  ),
                 ),
               );
             },

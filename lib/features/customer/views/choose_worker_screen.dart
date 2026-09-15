@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'manual_worker_profile_screen.dart';
@@ -26,8 +28,7 @@ class ChooseWorkerScreen extends StatelessWidget {
                     const SizedBox(height: 14),
                     _AutoAssignBanner(),
                     const SizedBox(height: 20),
-                    Text(
-                      'Available Workers',
+                    Text(languageProvider.customerStrings.availableWorkers,
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -35,8 +36,7 @@ class ChooseWorkerScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 3),
-                    Text(
-                      'Choose from verified professionals',
+                    Text(languageProvider.customerStrings.chooseFromVerifiedProfessionals,
                       style: GoogleFonts.inter(
                         fontSize: 12,
                         color: const Color(0xFF6B7280),
@@ -100,8 +100,7 @@ class _TopBar extends StatelessWidget {
                 size: 24, color: Color(0xFF111827)),
           ),
           Expanded(
-            child: Text(
-              'Choose Worker',
+            child: Text(languageProvider.customerStrings.chooseWorker,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 18,
@@ -209,8 +208,7 @@ class _ServiceCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                'Starts from',
+              Text(languageProvider.customerStrings.startsFrom,
                 style: GoogleFonts.inter(
                     fontSize: 10, color: const Color(0xFF9CA3AF)),
               ),
@@ -224,8 +222,7 @@ class _ServiceCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 14),
-              Text(
-                'Change',
+              Text(languageProvider.customerStrings.change,
                 style: GoogleFonts.inter(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -276,8 +273,7 @@ class _AutoAssignBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  'Auto Assign a Worker',
+                Text(languageProvider.customerStrings.autoAssignAWorker,
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -310,8 +306,7 @@ class _AutoAssignBanner extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
-              child: Text(
-                'Auto Assign',
+              child: Text(languageProvider.customerStrings.autoAssign,
                 style: GoogleFonts.inter(
                     fontSize: 12, fontWeight: FontWeight.w600),
               ),
@@ -399,8 +394,7 @@ class _WorkerCard extends StatelessWidget {
                               color: const Color(0xFFDCFCE7),
                               borderRadius: BorderRadius.circular(6),
                             ),
-                            child: Text(
-                              'Top Rated',
+                            child: Text(languageProvider.customerStrings.topRated,
                               style: GoogleFonts.inter(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
@@ -418,8 +412,7 @@ class _WorkerCard extends StatelessWidget {
                         const Icon(Icons.verified_rounded,
                             color: Color(0xFF16A34A), size: 13),
                         const SizedBox(width: 3),
-                        Text(
-                          'Verified',
+                        Text(languageProvider.customerStrings.verified,
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -488,8 +481,7 @@ class _WorkerCard extends StatelessWidget {
                           Row(
                             children: [
                               Expanded(
-                                child: Text(
-                                  'Visiting Charge',
+                                child: Text(languageProvider.customerStrings.visitingCharge,
                                   style: GoogleFonts.inter(
                                     fontSize: 10,
                                     color: const Color(0xFF6B7280),
@@ -513,8 +505,7 @@ class _WorkerCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 2),
-                          Text(
-                            'Pay to book',
+                          Text(languageProvider.customerStrings.payToBook,
                             style: GoogleFonts.inter(
                               fontSize: 10,
                               color: const Color(0xFF6B7280),
@@ -547,8 +538,7 @@ class _WorkerCard extends StatelessWidget {
                           Row(
                             children: [
                               Expanded(
-                                child: Text(
-                                  'Working Charge',
+                                child: Text(languageProvider.customerStrings.workingCharge,
                                   style: GoogleFonts.inter(
                                     fontSize: 10,
                                     color: const Color(0xFF6B7280),
@@ -572,8 +562,7 @@ class _WorkerCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 2),
-                          Text(
-                            'Pay after work is complete',
+                          Text(languageProvider.customerStrings.payAfterWorkIsComplete,
                             style: GoogleFonts.inter(
                               fontSize: 10,
                               color: const Color(0xFF6B7280),
@@ -621,8 +610,7 @@ class _WorkerCard extends StatelessWidget {
                 );
               },
               icon: const Icon(Icons.person_outline_rounded, size: 16),
-              label: Text(
-                'Book',
+              label: Text(languageProvider.customerStrings.book,
                 style: GoogleFonts.inter(
                     fontSize: 13, fontWeight: FontWeight.w600),
               ),
@@ -723,8 +711,7 @@ class _VerificationBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  'All workers are background verified and trusted',
+                Text(languageProvider.customerStrings.allWorkersAreBackgroundVerified,
                   style: GoogleFonts.inter(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -732,8 +719,7 @@ class _VerificationBanner extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  'Your safety is our priority',
+                Text(languageProvider.customerStrings.yourSafetyIsOurPriority,
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     color: const Color(0xFF6B7280),

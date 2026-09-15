@@ -34,7 +34,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
           children: [
             // Custom Header
             Container(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+              padding: EdgeInsets.fromLTRB(20, 20, 20, 16),
               color: Colors.white,
               child: Row(
                 children: [
@@ -49,10 +49,10 @@ class MembershipPaymentsScreen extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(color: const Color(0xFFE2E8F0)),
                       ),
-                      child: const Icon(Icons.chevron_left, color: textDark, size: 24),
+                      child: Icon(Icons.chevron_left, color: textDark, size: 24),
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  SizedBox(width: 16),
                   // Title
                   Expanded(
                     child: Column(
@@ -67,7 +67,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                             height: 1.1,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: 4),
                         Text(
                           languageProvider.strings.servicesWorkerGuild,
                           style: GoogleFonts.inter(
@@ -82,7 +82,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                   ),
                   // Ledger Pill
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
                       color: lightPurple,
                       borderRadius: BorderRadius.circular(999),
@@ -90,8 +90,8 @@ class MembershipPaymentsScreen extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.receipt_long, color: primaryPurple, size: 12),
-                        const SizedBox(width: 6),
+                        Icon(Icons.receipt_long, color: primaryPurple, size: 12),
+                        SizedBox(width: 6),
                         Text(
                           s.ledgerGw4409,
                           style: GoogleFonts.inter(
@@ -111,7 +111,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
             // Content
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
+                padding: EdgeInsets.all(20),
                 child: Column(
                   children: [
                     // Status Card
@@ -127,7 +127,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      padding: const EdgeInsets.all(20),
+                      padding: EdgeInsets.all(20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -142,9 +142,9 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                   color: lightPurple,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: const Icon(Icons.verified_user_outlined, color: primaryPurple, size: 24),
+                                child: Icon(Icons.verified_user_outlined, color: primaryPurple, size: 24),
                               ),
-                              const SizedBox(width: 16),
+                              SizedBox(width: 16),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,7 +158,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                         letterSpacing: 0.5,
                                       ),
                                     ),
-                                    const SizedBox(height: 4),
+                                    SizedBox(height: 4),
                                     Text(
                                       s.membershipFeeStatus,
                                       style: GoogleFonts.inter(
@@ -171,7 +171,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                 ),
                               ),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   border: Border.all(color: greenColor),
@@ -180,8 +180,8 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Icon(Icons.check, color: greenColor, size: 14),
-                                    const SizedBox(width: 4),
+                                    Icon(Icons.check, color: greenColor, size: 14),
+                                    SizedBox(width: 4),
                                     Text(
                                       languageProvider.strings.paid,
                                       style: GoogleFonts.inter(
@@ -195,14 +195,14 @@ class MembershipPaymentsScreen extends StatelessWidget {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 20),
+                          SizedBox(height: 20),
                           
                           // Dates Row
                           Row(
                             children: [
                               Expanded(
                                 child: Container(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: EdgeInsets.all(16),
                                   decoration: BoxDecoration(
                                     color: scaffoldBg,
                                     borderRadius: BorderRadius.circular(12),
@@ -217,7 +217,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                           fontSize: 12,
                                         ),
                                       ),
-                                      const SizedBox(height: 4),
+                                      SizedBox(height: 4),
                                       Text(
                                         s.september2026,
                                         style: GoogleFonts.inter(
@@ -230,10 +230,10 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 12),
+                              SizedBox(width: 12),
                               Expanded(
                                 child: Container(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: EdgeInsets.all(16),
                                   decoration: BoxDecoration(
                                     color: scaffoldBg,
                                     borderRadius: BorderRadius.circular(12),
@@ -248,7 +248,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                                           fontSize: 12,
                                         ),
                                       ),
-                                      const SizedBox(height: 4),
+                                      SizedBox(height: 4),
                                       Text(
                                         s.oct1_2026,
                                         style: GoogleFonts.inter(
@@ -263,14 +263,14 @@ class MembershipPaymentsScreen extends StatelessWidget {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16),
                           
                           // Info Row
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Icon(Icons.info_outline, color: primaryPurple, size: 16),
-                              const SizedBox(width: 8),
+                              Icon(Icons.info_outline, color: primaryPurple, size: 16),
+                              SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   s.duesSettledDirectly,
@@ -286,11 +286,11 @@ class MembershipPaymentsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16),
                     
                     // Info Card
                     Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: const Color(0xFFEEF2FF),
                         borderRadius: BorderRadius.circular(16),
@@ -299,14 +299,14 @@ class MembershipPaymentsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            padding: const EdgeInsets.all(6),
+                            padding: EdgeInsets.all(6),
                             decoration: const BoxDecoration(
                               color: Colors.white,
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.favorite, color: primaryPurple, size: 16),
+                            child: Icon(Icons.favorite, color: primaryPurple, size: 16),
                           ),
-                          const SizedBox(width: 12),
+                          SizedBox(width: 12),
                           Expanded(
                             child: Text(
                               s.monthlyFeesSupport,
@@ -320,7 +320,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: 24),
                     
                     // History Header
                     Row(
@@ -337,9 +337,9 @@ class MembershipPaymentsScreen extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        SizedBox(width: 8),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
                             color: const Color(0xFFE2E8F0),
                             borderRadius: BorderRadius.circular(999),
@@ -353,9 +353,9 @@ class MembershipPaymentsScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const Spacer(),
-                        const Icon(Icons.check, color: primaryPurple, size: 12),
-                        const SizedBox(width: 4),
+                        Spacer(),
+                        Icon(Icons.check, color: primaryPurple, size: 12),
+                        SizedBox(width: 4),
                         Flexible(
                           child: Text(
                             s.societyLedgerSync,
@@ -369,17 +369,17 @@ class MembershipPaymentsScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     
                     // History List
                     _buildHistoryItem(s.september2026, s.sep2_2026, isCurrent: true, s: s),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     _buildHistoryItem(s.august2026, s.aug3_2026, s: s),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     _buildHistoryItem(s.july2026, s.jul1_2026, s: s),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     _buildHistoryItem(s.june2026, s.jun5_2026, s: s),
-                    const SizedBox(height: 80), // Padding for bottom bar
+                    SizedBox(height: 80), // Padding for bottom bar
                   ],
                 ),
               ),
@@ -389,7 +389,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
       ),
       // Bottom Bar
       bottomSheet: Container(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white,
           boxShadow: [
@@ -414,7 +414,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   Flexible(
                     child: Text(
                       s.currentDuesUpToDate,
@@ -430,7 +430,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
               ),
             ),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: Colors.white,
                 border: Border.all(color: greenColor),
@@ -455,7 +455,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
     const Color greenColor = Color(0xFF059669);
     
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
@@ -477,9 +477,9 @@ class MembershipPaymentsScreen extends StatelessWidget {
               border: Border.all(color: const Color(0xFF34D399)),
               color: Colors.white,
             ),
-            child: const Icon(Icons.check, color: greenColor, size: 20),
+            child: Icon(Icons.check, color: greenColor, size: 20),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -498,9 +498,9 @@ class MembershipPaymentsScreen extends StatelessWidget {
                       ),
                     ),
                     if (isCurrent) ...[
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
                           color: const Color(0xFFD1FAE5),
                           borderRadius: BorderRadius.circular(999),
@@ -517,7 +517,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                     ],
                   ],
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 Row(
                   children: [
                     Flexible(
@@ -530,7 +530,7 @@ class MembershipPaymentsScreen extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.symmetric(horizontal: 6),
                       child: Text('•', style: TextStyle(color: Color(0xFF94A3B8))),
                     ),
@@ -560,8 +560,8 @@ class MembershipPaymentsScreen extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(width: 4),
-              const Icon(Icons.chevron_right, color: Color(0xFF94A3B8), size: 20),
+              SizedBox(width: 4),
+              Icon(Icons.chevron_right, color: Color(0xFF94A3B8), size: 20),
             ],
           ),
         ],

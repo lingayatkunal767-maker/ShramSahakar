@@ -1,3 +1,5 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'customer_home_screen.dart';
@@ -6,15 +8,23 @@ import 'customer_profile_screen.dart';
 import 'customer_payments_screen.dart';
 
 class CustomerMainScreen extends StatefulWidget {
-  const CustomerMainScreen({super.key});
+  final int initialIndex;
+  const CustomerMainScreen({super.key, this.initialIndex = 0});
 
   @override
   State<CustomerMainScreen> createState() => _CustomerMainScreenState();
 }
 
 class _CustomerMainScreenState extends State<CustomerMainScreen> {
-  int _currentIndex = 0;
+  CustomerStrings get c => languageProvider.customerStrings;
 
+  late int _currentIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentIndex = widget.initialIndex;
+  }
 
 
   @override
@@ -42,44 +52,38 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
                       onBack: () => setState(() => _currentIndex = 0),
                     )
                   : screens[_currentIndex],
-      floatingActionButton: _currentIndex == 1 || _currentIndex == 3 || _currentIndex == 4
-          ? null
-          : FloatingActionButton(
-              onPressed: () {
-                // Voice search / navigation mock
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Listening for voice commands...')),
-                );
-              },
-              backgroundColor: const Color(0xFF3812A6), // Premium purple
-              elevation: 4,
-              shape: const CircleBorder(),
-              child: const Icon(Icons.mic_rounded, color: Colors.white, size: 28),
-            ),
-      floatingActionButtonLocation: _currentIndex == 1 || _currentIndex == 3 || _currentIndex == 4
-          ? null
-          : FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: _currentIndex == 1 || _currentIndex == 3 || _currentIndex == 4
-          ? null
-          : BottomAppBar(
-              color: Colors.white,
-              elevation: 10,
-              shadowColor: Colors.black12,
-              shape: const CircularNotchedRectangle(),
-              notchMargin: 8.0,
-              child: SizedBox(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          // Voice search / navigation mock
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(c.listeningForVoiceCommands)),
+          );
+        },
+        backgroundColor: const Color(0xFF3812A6), // Premium purple
+        elevation: 4,
+        shape: const CircleBorder(),
+        child: const Icon(Icons.mic_rounded, color: Colors.white, size: 28),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: BottomAppBar(
+        color: Colors.white,
+        elevation: 10,
+        shadowColor: Colors.black12,
+        shape: const CircularNotchedRectangle(),
+        notchMargin: 8.0,
+        child: SizedBox(
                 height: 60,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     _buildNavItem(
                       icon: Icons.home_rounded,
-                      label: 'Home',
+                      label: c.home,
                       index: 0,
                     ),
                     _buildNavItem(
                       icon: Icons.calendar_month_outlined,
-                      label: 'Bookings',
+                      label: c.bookings,
                       index: 1,
                     ),
                     // Empty space for the FAB
@@ -88,8 +92,7 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         const SizedBox(height: 28),
-                        Text(
-                          'Voice',
+                        Text(languageProvider.customerStrings.voice,
                           style: GoogleFonts.inter(
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
@@ -100,12 +103,12 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
                     ),
                     _buildNavItem(
                       icon: Icons.account_balance_wallet_outlined,
-                      label: 'Payments',
+                      label: c.payments,
                       index: 3,
                     ),
                     _buildNavItem(
                       icon: Icons.person_outline_rounded,
-                      label: 'Profile',
+                      label: c.profile,
                       index: 4,
                     ),
                   ],

@@ -66,8 +66,6 @@ class _WorkerActiveServiceScreenState extends State<WorkerActiveServiceScreen> {
                     const SizedBox(height: 16),
                     _buildServiceEvidenceSection(),
                     const SizedBox(height: 16),
-                    _buildSmartWorkerAssistanceCard(),
-                    const SizedBox(height: 16),
                     _buildCustomerContactCard(),
                     const SizedBox(height: 32),
                     _buildActionFooter(),

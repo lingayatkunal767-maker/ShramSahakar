@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class CustomerPaymentsScreen extends StatefulWidget {
@@ -70,8 +72,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Payments',
+                      Text(languageProvider.customerStrings.payments,
                         style: GoogleFonts.inter(
                           fontSize: 24,
                           fontWeight: FontWeight.w800,
@@ -79,8 +80,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        'Manage your payments and invoices',
+                      Text(languageProvider.customerStrings.manageYourPaymentsAndInvoices,
                         style: GoogleFonts.inter(
                           fontSize: 13,
                           color: const Color(0xFF6B7280),
@@ -197,8 +197,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Total Spent',
+                  Text(languageProvider.customerStrings.totalSpent,
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       color: const Color(0xFF4B5563),
@@ -214,8 +213,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    'All time',
+                  Text(languageProvider.customerStrings.allTime,
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       color: const Color(0xFF6B7280),
@@ -243,8 +241,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'Recent Transactions',
+            Text(languageProvider.customerStrings.recentTransactions,
               style: GoogleFonts.inter(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -253,8 +250,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
             ),
             Row(
               children: [
-                Text(
-                  'View All',
+                Text(languageProvider.customerStrings.viewAll,
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -407,8 +403,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Payment History',
+                  Text(languageProvider.customerStrings.paymentHistory,
                     style: GoogleFonts.inter(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -416,8 +411,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Text(
-                    'All your transactions in one place',
+                  Text(languageProvider.customerStrings.allYourTransactionsInOnePlace,
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       color: const Color(0xFF6B7280),
@@ -552,8 +546,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'My Invoices',
+                  Text(languageProvider.customerStrings.myInvoices,
                     style: GoogleFonts.inter(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -561,8 +554,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Text(
-                    'Download and manage all your invoices',
+                  Text(languageProvider.customerStrings.downloadAndManageAllYourInvoices,
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       color: const Color(0xFF6B7280),
@@ -678,8 +670,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Saved Payment Methods',
+        Text(languageProvider.customerStrings.savedPaymentMethods,
           style: GoogleFonts.inter(
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -687,8 +678,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
           ),
         ),
         const SizedBox(height: 2),
-        Text(
-          'Manage your cards, UPI and wallets',
+        Text(languageProvider.customerStrings.manageYourCardsUpiAndWallets,
           style: GoogleFonts.inter(
             fontSize: 12,
             color: const Color(0xFF6B7280),
@@ -801,8 +791,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
         children: [
           const Icon(Icons.filter_alt_outlined, size: 16, color: Color(0xFF4B5563)),
           const SizedBox(width: 4),
-          Text(
-            'Filter',
+          Text(languageProvider.customerStrings.filter,
             style: GoogleFonts.inter(
               fontSize: 12,
               fontWeight: FontWeight.w500,

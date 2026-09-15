@@ -1,5 +1,10 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
+import 'package:speech_to_text/speech_recognition_result.dart';
+
 
 class ChatScreen extends StatefulWidget {
   final String workerName;
@@ -11,6 +16,8 @@ class ChatScreen extends StatefulWidget {
 }
 
 class _ChatScreenState extends State<ChatScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   final TextEditingController _messageController = TextEditingController();
   final List<Map<String, dynamic>> _messages = [
     {
@@ -25,6 +32,20 @@ class _ChatScreenState extends State<ChatScreen> {
     },
   ];
   bool _isRecording = false;
+  stt.SpeechToText _speechToText = stt.SpeechToText();
+  bool _speechEnabled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initSpeech();
+  }
+
+  void _initSpeech() async {
+    _speechEnabled = await _speechToText.initialize();
+    setState(() {});
+  }
+
 
   void _sendMessage() {
     final text = _messageController.text.trim();
@@ -40,25 +61,30 @@ class _ChatScreenState extends State<ChatScreen> {
     }
   }
 
-  void _toggleRecording() {
-    setState(() {
-      _isRecording = !_isRecording;
-    });
-    if (_isRecording) {
+    void _toggleRecording() async {
+    if (!_speechEnabled) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Recording voice message...')),
+        const SnackBar(content: Text('Speech recognition not available')),
+      );
+      return;
+    }
+
+    if (_speechToText.isNotListening) {
+      setState(() {
+        _isRecording = true;
+      });
+      await _speechToText.listen(
+        onResult: (SpeechRecognitionResult result) {
+          setState(() {
+            _messageController.text = result.recognizedWords;
+          });
+        },
       );
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Voice message sent!')),
-      );
       setState(() {
-        _messages.add({
-          'text': '🎤 Voice message (0:04)',
-          'isMe': true,
-          'time': TimeOfDay.now().format(context),
-        });
+        _isRecording = false;
       });
+      await _speechToText.stop();
     }
   }
 
@@ -99,8 +125,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     widget.workerName,
                     style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF111827)),
                   ),
-                  Text(
-                    'Online',
+                  Text(languageProvider.customerStrings.online,
                     style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF16A34A)),
                   ),
                 ],
@@ -113,7 +138,7 @@ class _ChatScreenState extends State<ChatScreen> {
             icon: const Icon(Icons.call_outlined, color: Color(0xFF4B2183)),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Calling...')),
+                SnackBar(content: Text(c.calling)),
               );
             },
           ),

@@ -1,8 +1,12 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 class InvoiceScreen extends StatelessWidget {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   const InvoiceScreen({super.key});
 
   @override
@@ -40,9 +44,9 @@ class InvoiceScreen extends StatelessWidget {
       scrolledUnderElevation: 0,
       centerTitle: true,
       leading: IconButton(icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)), onPressed: () => Navigator.pop(context)),
-      title: Text('Invoice', style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
+      title: Text(c.invoice, style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
       actions: [
-        IconButton(icon: const Icon(Icons.share_outlined, color: Color(0xFF4B2183)), onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sharing invoice...')))),
+        IconButton(icon: const Icon(Icons.share_outlined, color: Color(0xFF4B2183)), onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.sharingInvoice)))),
         const SizedBox(width: 4),
       ],
     );
@@ -105,7 +109,7 @@ class InvoiceScreen extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('CUSTOMER', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF9CA3AF), letterSpacing: 0.5)),
                   const SizedBox(height: 4),
-                  Text('Ramesh Patil (Customer)', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
+                  Text(c.rameshPatilCustomer, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
                   Text('Ahmednagar, MH', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
                 ]),
               ),
@@ -114,7 +118,7 @@ class InvoiceScreen extends StatelessWidget {
                   Text('WORKER', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF9CA3AF), letterSpacing: 0.5)),
                   const SizedBox(height: 4),
                   Text('Ramesh Patil', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827)), textAlign: TextAlign.end),
-                  Text('Plumber · Shivshakti Society', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280)), textAlign: TextAlign.end),
+                  Text(c.plumberAndSociety, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280)), textAlign: TextAlign.end),
                 ]),
               ),
             ],
@@ -124,10 +128,10 @@ class InvoiceScreen extends StatelessWidget {
           // Service
           Text('SERVICE DETAILS', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF9CA3AF), letterSpacing: 0.5)),
           const SizedBox(height: 12),
-          _invoiceDetailRow('Service:', 'Plumbing'),
-          _invoiceDetailRow('Problem:', 'Kitchen sink leaking'),
-          _invoiceDetailRow('Location:', 'Ahmednagar, Maharashtra'),
-          _invoiceDetailRow('Booking ID:', '#SRV-9082'),
+          _invoiceDetailRow(c.serviceLabel, 'Plumbing'),
+          _invoiceDetailRow(c.problemLabel, 'Kitchen sink leaking'),
+          _invoiceDetailRow(c.locationLabel, c.ahmednagarMaharashtra),
+          _invoiceDetailRow(c.bookingIdLabel, '#SRV-9082'),
           const Divider(height: 28, color: Color(0xFFE5E7EB)),
 
           // Charges
@@ -135,11 +139,11 @@ class InvoiceScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _chargeRow('Visiting / Inspection', '₹100', paid: true),
           const SizedBox(height: 8),
-          _chargeRow('Labour Charges', '₹300'),
+          _chargeRow(c.labourCharges, '₹300'),
           const SizedBox(height: 8),
-          _chargeRow('Material Charges', '₹250'),
+          _chargeRow(c.materialCharges, '₹250'),
           const SizedBox(height: 8),
-          _chargeRow('Additional Charges', '₹0'),
+          _chargeRow(c.additionalCharges, '₹0'),
           const Divider(height: 20, color: Color(0xFFE5E7EB)),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -156,7 +160,7 @@ class InvoiceScreen extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
               Text('Payment Breakdown', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
               const SizedBox(height: 4),
-              Text('Visiting (Paid earlier): ₹100  +  Service (Paid now): ₹550  =  ₹650', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF4B2183)), textAlign: TextAlign.center),
+              Text(c.visitingPlusServiceTotal, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF4B2183)), textAlign: TextAlign.center),
             ]),
           ),
         ],
@@ -205,7 +209,7 @@ class InvoiceScreen extends StatelessWidget {
         children: [
           Text('Rate Your Experience', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
           const SizedBox(height: 6),
-          Text('How was Ramesh Patil\'s service?', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
+          Text(c.howWasRameshPatilsService, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
           const SizedBox(height: 12),
           _RatingStars(),
         ],
@@ -219,7 +223,7 @@ class InvoiceScreen extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton.icon(
-            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Invoice downloaded!'))),
+            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.invoiceDownloaded))),
             icon: const Icon(Icons.download_outlined, size: 18),
             label: Text('Download Invoice', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600)),
             style: ElevatedButton.styleFrom(
@@ -260,11 +264,11 @@ class InvoiceScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _navItem(Icons.home_outlined, 'Home', false),
-            _navItem(Icons.calendar_today_outlined, 'Bookings', true),
+            _navItem(Icons.home_outlined, c.home, false),
+            _navItem(Icons.calendar_today_outlined, c.bookings, true),
             Container(padding: const EdgeInsets.all(14), decoration: const BoxDecoration(color: Color(0xFF4B2183), shape: BoxShape.circle), child: const Icon(Icons.assistant, color: Colors.white, size: 24)),
-            _navItem(Icons.location_on_outlined, 'Tracking', false),
-            _navItem(Icons.person_outline, 'Profile', false),
+            _navItem(Icons.location_on_outlined, c.tracking, false),
+            _navItem(Icons.person_outline, c.profile, false),
           ],
         ),
       ),
@@ -286,6 +290,8 @@ class _RatingStars extends StatefulWidget {
 }
 
 class _RatingStarsState extends State<_RatingStars> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   int _rating = 0;
 
   @override
@@ -311,7 +317,7 @@ class _RatingStarsState extends State<_RatingStars> {
           SizedBox(
             width: 180,
             child: ElevatedButton(
-              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Rating submitted: $_rating stars. Thank you!'))),
+              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.ratingSubmittedThankYou))),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF16A34A),
                 foregroundColor: Colors.white,

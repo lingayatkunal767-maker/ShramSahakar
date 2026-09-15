@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class CustomerPersonalInfoScreen extends StatefulWidget {
@@ -37,7 +39,7 @@ class _CustomerPersonalInfoScreenState extends State<CustomerPersonalInfoScreen>
     if (_formKey.currentState!.validate()) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Personal Information updated successfully.', style: GoogleFonts.inter()),
+          content: Text(languageProvider.customerStrings.personalInfoUpdatedSuccessfully, style: GoogleFonts.inter()),
           backgroundColor: const Color(0xFF16A34A),
           behavior: SnackBarBehavior.floating,
         ),
@@ -58,8 +60,7 @@ class _CustomerPersonalInfoScreenState extends State<CustomerPersonalInfoScreen>
           icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF111827), size: 20),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text(
-          'Personal Information',
+        title: Text(languageProvider.customerStrings.personalInformation,
           style: GoogleFonts.inter(
             color: const Color(0xFF111827),
             fontSize: 18,
@@ -149,8 +150,7 @@ class _CustomerPersonalInfoScreenState extends State<CustomerPersonalInfoScreen>
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: Text(
-                    'Save Changes',
+                  child: Text(languageProvider.customerStrings.saveChanges,
                     style: GoogleFonts.inter(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,

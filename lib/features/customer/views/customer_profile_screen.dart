@@ -1,3 +1,5 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -11,7 +13,7 @@ import 'customer_privacy_security_screen.dart';
 import 'customer_terms_conditions_screen.dart';
 import 'customer_about_services_screen.dart';
 import '../../auth/views/language_screen.dart';
-import '../../auth/views/login_screen.dart';
+import '../../auth/views/welcome_view.dart';
 
 class CustomerProfileScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -22,6 +24,8 @@ class CustomerProfileScreen extends StatefulWidget {
 }
 
 class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   bool _notificationsEnabled = true;
 
   @override
@@ -48,8 +52,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
               child: const Icon(Icons.share_outlined, color: Colors.white, size: 18),
             ),
             const SizedBox(width: 10),
-            Text(
-              'Profile',
+            Text(languageProvider.customerStrings.profile,
               style: GoogleFonts.inter(
                 color: const Color(0xFF3812A6),
                 fontSize: 22,
@@ -81,48 +84,48 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
             children: [
               _buildProfileHeader(context),
               const SizedBox(height: 24),
-              _buildSectionTitle('ACCOUNT & DETAILS'),
+              _buildSectionTitle(c.accountAndDetails),
               _buildMenuItem(
                 icon: Icons.person_outline_rounded,
                 iconColor: const Color(0xFF8B5CF6),
                 iconBg: const Color(0xFFEDE9FE),
-                title: 'Personal Information',
-                subtitle: 'Name, mobile number, email, location',
+                title: c.personalInformation,
+                subtitle: c.nameMobileNumberEmail,
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerPersonalInfoScreen())),
               ),
               _buildMenuItem(
                 icon: Icons.home_work_outlined,
                 iconColor: const Color(0xFF3B82F6),
                 iconBg: const Color(0xFFDBEAFE),
-                title: 'Saved Addresses',
-                subtitle: 'Home, Work, Other addresses',
-                badgeText: '2 Saved',
+                title: c.savedAddresses,
+                subtitle: c.homeWorkOtherAddresses,
+                badgeText: c.num2Saved,
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerSavedAddressesScreen())),
               ),
               _buildMenuItem(
                 icon: Icons.calendar_month_outlined,
                 iconColor: const Color(0xFF10B981),
                 iconBg: const Color(0xFFD1FAE5),
-                title: 'My Bookings',
-                subtitle: 'View upcoming, ongoing & booking history',
+                title: c.myBookings,
+                subtitle: c.viewUpcomingOngoingBooking,
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerMyBookingsScreen())),
               ),
               const SizedBox(height: 24),
-              _buildSectionTitle('FINANCIALS & PREFERENCES'),
+              _buildSectionTitle(c.financialsPreferences),
               _buildMenuItem(
                 icon: Icons.account_balance_wallet_outlined,
                 iconColor: const Color(0xFF6366F1),
                 iconBg: const Color(0xFFE0E7FF),
-                title: 'Payments & Transactions',
-                subtitle: 'Payment methods, visiting charges, UPI',
+                title: c.paymentsTransactions,
+                subtitle: c.paymentMethodsVisitingCharges,
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerPaymentsScreen())),
               ),
               _buildMenuItem(
                 icon: Icons.notifications_none_rounded,
                 iconColor: const Color(0xFF3B82F6),
                 iconBg: const Color(0xFFDBEAFE),
-                title: 'Notifications',
-                subtitle: 'Booking, payment and alerts',
+                title: c.notifications,
+                subtitle: c.bookingPaymentAndAlerts,
                 isToggle: true,
                 toggleValue: _notificationsEnabled,
                 onToggle: (value) => setState(() => _notificationsEnabled = value),
@@ -131,45 +134,45 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                 icon: Icons.translate_rounded,
                 iconColor: const Color(0xFF10B981),
                 iconBg: const Color(0xFFD1FAE5),
-                title: 'Language',
-                subtitle: 'हिन्दी • मराठी • Others',
-                badgeText: 'English',
+                title: c.language,
+                subtitle: c.languageSubtitle,
+                badgeText: c.english,
                 badgeBgColor: const Color(0xFFEDE9FE),
                 badgeTextColor: const Color(0xFF8B5CF6),
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LanguageScreen())),
               ),
               const SizedBox(height: 24),
-              _buildSectionTitle('SUPPORT & GOVERNANCE'),
+              _buildSectionTitle(c.supportGovernance),
               _buildMenuItem(
                 icon: Icons.support_agent_rounded,
                 iconColor: const Color(0xFF8B5CF6),
                 iconBg: const Color(0xFFEDE9FE),
-                title: 'Help & Support',
-                subtitle: 'FAQs, 24x7 helpline, report a problem',
+                title: c.helpSupport,
+                subtitle: c.faqs24x7HelplineReport,
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerHelpSupportScreen())),
               ),
               _buildMenuItem(
                 icon: Icons.security_rounded,
                 iconColor: const Color(0xFF3B82F6),
                 iconBg: const Color(0xFFDBEAFE),
-                title: 'Privacy & Security',
-                subtitle: 'Account security, biometric lock',
+                title: c.privacySecurity,
+                subtitle: c.accountSecurityBiometricLock,
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerPrivacySecurityScreen())),
               ),
               _buildMenuItem(
                 icon: Icons.gavel_rounded,
                 iconColor: const Color(0xFF6B7280),
                 iconBg: const Color(0xFFF3F4F6),
-                title: 'Terms & Conditions',
-                subtitle: 'Platform terms, cooperative bylaws',
+                title: c.termsConditions,
+                subtitle: c.platformTermsCooperativeBylaws,
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerTermsConditionsScreen())),
               ),
               _buildMenuItem(
                 icon: Icons.info_outline_rounded,
                 iconColor: const Color(0xFF8B5CF6),
                 iconBg: const Color(0xFFEDE9FE),
-                title: 'About Services',
-                subtitle: 'Cooperative Gig Services Platform v2.4',
+                title: c.aboutServices,
+                subtitle: c.cooperativeGigServicesPlatform,
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerAboutServicesScreen())),
               ),
               const SizedBox(height: 32),
@@ -179,7 +182,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                 onTap: () {
                   Navigator.pushAndRemoveUntil(
                     context,
-                    MaterialPageRoute(builder: (_) => const LoginScreen()),
+                    MaterialPageRoute(builder: (_) => const WelcomeView()),
                     (route) => false,
                   );
                 },
@@ -195,8 +198,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                     children: [
                       const Icon(Icons.logout_rounded, color: Color(0xFFDC2626), size: 20),
                       const SizedBox(width: 8),
-                      Text(
-                        'Log Out',
+                      Text(languageProvider.customerStrings.logOut,
                         style: GoogleFonts.inter(
                           color: const Color(0xFFDC2626),
                           fontSize: 15,
@@ -220,8 +222,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                     children: [
                       const Icon(Icons.delete_outline_rounded, color: Color(0xFF6B7280), size: 16),
                       const SizedBox(width: 6),
-                      Text(
-                        'Delete Citizen Account',
+                      Text(languageProvider.customerStrings.deleteCitizenAccount,
                         style: GoogleFonts.inter(
                           color: const Color(0xFF6B7280),
                           fontSize: 13,
@@ -244,8 +245,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                       children: [
                         const Icon(Icons.verified_user_outlined, color: Color(0xFF16A34A), size: 16),
                         const SizedBox(width: 6),
-                        Text(
-                          'Secure • Inclusive • Cooperative',
+                        Text(languageProvider.customerStrings.secureInclusiveCooperative,
                           style: GoogleFonts.inter(
                             color: const Color(0xFF374151),
                             fontSize: 12,
@@ -255,8 +255,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      'Thank you for using Services Cooperative Gig Platform.',
+                    Text(languageProvider.customerStrings.thankYouForUsingPlatform,
                       style: GoogleFonts.inter(
                         color: const Color(0xFF6B7280),
                         fontSize: 12,
@@ -330,14 +329,18 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Rajesh Patil',
-                            style: GoogleFonts.inter(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: const Color(0xFF111827),
+                          Expanded(
+                            child: Text(
+                              'Rajesh Patil',
+                              style: GoogleFonts.inter(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF111827),
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
+                          const SizedBox(width: 8),
                           GestureDetector(
                             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerPersonalInfoScreen())),
                             child: Container(
@@ -347,15 +350,18 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Row(
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
                                   const Icon(Icons.edit_rounded, color: Color(0xFF3812A6), size: 12),
                                   const SizedBox(width: 4),
-                                  Text(
-                                    'Edit',
-                                    style: GoogleFonts.inter(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                      color: const Color(0xFF3812A6),
+                                  Flexible(
+                                    child: Text(languageProvider.customerStrings.edit,
+                                      style: GoogleFonts.inter(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: const Color(0xFF3812A6),
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
                                 ],
@@ -383,8 +389,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                         children: [
                           const Icon(Icons.location_on_outlined, color: Color(0xFF16A34A), size: 14),
                           const SizedBox(width: 4),
-                          Text(
-                            'Ahmednagar, Maharashtra',
+                          Text(languageProvider.customerStrings.ahmednagarMaharashtra,
                             style: GoogleFonts.inter(
                               fontSize: 13,
                               color: const Color(0xFF4B5563),
@@ -422,8 +427,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Verified Citizen Member',
+                      Text(languageProvider.customerStrings.verifiedCitizenMember,
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -446,8 +450,7 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                     color: const Color(0xFF86EFAC),
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Text(
-                    'Tier 1',
+                  child: Text(languageProvider.customerStrings.tier1,
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,

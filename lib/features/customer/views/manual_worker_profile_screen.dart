@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'manual_booking_form_screen.dart';
@@ -29,20 +31,20 @@ class ManualWorkerProfileScreen extends StatelessWidget {
             const SizedBox(height: 20),
             _buildSocietyCard(),
             const SizedBox(height: 24),
-            _buildSectionTitle('ABOUT'),
+            _buildSectionTitle(languageProvider.customerStrings.aboutSectionTitle),
             const SizedBox(height: 8),
             Text(
-              'Experienced plumber specializing in household plumbing, tap repair, pipe fitting and leakage repair.',
+              languageProvider.customerStrings.experiencedPlumberSpecializingDesc,
               style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF4B5563), height: 1.5),
             ),
             const SizedBox(height: 24),
-            _buildSectionTitle('EXPERIENCE & SKILLS'),
+            _buildSectionTitle(languageProvider.customerStrings.experienceAndSkills),
             const SizedBox(height: 12),
             _buildExperienceRow(),
             const SizedBox(height: 12),
             _buildSkillsWrap(),
             const SizedBox(height: 24),
-            _buildSectionTitle('SERVICE & PRICING'),
+            _buildSectionTitle(languageProvider.customerStrings.serviceAndPricing),
             const SizedBox(height: 12),
             _buildPricingCard(),
             const SizedBox(height: 24),
@@ -145,7 +147,7 @@ class ManualWorkerProfileScreen extends StatelessWidget {
                   children: [
                     Text(worker['society'] as String, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
                     const SizedBox(height: 2),
-                    Text('Active Member • Ahmednagar,\nMaharashtra', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
+                    Text(languageProvider.customerStrings.activeMemberLocation, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
                   ],
                 ),
               ),
@@ -239,11 +241,11 @@ class ManualWorkerProfileScreen extends StatelessWidget {
       ),
       child: Column(
         children: [
-          _pricingRow('Basic Labour', 'from ₹300', isBold: true),
+          _pricingRow(languageProvider.customerStrings.basicLabour, languageProvider.customerStrings.from300, isBold: true),
           const Divider(height: 1, color: Color(0xFFE5E7EB)),
           _pricingRow('Visiting/Inspection', '₹100', isBold: true),
           const Divider(height: 1, color: Color(0xFFE5E7EB)),
-          _pricingRow('Material', 'at cost', isBold: false),
+          _pricingRow(languageProvider.customerStrings.material, languageProvider.customerStrings.atCost, isBold: false),
           Container(
             padding: const EdgeInsets.all(12),
             color: const Color(0xFFF9FAFB),
@@ -282,8 +284,8 @@ class ManualWorkerProfileScreen extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildSectionTitle('AVAILABILITY'),
-            Text('View Schedule >', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF2563EB))),
+            _buildSectionTitle(languageProvider.customerStrings.availabilitySectionTitle),
+            Text(languageProvider.customerStrings.viewSchedule, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF2563EB))),
           ],
         ),
         const SizedBox(height: 12),
@@ -303,7 +305,7 @@ class ManualWorkerProfileScreen extends StatelessWidget {
                 children: [
                   Text('Today Available', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF059669))),
                   const SizedBox(height: 2),
-                  Text('Requested Time: 6:00 PM', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
+                  Text(languageProvider.customerStrings.requestedTime6pm, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
                 ],
               ),
             ],
@@ -319,7 +321,7 @@ class ManualWorkerProfileScreen extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildSectionTitle('YOUR REQUEST SUMMARY'),
+            _buildSectionTitle(languageProvider.customerStrings.yourRequestSummary),
             Text('Edit Request', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF2563EB))),
           ],
         ),
@@ -354,17 +356,17 @@ class ManualWorkerProfileScreen extends StatelessWidget {
                   children: [
                     Text('Plumbing', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
                     const SizedBox(height: 4),
-                    Text('Kitchen sink is leaking.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
+                    Text(languageProvider.customerStrings.kitchenSinkIsLeaking, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
                     const SizedBox(height: 6),
                     Row(
                       children: [
                         const Icon(Icons.access_time, size: 12, color: Color(0xFF6B7280)),
                         const SizedBox(width: 4),
-                        Text('Today • 6:00 PM', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                        Text(languageProvider.customerStrings.today6pmBulleted, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
                         const SizedBox(width: 8),
                         const Icon(Icons.location_on_outlined, size: 12, color: Color(0xFF6B7280)),
                         const SizedBox(width: 4),
-                        Text('Ahmednagar', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                        Text(languageProvider.customerStrings.ahmednagar, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
                       ],
                     ),
                   ],
@@ -383,7 +385,7 @@ class ManualWorkerProfileScreen extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildSectionTitle('REVIEWS'),
+            _buildSectionTitle(languageProvider.customerStrings.reviews),
           ],
         ),
         const SizedBox(height: 8),
@@ -403,7 +405,7 @@ class ManualWorkerProfileScreen extends StatelessWidget {
                 ),
               ),
             ),
-            Text('View All Reviews->', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF2563EB))),
+            Text(languageProvider.customerStrings.viewAllReviews, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF2563EB))),
           ],
         ),
         const SizedBox(height: 12),
@@ -431,7 +433,7 @@ class ManualWorkerProfileScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Text('2 days ago', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                  Text(languageProvider.customerStrings.twoDaysAgo, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
                 ],
               ),
               const SizedBox(height: 8),

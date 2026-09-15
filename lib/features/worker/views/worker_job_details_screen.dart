@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/worker_strings.dart';
+import 'worker_job_success_screen.dart';
 
 class WorkerJobDetailsScreen extends StatelessWidget {
   const WorkerJobDetailsScreen({super.key});
@@ -11,21 +12,9 @@ class WorkerJobDetailsScreen extends StatelessWidget {
   static const Color greenText = Color(0xFF006A61);
 
   void _markAsCompleted(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(languageProvider.strings.jobCompleted, style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
-        content: Text(languageProvider.strings.youHaveSuccessfully, style: GoogleFonts.inter()),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(ctx);
-              Navigator.pop(context);
-            },
-            child: Text(languageProvider.strings.done, style: GoogleFonts.inter(color: primaryPurple, fontWeight: FontWeight.w700)),
-          ),
-        ],
-      ),
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const WorkerJobSuccessScreen()),
     );
   }
 

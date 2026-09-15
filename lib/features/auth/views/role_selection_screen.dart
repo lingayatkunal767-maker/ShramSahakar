@@ -8,8 +8,8 @@ class RoleSelectionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color purpleColor = Color(0xFF5B42DF);
-    const Color greenColor = Color(0xFF0F8C58);
+    const Color primaryPurple = Color(0xFF5B42DF);
+    const Color primaryGreen = Color(0xFF0F8C58);
     const Color bgWhite = Color(0xFFFAFAFC);
     
     return Scaffold(
@@ -23,7 +23,7 @@ class RoleSelectionScreen extends StatelessWidget {
             // Header Logo section
             Image.asset(
               'assets/images/shramsahakar_logo_new.png',
-              height: 160, // Increased height to accommodate the text in the image
+              height: 130, // Optimized height
               fit: BoxFit.contain,
               errorBuilder: (context, error, stackTrace) {
                 return const Text(
@@ -34,7 +34,7 @@ class RoleSelectionScreen extends StatelessWidget {
               },
             ),
             
-            const Spacer(flex: 2),
+            const Spacer(flex: 1),
             
             // Welcome Text
             Stack(
@@ -46,7 +46,7 @@ class RoleSelectionScreen extends StatelessWidget {
                   top: -10,
                   child: Transform.rotate(
                     angle: -0.5,
-                    child: Container(width: 12, height: 4, decoration: BoxDecoration(color: purpleColor.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2))),
+                    child: Container(width: 12, height: 4, decoration: BoxDecoration(color: primaryPurple.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2))),
                   ),
                 ),
                 Positioned(
@@ -54,7 +54,7 @@ class RoleSelectionScreen extends StatelessWidget {
                   top: -15,
                   child: Transform.rotate(
                     angle: 0.5,
-                    child: Container(width: 12, height: 4, decoration: BoxDecoration(color: purpleColor.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2))),
+                    child: Container(width: 12, height: 4, decoration: BoxDecoration(color: primaryPurple.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2))),
                   ),
                 ),
                 Text(
@@ -63,11 +63,12 @@ class RoleSelectionScreen extends StatelessWidget {
                     fontSize: 28,
                     fontWeight: FontWeight.w800,
                     color: const Color(0xFF0F172A),
+                    letterSpacing: -0.5,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(
               'Choose your role to get started',
               style: GoogleFonts.inter(
@@ -80,45 +81,34 @@ class RoleSelectionScreen extends StatelessWidget {
             const Spacer(flex: 2),
             
             // Cards Section
-            Expanded(
-              flex: 22,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
-                  children: [
-                    // Customer Card
-                    Expanded(
-                      child: _buildRoleCard(
-                        context,
-                        title: 'Customer',
-                        description: 'Book services, manage your\nneeds easily',
-                        imagePath: 'assets/images/onboarding_customer.jpg',
-                        iconBg: const Color(0xFFEEECFC),
-                        iconColor: purpleColor,
-                        titleIcon: Icons.person,
-                        primaryColor: purpleColor,
-                        role: 'customer',
-                      ),
-                    ),
-                    
-                    const SizedBox(height: 16),
-                    
-                    // Worker Card
-                    Expanded(
-                      child: _buildRoleCard(
-                        context,
-                        title: 'Worker',
-                        description: 'Find jobs, grow your skills,\nearn better',
-                        imagePath: 'assets/images/onboarding_worker.jpg',
-                        iconBg: const Color(0xFFE8F6ED),
-                        iconColor: greenColor,
-                        titleIcon: Icons.work,
-                        primaryColor: greenColor,
-                        role: 'worker',
-                      ),
-                    ),
-                  ],
-                ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Column(
+                children: [
+                  // Customer Card
+                  _buildPremiumRoleCard(
+                    context,
+                    title: 'Customer',
+                    description: 'Book services and manage your needs easily',
+                    icon: Icons.person_rounded,
+                    primaryColor: primaryPurple,
+                    lightColor: const Color(0xFFEEECFC),
+                    role: 'customer',
+                  ),
+                  
+                  const SizedBox(height: 20),
+                  
+                  // Worker Card
+                  _buildPremiumRoleCard(
+                    context,
+                    title: 'Worker',
+                    description: 'Find jobs, grow your skills, and earn better',
+                    icon: Icons.home_repair_service_rounded,
+                    primaryColor: primaryGreen,
+                    lightColor: const Color(0xFFE8F6ED),
+                    role: 'worker',
+                  ),
+                ],
               ),
             ),
             
@@ -126,27 +116,36 @@ class RoleSelectionScreen extends StatelessWidget {
             
             // Bottom Badges Section
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF4F6F9),
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: const Color(0xFFF1F5F9)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.02),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    )
+                  ],
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    _buildFooterBadge(Icons.verified, 'Trusted\nPlatform', purpleColor),
-                    Container(width: 1, height: 30, color: const Color(0xFFE2E8F0)),
-                    _buildFooterBadge(Icons.lock, 'Secure &\nSafe', purpleColor),
-                    Container(width: 1, height: 30, color: const Color(0xFFE2E8F0)),
-                    _buildFooterBadge(Icons.people, 'Community\nDriven', purpleColor),
+                    Expanded(child: _buildFooterBadge(Icons.verified_rounded, 'Trusted\nPlatform', primaryPurple)),
+                    Container(width: 1, height: 28, color: const Color(0xFFE2E8F0)),
+                    Expanded(child: _buildFooterBadge(Icons.lock_rounded, 'Secure &\nSafe', primaryPurple)),
+                    Container(width: 1, height: 28, color: const Color(0xFFE2E8F0)),
+                    Expanded(child: _buildFooterBadge(Icons.groups_rounded, 'Community\nDriven', primaryPurple)),
                   ],
                 ),
               ),
             ),
             
-            const Spacer(flex: 1),
+            const Spacer(flex: 2),
             
             // Bottom Wave
             SizedBox(
@@ -162,185 +161,129 @@ class RoleSelectionScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRoleCard(
+  Widget _buildPremiumRoleCard(
     BuildContext context, {
     required String title,
     required String description,
-    required String imagePath,
-    required Color iconBg,
-    required Color iconColor,
-    required IconData titleIcon,
+    required IconData icon,
     required Color primaryColor,
+    required Color lightColor,
     required String role,
   }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
-        boxShadow: [
-          BoxShadow(
-            color: primaryColor.withValues(alpha: 0.08),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          // Left Side Image
-          Expanded(
-            flex: 4,
-            child: ClipRRect(
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(16),
-                bottomLeft: Radius.circular(16),
-              ),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.asset(
-                    imagePath,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        color: const Color(0xFFF8FAFC),
-                        child: Icon(Icons.image_outlined, size: 40, color: iconColor.withValues(alpha: 0.3)),
-                      );
-                    },
-                  ),
-                ],
-              ),
+    return GestureDetector(
+      onTap: () {
+        if (role == 'worker') {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const WorkerMembershipVerificationScreen(),
             ),
-          ),
-          
-          // Right Side Content
-          Expanded(
-            flex: 5,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // Icon + Title
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: iconBg,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Icon(titleIcon, color: iconColor, size: 22),
-                      ),
-                      const SizedBox(width: 10),
-                      Flexible(
-                        child: Text(
-                          title,
-                          style: GoogleFonts.inter(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                            color: const Color(0xFF0F172A),
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
-                  ),
-                  
-                  const SizedBox(height: 8),
-                  
-                  // Description
-                  Expanded(
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        description,
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          color: const Color(0xFF64748B),
-                          height: 1.3,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+          );
+        } else {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => SignupScreen(selectedRole: role),
+            ),
+          );
+        }
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: lightColor.withValues(alpha: 0.5), width: 2),
+          boxShadow: [
+            BoxShadow(
+              color: primaryColor.withValues(alpha: 0.08),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Row(
+            children: [
+              // Icon Container
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: lightColor,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, color: primaryColor, size: 32),
+              ),
+              const SizedBox(width: 20),
+              
+              // Text Content
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      title,
+                      style: GoogleFonts.inter(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xFF0F172A),
+                        letterSpacing: -0.3,
                       ),
                     ),
-                  ),
-                  
-                  // Button
-                  SizedBox(
-                    width: double.infinity,
-                    height: 48, // Increased height for a large, easily clickable button
-                    child: ElevatedButton(
-                      onPressed: () {
-                        if (role == 'worker') {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const WorkerMembershipVerificationScreen(),
-                            ),
-                          );
-                        } else {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => SignupScreen(selectedRole: role),
-                            ),
-                          );
-                        }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primaryColor,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(24), // Pill shape matching image
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                      ),
-                      child: Center(
-                        child: Text(
-                          'Continue as $title',
-                          style: GoogleFonts.inter(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                        ),
+                    const SizedBox(height: 4),
+                    Text(
+                      description,
+                      style: GoogleFonts.inter(
+                        fontSize: 13,
+                        color: const Color(0xFF64748B),
+                        height: 1.4,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-
+              
+              const SizedBox(width: 12),
+              
+              // Arrow Indicator
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: primaryColor,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: primaryColor.withValues(alpha: 0.3),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 20),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 
   Widget _buildFooterBadge(IconData icon, String text, Color color) {
-    return Row(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Container(
-          padding: const EdgeInsets.all(6),
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.1),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(icon, color: color, size: 14),
-        ),
-        const SizedBox(width: 6),
+        Icon(icon, color: color.withValues(alpha: 0.8), size: 20),
+        const SizedBox(height: 6),
         Text(
           text,
+          textAlign: TextAlign.center,
           style: GoogleFonts.inter(
             fontSize: 10,
             fontWeight: FontWeight.w600,
-            color: const Color(0xFF334155),
+            color: const Color(0xFF475569),
             height: 1.2,
           ),
         ),

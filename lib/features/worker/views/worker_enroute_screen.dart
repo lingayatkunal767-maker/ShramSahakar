@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'worker_arrived_screen.dart'; // Just keeping the import in case we navigate
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/worker_strings.dart';
+import '../../customer/views/chat_screen.dart';
 
 class WorkerEnrouteScreen extends StatelessWidget {
   const WorkerEnrouteScreen({super.key});
@@ -54,15 +55,17 @@ class WorkerEnrouteScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     _buildServiceDetailsCard(),
                     const SizedBox(height: 16),
-                    _buildActionButtons(),
+                    _buildActionButtons(context),
+                    const SizedBox(height: 16),
                     const SizedBox(height: 16),
                     _buildTimelineCard(),
+                    const SizedBox(height: 16),
+                    _buildBottomDock(context),
                     const SizedBox(height: 32),
                   ],
                 ),
               ),
             ),
-            _buildBottomDock(context),
           ],
         ),
       ),
@@ -776,19 +779,28 @@ class WorkerEnrouteScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildActionButtons() {
+  Widget _buildActionButtons(BuildContext context) {
     return Column(
       children: [
         Row(
           children: [
             Expanded(
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF3F4F6),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Column(
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ChatScreen(workerName: languageProvider.strings.amitSharma),
+                    ),
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF3F4F6),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
                   children: [
                     Container(
                       width: 40,
@@ -821,8 +833,9 @@ class WorkerEnrouteScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
-            Expanded(
+          ),
+          const SizedBox(width: 12),
+          Expanded(
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 decoration: BoxDecoration(
@@ -1045,21 +1058,9 @@ class WorkerEnrouteScreen extends StatelessWidget {
   }
 
   Widget _buildBottomDock(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, -5),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
           SizedBox(
             width: double.infinity,
             height: 48,
@@ -1106,7 +1107,6 @@ class WorkerEnrouteScreen extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
         ],
-      ),
     );
   }
 }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'confirm_visit_screen.dart';
@@ -53,8 +55,7 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
         onPressed: () => Navigator.pop(context),
       ),
       titleSpacing: 0,
-      title: Text(
-        'Request Sent',
+      title: Text(languageProvider.customerStrings.requestSent,
         style: GoogleFonts.inter(
           fontSize: 18,
           fontWeight: FontWeight.w700,
@@ -92,8 +93,7 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        Text(
-          'Request Sent Successfully!',
+        Text(languageProvider.customerStrings.requestSentSuccessfully,
           style: GoogleFonts.inter(fontSize: 20, fontWeight: FontWeight.w700, color: const Color(0xFF111827)),
         ),
         const SizedBox(height: 8),
@@ -155,7 +155,7 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
                     color: const Color(0xFFDBEAFE),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Text('Waiting for worker response', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF1E3A8A))),
+                  child: Text(languageProvider.customerStrings.waitingForWorkerResponse, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF1E3A8A))),
                 ),
               ],
             ),
@@ -247,7 +247,7 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('YOUR REQUEST SUMMARY', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF374151))),
+          Text(languageProvider.customerStrings.yourRequestSummaryCaps, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF374151))),
           const SizedBox(height: 16),
           _buildSummaryRow('Service', 'Plumbing', isBold: true),
           const SizedBox(height: 16),
@@ -256,7 +256,7 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
             children: [
               SizedBox(
                 width: 80,
-                child: Text('Problem', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
+                child: Text(languageProvider.customerStrings.problem, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
               ),
               Expanded(
                 child: Text(
@@ -322,7 +322,7 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Visiting / Inspection Charge', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
+              Text(languageProvider.customerStrings.visitingInspectionCharge, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
               Text('₹100', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
             ],
           ),
@@ -337,7 +337,7 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
                   color: const Color(0xFFF3F4F6),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text('Not Paid Yet', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF4B5563))),
+                child: Text(languageProvider.customerStrings.notPaidYet, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF4B5563))),
               ),
             ],
           ),
@@ -363,7 +363,7 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(
-            child: Text('Notify me when the worker responds', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
+            child: Text(languageProvider.customerStrings.notifyMeWhenWorkerResponds, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
           ),
           Switch(
             value: _notifyMe,
@@ -405,7 +405,7 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
-            child: Text('Cancel Request', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600)),
+            child: Text(languageProvider.customerStrings.cancelRequest, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600)),
           ),
         ),
         const SizedBox(height: 32),
@@ -417,8 +417,7 @@ class _RequestSentScreenState extends State<RequestSentScreen> {
             );
           },
           icon: const Icon(Icons.check_circle_outline, size: 16, color: Color(0xFF16A34A)),
-          label: Text(
-            'Simulate Worker Accepted ->',
+          label: Text(languageProvider.customerStrings.simulateWorkerAccepted,
             style: GoogleFonts.inter(
               fontSize: 14,
               color: const Color(0xFF16A34A),

@@ -252,6 +252,7 @@ class WorkerStrings {
 
   // ─── Transaction Details ────────────────────────────────────────────────────
   String get transactionDetails=> _t('Transaction Details','लेनदेन विवरण','व्यवहार तपशील');
+
   String get serviceDetails    => _t('Service Details', 'सेवा विवरण',    'सेवा तपशील');
   String get earningsBreakdown => _t('Earnings Breakdown','कमाई विवरण',   'कमाई तपशील');
   String get visitingInspectionCharges=> _t('Visiting / Inspection Charges','भ्रमण / निरीक्षण शुल्क','भेट / तपासणी शुल्क');
@@ -1144,6 +1145,31 @@ class WorkerStrings {
   String get updateProfile => _t('Update Profile', 'प्रोफ़ाइल अपडेट करें', 'प्रोफाइल अपडेट करा');
   
   String autoDeclineSec(int sec) => _t('$sec sec', '$sec सेकंड', '$sec सेकंद');
+  String durationWeeks(String weeks) => _t('Duration: $weeks weeks', 'अवधि: $weeks सप्ताह', 'कालावधी: $weeks आठवडे');
+  String durationWeek(String weeks) => _t('Duration: $weeks week', 'अवधि: $weeks सप्ताह', 'कालावधी: $weeks आठवडा');
+  String hourlyRateBoost(String boost) => _t('+$boost hourly rate', '+$boost प्रति घंटे की दर', '+$boost प्रति तास दर');
+  String get greenEnergyTitle => _t('Green Energy Systems', 'हरित ऊर्जा प्रणाली', 'हरित ऊर्जा प्रणाली');
+  String get greenEnergyDesc => _t('Solar installation and maintenance', 'सौर स्थापना और रखरखाव', 'सौर स्थापना आणि देखभाल');
+  String get premiumGuildAccess => _t('Premium Guild Access', 'प्रीमियम गिल्ड एक्सेस', 'प्रीमियम गिल्ड प्रवेश');
+  String get advancedElectricalTitle => _t('Advanced Electrical', 'उन्नत विद्युत', 'प्रगत विद्युत');
+  String get advancedElectricalDesc => _t('Commercial wiring and safety', 'वाणिज्यिक वायरिंग और सुरक्षा', 'व्यावसायिक वायरिंग आणि सुरक्षा');
+  String get enroll => _t('Enroll', 'नामांकन करें', 'नोंदणी करा');
+  String get uploadCertificate => _t('Upload Certificate', 'प्रमाणपत्र अपलोड करें', 'प्रमाणपत्र अपलोड करा');
+  String issueDate(String date) => _t('Issue Date: $date', 'जारी करने की तिथि: $date', 'जारी केल्याची तारीख: $date');
+  String get addNewCertificate => _t('Add New Certificate', 'नया प्रमाणपत्र जोड़ें', 'नवीन प्रमाणपत्र जोडा');
+  String get advancedPlumbing => _t('Advanced Plumbing', 'उन्नत प्लंबिंग', 'प्रगत प्लंबिंग');
+  String instructorNextClass(String inst, String date) => _t('Instructor: $inst • Next class: $date', 'प्रशिक्षक: $inst • अगली कक्षा: $date', 'प्रशिक्षक: $inst • पुढचा वर्ग: $date');
+  String get customerService101 => _t('Customer Service 101', 'ग्राहक सेवा 101', 'ग्राहक सेवा 101');
+  String sessionsCompleted(int completed, int total) => _t('$completed/$total Sessions Completed', '$completed/$total सत्र पूरे हुए', '$completed/$total सत्र पूर्ण झाले');
+  String get myCertifications => _t('My Certifications', 'मेरे प्रमाणपत्र', 'माझी प्रमाणपत्रे');
+  String get ongoingWorkshops => _t('Ongoing Workshops', 'चल रही कार्यशालाएँ', 'सुरू असलेल्या कार्यशाळा');
+  String get recommendedTraining => _t('Recommended Training', 'अनुशंसित प्रशिक्षण', 'शिफारस केलेले प्रशिक्षण');
+  String get safetyStandards2026 => _t('Safety Standards 2026', 'सुरक्षा मानक 2026', 'सुरक्षा मानके 2026');
+  String get selectFile => _t('Select File', 'फ़ाइल चुनें', 'फाइल निवडा');
+  String get trainingCertificationsTitle => _t('Training & Certifications', 'प्रशिक्षण और प्रमाणपत्र', 'प्रशिक्षण आणि प्रमाणपत्रे');
+  String get smartHomeDevicesTitle => _t('Smart Home Devices', 'स्मार्ट होम उपकरण', 'स्मार्ट होम डिव्हाइसेस');
+  String get smartHomeDevicesDesc => _t('Installation and troubleshooting', 'स्थापना और समस्या निवारण', 'स्थापना आणि समस्यानिवारण');
+  String get progress100toint => _t('100% Progress', '100% प्रगति', '100% प्रगती');
 
   /// Helper: returns [en], [hi] or [mr] based on current lang
   String _t(String en, String hi, String mr) {

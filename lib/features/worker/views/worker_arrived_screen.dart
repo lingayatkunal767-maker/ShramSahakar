@@ -4,6 +4,7 @@ import 'worker_in_progress_screen.dart'; // Ensure it compiles
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/worker_strings.dart';
 
+import '../../customer/views/chat_screen.dart';
 class WorkerArrivedScreen extends StatefulWidget {
   const WorkerArrivedScreen({super.key});
 
@@ -76,17 +77,15 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                     const SizedBox(height: 16),
                     _buildTimelineCard(),
                     const SizedBox(height: 16),
-                    _buildInspectionChecklist(),
                     const SizedBox(height: 16),
                     _buildJobEvidenceCard(),
                     const SizedBox(height: 16),
-                    _buildSmartAssistanceCard(),
+                    _buildBottomDock(context),
                     const SizedBox(height: 32),
                   ],
                 ),
               ),
             ),
-            _buildBottomDock(context),
           ],
         ),
       ),
@@ -373,14 +372,24 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
                     child: const Icon(Icons.phone, size: 18, color: Color(0xFF191C1E)),
                   ),
                   const SizedBox(width: 8),
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFF3F4F6),
-                      shape: BoxShape.circle,
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ChatScreen(workerName: 'Amit Sharma'),
+                        ),
+                      );
+                    },
+                    child: Container(
+                      width: 36,
+                      height: 36,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFF3F4F6),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.message, size: 18, color: Color(0xFF191C1E)),
                     ),
-                    child: const Icon(Icons.message, size: 18, color: Color(0xFF191C1E)),
                   ),
                 ],
               ),
@@ -1064,30 +1073,16 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
   }
 
   Widget _buildBottomDock(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, -5),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
+    return SizedBox(
           width: double.infinity,
           height: 48,
           child: ElevatedButton(
-            onPressed: _completedTasks == 4 ? () {
+            onPressed: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const WorkerInProgressScreen()),
               );
-            } : null,
+            },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF500088),
               disabledBackgroundColor: const Color(0xFFE5E7EB),
@@ -1101,12 +1096,10 @@ class _WorkerArrivedScreenState extends State<WorkerArrivedScreen> {
               style: _appText(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color: _completedTasks == 4 ? Colors.white : const Color(0xFF9CA3AF),
+                color: Colors.white,
               ),
             ),
           ),
-        ),
-      ),
     );
   }
 }

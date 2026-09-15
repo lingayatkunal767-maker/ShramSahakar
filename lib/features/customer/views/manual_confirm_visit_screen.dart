@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'booking_tracking_screen.dart';
 
@@ -21,6 +23,8 @@ class ManualConfirmVisitScreen extends StatefulWidget {
 }
 
 class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   String _selectedPayment = 'UPI';
 
   @override
@@ -81,7 +85,7 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            'Worker Accepted Your\nRequest!',
+            c.workerAcceptedYourRequestMultiline,
             textAlign: TextAlign.center,
             style: GoogleFonts.inter(fontSize: 20, fontWeight: FontWeight.w800, color: const Color(0xFF111827), height: 1.2),
           ),
@@ -101,7 +105,7 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
     final initials = widget.worker['initials'] as String? ?? (widget.worker['name'] as String? ?? 'W').substring(0, 1);
     final subtitle = widget.worker['category'] as String?
         ?? widget.worker['distance'] as String?
-        ?? 'Professional Worker';
+        ?? c.professionalWorker;
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -153,7 +157,7 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
                     const SizedBox(width: 8),
                     const Icon(Icons.location_on_outlined, size: 12, color: Color(0xFF6B7280)),
                     const SizedBox(width: 4),
-                    Text(widget.worker['distance'] as String? ?? 'Nearby', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                    Text(widget.worker['distance'] as String? ?? c.nearby, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
                   ],
                 ),
               ],
@@ -193,7 +197,7 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.worker['category'] as String? ?? 'Service', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF8B5CF6))),
+                Text(widget.worker['category'] as String? ?? c.service, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: const Color(0xFF8B5CF6))),
                 const SizedBox(height: 2),
                 Text('Kitchen sink is leaking', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
                 const SizedBox(height: 6),
@@ -209,7 +213,7 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
                   children: [
                     const Icon(Icons.location_on_outlined, size: 12, color: Color(0xFF6B7280)),
                     const SizedBox(width: 4),
-                    Text('Ahmednagar, Maharashtra', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                    Text(c.ahmednagarMaharashtra, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
                   ],
                 ),
               ],
@@ -257,10 +261,10 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Why am I paying ₹100?', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF6D28D9))),
+                Text(c.whyAmIPaying100, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF6D28D9))),
                 const SizedBox(height: 4),
                 Text(
-                  'The ₹100 is only for the worker\'s visit and inspection. It is NOT the final service cost. After inspection, the worker will provide a separate estimate for labour and materials.',
+                  c.visitingChargeExplanation,
                   style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4C1D95), height: 1.4),
                 ),
               ],
@@ -322,7 +326,7 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
         ),
         const SizedBox(height: 12),
         _buildPaymentOption(
-          id: 'Card',
+          id: c.card,
           title: 'Credit / Debit Card',
           icon: Icons.credit_card,
         ),
@@ -351,7 +355,7 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
             const SizedBox(width: 12),
             Text(title, style: GoogleFonts.inter(fontSize: 14, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500, color: const Color(0xFF111827))),
             const Spacer(),
-            if (id == 'Card')
+            if (id == c.card)
               const Icon(Icons.payment, color: Color(0xFF4B5563), size: 24)
             else if (id == 'UPI')
               Container(
@@ -383,7 +387,7 @@ class _ManualConfirmVisitScreenState extends State<ManualConfirmVisitScreen> {
           elevation: 0,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
-        child: Text('Pay ₹100', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600)),
+        child: Text(c.pay100, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600)),
       ),
     );
   }

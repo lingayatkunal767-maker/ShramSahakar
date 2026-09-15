@@ -131,8 +131,7 @@ class MembershipScreen extends StatelessWidget {
                             ),
                             const SizedBox(width: 8),
                             Flexible(
-                              child: Text(
-                                'ACTIVE MEMBER',
+                              child: Text(languageProvider.customerStrings.activeMember,
                                 style: GoogleFonts.inter(
                                   color: greenColor,
                                   fontSize: 14,

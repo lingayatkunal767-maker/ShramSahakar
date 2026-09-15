@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'booking_tracking_screen.dart';
 
@@ -56,8 +58,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'My Bookings',
+                      Text(languageProvider.customerStrings.myBookings,
                         style: GoogleFonts.inter(
                           fontSize: 24,
                           fontWeight: FontWeight.w800,
@@ -65,8 +66,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        'View and manage all your bookings',
+                      Text(languageProvider.customerStrings.viewAndManageAllYourBookings,
                         style: GoogleFonts.inter(
                           fontSize: 13,
                           color: const Color(0xFF6B7280),
@@ -129,8 +129,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(
-                  child: Text(
-                    'Upcoming',
+                  child: Text(languageProvider.customerStrings.upcoming,
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: _isUpcoming ? FontWeight.w700 : FontWeight.w500,
@@ -151,8 +150,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(
-                  child: Text(
-                    'History',
+                  child: Text(languageProvider.customerStrings.history,
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: !_isUpcoming ? FontWeight.w700 : FontWeight.w500,
@@ -184,8 +182,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
           ),
           Row(
             children: [
-              Text(
-                'View All',
+              Text(languageProvider.customerStrings.viewAll,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -203,7 +200,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
   Widget _buildUpcomingSection() {
     return Column(
       children: [
-        _buildSectionHeader('Upcoming Bookings'),
+        _buildSectionHeader(languageProvider.customerStrings.upcomingBookings),
         _buildBookingCard(
           isUpcoming: true,
           serviceName: 'Plumbing Service',
@@ -214,7 +211,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
           date: '28 May 2025, 10:00 AM',
           location: 'Green Park Society, Pune',
           progressStep: 1, // 0 = none, 1 = confirmed, 2 = on way, 3 = progress, 4 = complete
-          primaryActionText: 'Track Live',
+          primaryActionText: languageProvider.customerStrings.trackLive,
         ),
         const SizedBox(height: 16),
         _buildBookingCard(
@@ -227,7 +224,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
           date: '29 May 2025, 02:00 PM',
           location: 'Shanti Nagar, Pune',
           progressStep: 1,
-          primaryActionText: 'Track Live',
+          primaryActionText: languageProvider.customerStrings.trackLive,
         ),
       ],
     );
@@ -236,7 +233,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
   Widget _buildHistorySection() {
     return Column(
       children: [
-        _buildSectionHeader('Booking History'),
+        _buildSectionHeader(languageProvider.customerStrings.bookingHistory),
         _buildBookingCard(
           isUpcoming: false,
           serviceName: 'Carpentry Service',
@@ -247,7 +244,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
           date: '25 May 2025, 11:00 AM',
           location: 'Silver Oak Apartments, Pune',
           rating: 4.8,
-          primaryActionText: 'Book Again',
+          primaryActionText: languageProvider.customerStrings.bookAgain,
         ),
         const SizedBox(height: 16),
         _buildBookingCard(
@@ -260,7 +257,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
           date: '22 May 2025, 09:30 AM',
           location: 'Pune', // Mocking short location
           rating: 4.6,
-          primaryActionText: 'Book Again',
+          primaryActionText: languageProvider.customerStrings.bookAgain,
         ),
       ],
     );
@@ -416,13 +413,13 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
   Widget _buildProgressTracker(int step) {
     return Row(
       children: [
-        _buildProgressStep(Icons.check, 'Confirmed', step >= 1),
+        _buildProgressStep(Icons.check, languageProvider.customerStrings.statusNameOf('confirmed'), step >= 1),
         Expanded(child: _buildProgressDivider(step >= 2)),
-        _buildProgressStep(Icons.local_shipping_outlined, 'On the Way', step >= 2),
+        _buildProgressStep(Icons.local_shipping_outlined, languageProvider.customerStrings.onTheWay, step >= 2),
         Expanded(child: _buildProgressDivider(step >= 3)),
-        _buildProgressStep(Icons.build_outlined, 'In Progress', step >= 3),
+        _buildProgressStep(Icons.build_outlined, languageProvider.customerStrings.inProgress, step >= 3),
         Expanded(child: _buildProgressDivider(step >= 4)),
-        _buildProgressStep(Icons.check_circle_outline, 'Completed', step >= 4),
+        _buildProgressStep(Icons.check_circle_outline, languageProvider.customerStrings.statusNameOf('completed'), step >= 4),
       ],
     );
   }
@@ -498,7 +495,7 @@ class _CustomerMyBookingsScreenState extends State<CustomerMyBookingsScreen> {
           flex: 3,
           child: ElevatedButton(
             onPressed: () {
-              if (primaryActionText == 'Track Live') {
+              if (primaryActionText == languageProvider.customerStrings.trackLive) {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const BookingTrackingScreen()),

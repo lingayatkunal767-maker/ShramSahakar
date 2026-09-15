@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'manual_invoice_screen.dart';
 
@@ -70,7 +72,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
       elevation: 0,
       scrolledUnderElevation: 0,
       leading: IconButton(icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)), onPressed: () => Navigator.pop(context)),
-      title: Text('Requests', style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
+      title: Text(languageProvider.customerStrings.requests, style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
       actions: [
         IconButton(icon: const Icon(Icons.notifications_none, color: Color(0xFF4B2183)), onPressed: () {}),
         const CircleAvatar(radius: 16, backgroundColor: Color(0xFF4B2183), child: Icon(Icons.person, color: Colors.white, size: 18)),
@@ -88,13 +90,13 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
           child: const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 32),
         ),
         const SizedBox(height: 12),
-        Text('Service Completed', style: GoogleFonts.inter(fontSize: 20, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+        Text(languageProvider.customerStrings.serviceCompleted, style: GoogleFonts.inter(fontSize: 20, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
         const SizedBox(height: 4),
         Text('Your service with ${widget.workerName} is complete.', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
         const SizedBox(height: 8),
         GestureDetector(
           onTap: () {},
-          child: Text('How was your experience?', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF4B2183), decoration: TextDecoration.underline)),
+          child: Text(languageProvider.customerStrings.howWasYourExperience, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF4B2183), decoration: TextDecoration.underline)),
         ),
       ]),
     );
@@ -123,7 +125,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
             Row(children: [
               const Icon(Icons.calendar_today_outlined, size: 12, color: Color(0xFF6B7280)),
               const SizedBox(width: 4),
-              Text('Completed: Today', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
+              Text(languageProvider.customerStrings.completedToday, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
             ]),
           ])),
         ],
@@ -135,7 +137,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Detailed Assessment', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+        Text(languageProvider.customerStrings.detailedAssessment, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
         const SizedBox(height: 12),
         ..._ratings.keys.map((category) => Padding(
           padding: const EdgeInsets.only(bottom: 14),
@@ -167,7 +169,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Write a Review', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+        Text(languageProvider.customerStrings.writeAReview, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
         const SizedBox(height: 10),
         TextField(
           controller: _reviewController,
@@ -190,7 +192,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Would you recommend this worker?', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
+        Text(languageProvider.customerStrings.wouldYouRecommendThisWorker, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: const Color(0xFF111827))),
         const SizedBox(height: 10),
         Row(children: [
           Expanded(child: GestureDetector(
@@ -205,7 +207,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(Icons.thumb_up_outlined, color: _recommend == true ? const Color(0xFF16A34A) : const Color(0xFF6B7280), size: 18),
                 const SizedBox(width: 8),
-                Text('Yes', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: _recommend == true ? const Color(0xFF16A34A) : const Color(0xFF6B7280))),
+                Text(languageProvider.customerStrings.yes, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: _recommend == true ? const Color(0xFF16A34A) : const Color(0xFF6B7280))),
               ]),
             ),
           )),
@@ -222,7 +224,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(Icons.thumb_down_outlined, color: _recommend == false ? Colors.red : const Color(0xFF6B7280), size: 18),
                 const SizedBox(width: 8),
-                Text('No', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: _recommend == false ? Colors.red : const Color(0xFF6B7280))),
+                Text(languageProvider.customerStrings.no, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600, color: _recommend == false ? Colors.red : const Color(0xFF6B7280))),
               ]),
             ),
           )),
@@ -234,7 +236,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
   Widget _buildAnonymousToggle() {
     return Row(children: [
       Checkbox(value: _anonymous, onChanged: (v) => setState(() => _anonymous = v ?? false), activeColor: const Color(0xFF4B2183)),
-      Text('Post my review anonymously', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF374151))),
+      Text(languageProvider.customerStrings.postMyReviewAnonymously, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF374151))),
     ]);
   }
 
@@ -253,7 +255,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
                   Navigator.push(context, MaterialPageRoute(builder: (_) => ManualInvoiceScreen(workerName: widget.workerName, service: widget.service)));
                 },
                 icon: const Icon(Icons.send_outlined, size: 18),
-                label: Text('Submit Review', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
+                label: Text(languageProvider.customerStrings.submitReview, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF4B2183),
                   foregroundColor: Colors.white,
@@ -265,7 +267,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
             const SizedBox(height: 10),
             GestureDetector(
               onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ManualInvoiceScreen(workerName: widget.workerName, service: widget.service))),
-              child: Text('Skip for now', style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF6B7280))),
+              child: Text(languageProvider.customerStrings.skipForNow, style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF6B7280))),
             ),
           ],
         ),

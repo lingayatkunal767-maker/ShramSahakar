@@ -1,3 +1,5 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'chat_screen.dart';
@@ -11,6 +13,8 @@ class FinalBillScreen extends StatefulWidget {
 }
 
 class _FinalBillScreenState extends State<FinalBillScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   bool _reviewConfirmed = false;
 
   @override
@@ -18,11 +22,12 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: _buildAppBar(context),
-      body: Column(
-        children: [
-          _buildProgressBar(),
-          Expanded(
-            child: SingleChildScrollView(
+      bottomNavigationBar: _buildFooter(context),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            _buildProgressBar(),
+            Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,9 +47,8 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
                 ],
               ),
             ),
-          ),
-          _buildFooter(context),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -65,7 +69,7 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
   }
 
   Widget _buildProgressBar() {
-    final steps = ['Request', 'Accepted', 'Arrived', 'Completed', 'Pay Bill'];
+    final steps = [c.request, c.accepted, c.arrived, c.completed, c.payBill];
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       color: Colors.white,
@@ -157,7 +161,7 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Ramesh Patil', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
-                Text('Plumber · Shivshakti Kamgar Seva Society', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
+                Text(c.plumberAndSociety, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
                 Row(children: [
                   const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 12),
                   const SizedBox(width: 4),
@@ -183,13 +187,13 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Service Summary', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
+          Text(c.serviceSummary, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
           const SizedBox(height: 12),
-          _summaryRow('Service:', 'Plumbing'),
-          _summaryRow('Problem:', 'Kitchen sink is leaking.'),
-          _summaryRow('Work Done:', 'Damaged pipe replaced, water connection repaired, and sink leakage tested successfully.'),
-          _summaryRow('Date:', 'Today'),
-          _summaryRow('Location:', 'Ahmednagar, Maharashtra'),
+          _summaryRow(c.serviceLabel, 'Plumbing'),
+          _summaryRow(c.problemLabel, c.kitchenSinkIsLeaking),
+          _summaryRow(c.workDone, c.workDoneDescription),
+          _summaryRow(c.dateLabel, 'Today'),
+          _summaryRow(c.locationLabel, c.ahmednagarMaharashtra),
         ],
       ),
     );
@@ -215,13 +219,13 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Final Bill', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
+          Text(c.finalBill, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
           const SizedBox(height: 12),
-          _billRow('Labour Charges', '₹300'),
+          _billRow(c.labourCharges, '₹300'),
           const SizedBox(height: 8),
-          _billRow('Materials', '₹250'),
+          _billRow(c.materials, '₹250'),
           const SizedBox(height: 8),
-          _billRow('Additional Work', '₹0'),
+          _billRow(c.additionalWork, '₹0'),
           const Divider(height: 24, color: Color(0xFFE5E7EB)),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -269,7 +273,7 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Expanded(child: Text('Total Project Cost:\n(₹100 Paid + ₹550 Due)', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183), height: 1.4))),
+            Expanded(child: Text(c.totalProjectCostBreakdown, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183), height: 1.4))),
             Text('₹650', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
           ]),
           const Divider(height: 20, color: Color(0xFFDDD6FE)),
@@ -315,7 +319,7 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
             child: Padding(
               padding: const EdgeInsets.only(top: 14),
               child: Text(
-                'I have reviewed the final bill and confirm the work is completed satisfactorily.',
+                c.confirmWorkCompletedSatisfactorily,
                 style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF374151), height: 1.4),
               ),
             ),
@@ -338,7 +342,7 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
               child: ElevatedButton(
                 onPressed: _reviewConfirmed
                     ? () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ManualFinalPaymentScreen()))
-                    : () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please confirm you have reviewed the bill first.'))),
+                    : () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.pleaseConfirmYouHave))),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _reviewConfirmed ? const Color(0xFF4B2183) : const Color(0xFF9CA3AF),
                   foregroundColor: Colors.white,
@@ -348,7 +352,7 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('Proceed to Pay ₹550', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
+                    Text(c.proceedToPay550, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
                     const SizedBox(width: 8),
                     const Icon(Icons.arrow_forward, size: 18),
                   ],
@@ -376,7 +380,7 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Calling worker...'))),
+                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.callingWorker))),
                     icon: const Icon(Icons.phone_outlined, size: 16),
                     label: Text('Call', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600)),
                     style: OutlinedButton.styleFrom(
@@ -403,11 +407,11 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _navItem(Icons.home_outlined, 'Home', false),
-            _navItem(Icons.calendar_today_outlined, 'Bookings', true),
+            _navItem(Icons.home_outlined, c.home, false),
+            _navItem(Icons.calendar_today_outlined, c.bookings, true),
             Container(padding: const EdgeInsets.all(14), decoration: const BoxDecoration(color: Color(0xFF4B2183), shape: BoxShape.circle), child: const Icon(Icons.assistant, color: Colors.white, size: 24)),
-            _navItem(Icons.location_on_outlined, 'Tracking', false),
-            _navItem(Icons.person_outline, 'Profile', false),
+            _navItem(Icons.location_on_outlined, c.tracking, false),
+            _navItem(Icons.person_outline, c.profile, false),
           ],
         ),
       ),

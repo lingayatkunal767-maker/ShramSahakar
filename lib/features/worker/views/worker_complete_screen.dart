@@ -368,13 +368,7 @@ class _WorkerCompleteScreenState extends State<WorkerCompleteScreen> {
           ],
         ),
         const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(child: _buildBeforePhotoCard()),
-            const SizedBox(width: 12),
-            Expanded(child: _buildAfterPhotoCard()),
-          ],
-        ),
+        _buildAfterPhotoCard(),
       ],
     );
   }

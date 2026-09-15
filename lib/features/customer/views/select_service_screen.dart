@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'service_workers_screen.dart';
@@ -96,8 +98,7 @@ class _SelectServiceScreenState extends State<SelectServiceScreen> {
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text(
-          'Select Service',
+        title: Text(languageProvider.customerStrings.selectService,
           style: GoogleFonts.inter(
             color: Colors.black,
             fontWeight: FontWeight.bold,

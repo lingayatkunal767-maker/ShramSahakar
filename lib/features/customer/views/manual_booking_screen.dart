@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'manual_worker_profile_screen.dart';
 
@@ -289,7 +291,7 @@ class _ManualBookingScreenState extends State<ManualBookingScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(color: const Color(0xFFF3F4F6), borderRadius: BorderRadius.circular(6)),
-                            child: Text('Unavailable', style: GoogleFonts.inter(fontSize: 10, color: const Color(0xFF9CA3AF))),
+                            child: Text(languageProvider.customerStrings.unavailable, style: GoogleFonts.inter(fontSize: 10, color: const Color(0xFF9CA3AF))),
                           ),
                       ]),
                       Text(worker['category'] as String, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
@@ -344,8 +346,8 @@ class _ManualBookingScreenState extends State<ManualBookingScreen> {
     return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
       const Icon(Icons.search_off_rounded, size: 60, color: Color(0xFFD1D5DB)),
       const SizedBox(height: 12),
-      Text('No workers found', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
-      Text('Try selecting a different category.', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF9CA3AF))),
+      Text(languageProvider.customerStrings.noWorkersFound, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563))),
+      Text(languageProvider.customerStrings.trySelectingADifferentCategory, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF9CA3AF))),
     ]));
   }
 }

@@ -45,48 +45,53 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   }
 
   Widget _buildScaffold(BuildContext context, WorkerStrings s) {
+    final List<Widget> screens = [
+      SafeArea(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 14),
+                _buildAppBar(s),
+                const SizedBox(height: 18),
+                _buildGreeting(s),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(flex: 3, child: _buildAvailabilityCard(s)),
+                    const SizedBox(width: 10),
+                    Expanded(flex: 2, child: _buildEmergencyJobsCard(s)),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                _buildTodaysSummary(s),
+                const SizedBox(height: 20),
+                _buildCurrentJobSection(s),
+                const SizedBox(height: 20),
+                _buildUpcomingBookingBanner(s),
+                const SizedBox(height: 20),
+                _buildNewServiceRequestSection(s),
+                const SizedBox(height: 28),
+              ],
+            ),
+          ),
+        ),
+      ),
+      WorkerJobsScreen(onBack: () => setState(() => _currentIndex = 0)),
+      WorkerEarningsScreen(onBack: () => setState(() => _currentIndex = 0)),
+      WorkerWelfareScreen(onBack: () => setState(() => _currentIndex = 0)),
+      const WorkerProfileScreen(),
+    ];
+
     return Scaffold(
       backgroundColor: bgGray,
-      body: _currentIndex == 4
-          ? const WorkerProfileScreen()
-          : _currentIndex == 3
-              ? WorkerWelfareScreen(
-                  onBack: () => setState(() => _currentIndex = 0),
-                )
-              : SafeArea(
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 14),
-                      _buildAppBar(s),
-                      const SizedBox(height: 18),
-                      _buildGreeting(s),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          Expanded(flex: 3, child: _buildAvailabilityCard(s)),
-                          const SizedBox(width: 10),
-                          Expanded(flex: 2, child: _buildEmergencyJobsCard(s)),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      _buildTodaysSummary(s),
-                      const SizedBox(height: 20),
-                      _buildCurrentJobSection(s),
-                      const SizedBox(height: 20),
-                      _buildUpcomingBookingBanner(s),
-                      const SizedBox(height: 20),
-                      _buildNewServiceRequestSection(s),
-                      const SizedBox(height: 28),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+      body: IndexedStack(
+        index: _currentIndex,
+        children: screens,
+      ),
       bottomNavigationBar: _buildBottomNav(s),
     );
   }
@@ -328,32 +333,26 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   Widget _buildEmergencyJobsCard(s) {
     return GestureDetector(
       onTap: () {
-        if (_emergencyMode) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => const WorkerEmergencyRequestScreen(),
-            ),
-          );
-        } else {
-          setState(() => _emergencyMode = true);
-        }
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const WorkerEmergencyRequestScreen(),
+          ),
+        );
       },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         decoration: BoxDecoration(
-          color: _emergencyMode ? const Color(0xFFEF4444) : Colors.white,
+          color: const Color(0xFFEF4444),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: _emergencyMode ? const Color(0xFFDC2626) : const Color(0xFFFFE4E1),
+            color: const Color(0xFFDC2626),
             width: 1.5,
           ),
           boxShadow: [
             BoxShadow(
-              color: _emergencyMode
-                  ? const Color(0xFFEF4444).withValues(alpha: 0.3)
-                  : cardShadow,
+              color: const Color(0xFFEF4444).withValues(alpha: 0.3),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -362,9 +361,9 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
+            const Icon(
               Icons.campaign_rounded,
-              color: _emergencyMode ? Colors.white : const Color(0xFFEF4444),
+              color: Colors.white,
               size: 22,
             ),
             const SizedBox(height: 10),
@@ -373,16 +372,16 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               style: GoogleFonts.inter(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: _emergencyMode ? Colors.white : const Color(0xFFEF4444),
+                color: Colors.white,
               ),
             ),
             const SizedBox(height: 2),
             Text(
-              _emergencyMode ? s.active : s.standby,
+              s.active,
               style: GoogleFonts.inter(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: _emergencyMode ? const Color(0xFFFFE4E1) : const Color(0xFF9CA3AF),
+                color: const Color(0xFFFFE4E1),
               ),
             ),
           ],
@@ -951,13 +950,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
     final isSelected = _currentIndex == index;
     return GestureDetector(
       onTap: () {
-        if (index == 1) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerJobsScreen()));
-        } else if (index == 2) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerEarningsScreen()));
-        } else {
-          setState(() => _currentIndex = index);
-        }
+        setState(() => _currentIndex = index);
       },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),

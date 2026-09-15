@@ -1,17 +1,22 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'rate_review_screen.dart';
+import 'customer_main_screen.dart' as customer_home;
 
 class PaymentSuccessScreen extends StatelessWidget {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   final String workerName;
-  final String service;
+  final String? service;
   final String paymentMethod;
 
   const PaymentSuccessScreen({
     super.key,
     this.workerName = 'Ramesh Patil',
-    this.service = 'Kitchen Sink Repair',
+    this.service,
     this.paymentMethod = 'UPI',
   });
 
@@ -105,12 +110,12 @@ class PaymentSuccessScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(14),
             child: Column(children: [
-              _detailRow('Service', service, bold: true),
+              _detailRow(c.service, service ?? languageProvider.customerStrings.kitchenSinkRepair, bold: true),
               const SizedBox(height: 8),
               _detailRow('Worker', workerName, bold: true),
               const SizedBox(height: 8),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('Status', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
+                Text(c.status, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF6B7280))),
                 Row(children: [
                   const Icon(Icons.check, color: Color(0xFF16A34A), size: 14),
                   const SizedBox(width: 4),
@@ -146,11 +151,11 @@ class PaymentSuccessScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(14),
             child: Column(children: [
-              _paidRow('Inspection Charge', '₹100'),
+              _paidRow(c.inspectionCharge, '₹100'),
               const SizedBox(height: 8),
-              _paidRow('Final Service Amount', '₹550'),
+              _paidRow(c.finalServiceAmount, '₹550'),
               const Divider(height: 20, color: Color(0xFFE5E7EB)),
-              _detailRow('Total Project Cost', '₹650'),
+              _detailRow(c.totalProjectCost, '₹650'),
               const SizedBox(height: 8),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text('Total Paid', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
@@ -236,9 +241,9 @@ class PaymentSuccessScreen extends StatelessWidget {
             children: [
               _stepItem(Icons.check_circle, 'Pay', true, false),
               _stepLine(true),
-              _stepItem(Icons.star_border, 'Review', false, true),
+              _stepItem(Icons.star_border, c.review, false, true),
               _stepLine(false),
-              _stepItem(Icons.receipt_outlined, 'Invoice', false, false),
+              _stepItem(Icons.receipt_outlined, c.invoice, false, false),
             ],
           ),
         ],
@@ -271,7 +276,7 @@ class PaymentSuccessScreen extends StatelessWidget {
       SizedBox(
         width: double.infinity,
         child: ElevatedButton.icon(
-          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => RateReviewScreen(workerName: workerName, service: service))),
+          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => RateReviewScreen(workerName: workerName, service: service ?? languageProvider.customerStrings.kitchenSinkRepair))),
           icon: const Icon(Icons.star_border, size: 18),
           label: Text('Rate & Review Worker', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
           style: ElevatedButton.styleFrom(
@@ -286,7 +291,13 @@ class PaymentSuccessScreen extends StatelessWidget {
       SizedBox(
         width: double.infinity,
         child: OutlinedButton(
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Opening booking details...'))),
+          onPressed: () {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (_) => const customer_home.CustomerMainScreen(initialIndex: 1)),
+              (route) => false,
+            );
+          },
           style: OutlinedButton.styleFrom(
             side: const BorderSide(color: Color(0xFFD1D5DB)),
             foregroundColor: const Color(0xFF374151),
@@ -307,11 +318,11 @@ class PaymentSuccessScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _navItem(Icons.home_outlined, 'Home', false),
-            _navItem(Icons.work_outline, 'Services', false),
+            _navItem(Icons.home_outlined, c.home, false),
+            _navItem(Icons.work_outline, c.services, false),
             Container(padding: const EdgeInsets.all(14), decoration: const BoxDecoration(color: Color(0xFF4B2183), shape: BoxShape.circle), child: const Icon(Icons.mic, color: Colors.white, size: 24)),
-            _navItem(Icons.location_on, 'Tracking', true),
-            _navItem(Icons.person_outline, 'Profile', false),
+            _navItem(Icons.location_on, c.tracking, true),
+            _navItem(Icons.person_outline, c.profile, false),
           ],
         ),
       ),

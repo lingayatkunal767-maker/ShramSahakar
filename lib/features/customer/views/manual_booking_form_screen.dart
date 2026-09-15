@@ -1,3 +1,5 @@
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -18,6 +20,8 @@ class ManualBookingFormScreen extends StatefulWidget {
 }
 
 class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
+  CustomerStrings get c => languageProvider.customerStrings;
+
   final TextEditingController _problemController = TextEditingController();
   File? _image;
   final ImagePicker _picker = ImagePicker();
@@ -44,7 +48,7 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
     final problem = _problemController.text.trim();
     if (problem.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please describe the problem.')),
+        SnackBar(content: Text(c.pleaseDescribeTheProblem)),
       );
       return;
     }
@@ -70,7 +74,7 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         scrolledUnderElevation: 0,
-        title: Text('Book Service', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+        title: Text(languageProvider.customerStrings.bookService, style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Color(0xFF111827)),
@@ -202,7 +206,7 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
                 children: [
                   const Icon(Icons.add_a_photo_outlined, color: Color(0xFF6B7280)),
                   const SizedBox(height: 8),
-                  Text('Tap to add photo', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
+                  Text(languageProvider.customerStrings.tapToAddPhoto, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF6B7280))),
                 ],
               ),
       ),
@@ -281,7 +285,7 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
                 const Icon(Icons.info_outline, color: Color(0xFF6B7280), size: 14),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text('Final service cost will be provided after inspection.', style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                  child: Text(languageProvider.customerStrings.finalServiceCostWillBeProvided, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
                 ),
               ],
             ),
@@ -329,7 +333,7 @@ class _ManualBookingFormScreenState extends State<ManualBookingFormScreen> {
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
-            child: Text('Send Request', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600)),
+            child: Text(languageProvider.customerStrings.sendRequest, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600)),
           ),
         ),
       ),
