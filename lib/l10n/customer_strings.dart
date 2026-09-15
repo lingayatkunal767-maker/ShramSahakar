@@ -13,7 +13,7 @@ class CustomerStrings {
       default:   value = en; break;
     }
 
-    const exemptions = ['UPI', 'OTP', 'AI', 'GPS', 'Google Maps', 'ID'];
+    const exemptions = ['UPI', 'OTP', 'AI', 'GPS', 'Google Maps', 'ID', 'English • हिन्दी • मराठी'];
     if (exemptions.contains(en.trim())) return value;
 
     if (value.trim().isEmpty) {
@@ -137,6 +137,8 @@ class CustomerStrings {
   String get goodMatch => _t('Good Match', 'अच्छा विकल्प', 'चांगली जुळणी');
   String get greatServiceFixedThe => _t('Great service! Fixed the leak quickly and professionally. Highly recommended.', 'बढ़िया सेवा! रिसाव जल्दी और पेशेवर तरीके से ठीक किया। अत्यधिक अनुशंसित।', 'उत्कृष्ट सेवा! गळती जलद आणि व्यावसायिकरित्या दुरुस्त केली. अत्यंत शिफारसीय.');
   String get helpUsFindThe => _t('Help us find the right worker', 'सही कामगार खोजने में हमारी मदद करें', 'योग्य कामगार शोधण्यात आम्हाला मदत करा');
+  String get aboutServices => _t('About Services', 'सेवाओं के बारे में', 'सेवांबद्दल');
+  String get cooperativeGigServicesPlatform => _t('Co-operative gig services platform', 'सहकारी गिग सेवा मंच', 'सहकारी गिग सेवा व्यासपीठ');
   String get howWasYourExperience => _t('How was your experience?', 'आपका अनुभव कैसा रहा?', 'तुमचा अनुभव कसा होता?');
   String get iHaveReviewedThe => _t('I have reviewed the final bill and confirm the work is completed satisfactorily.', 'मैंने अंतिम बिल की समीक्षा की है और पुष्टि करता हूँ कि काम संतोषजनक तरीके से पूरा हुआ।', 'मी अंतिम बिलाचे पुनरावलोकन केले आहे आणि काम समाधानकारकरित्या पूर्ण झाल्याची पुष्टी करतो.');
   String get invoice => _t('INVOICE', 'चालान', 'इनव्हॉइस');

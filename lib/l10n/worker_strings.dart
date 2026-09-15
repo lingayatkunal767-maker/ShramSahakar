@@ -1144,6 +1144,17 @@ class WorkerStrings {
   String get updateProfile => _t('Update Profile', 'प्रोफ़ाइल अपडेट करें', 'प्रोफाइल अपडेट करा');
   
   String autoDeclineSec(int sec) => _t('$sec sec', '$sec सेकंड', '$sec सेकंद');
+  String durationWeeks(String weeks) => _t('Duration: $weeks weeks', 'अवधि: $weeks सप्ताह', 'कालावधी: $weeks आठवडे');
+  String durationWeek(String weeks) => _t('Duration: $weeks week', 'अवधि: $weeks सप्ताह', 'कालावधी: $weeks आठवडा');
+  String hourlyRateBoost(String boost) => _t('+$boost hourly rate', '+$boost प्रति घंटे की दर', '+$boost प्रति तास दर');
+  String get greenEnergyTitle => _t('Green Energy Systems', 'हरित ऊर्जा प्रणाली', 'हरित ऊर्जा प्रणाली');
+  String get greenEnergyDesc => _t('Solar installation and maintenance', 'सौर स्थापना और रखरखाव', 'सौर स्थापना आणि देखभाल');
+  String get premiumGuildAccess => _t('Premium Guild Access', 'प्रीमियम गिल्ड एक्सेस', 'प्रीमियम गिल्ड प्रवेश');
+  String get advancedElectricalTitle => _t('Advanced Electrical', 'उन्नत विद्युत', 'प्रगत विद्युत');
+  String get advancedElectricalDesc => _t('Commercial wiring and safety', 'वाणिज्यिक वायरिंग और सुरक्षा', 'व्यावसायिक वायरिंग आणि सुरक्षा');
+  String get enroll => _t('Enroll', 'नामांकन करें', 'नोंदणी करा');
+  String get uploadCertificate => _t('Upload Certificate', 'प्रमाणपत्र अपलोड करें', 'प्रमाणपत्र अपलोड करा');
+  String get selectFile => _t('Select File', 'फ़ाइल चुनें', 'फाइल निवडा');
 
   /// Helper: returns [en], [hi] or [mr] based on current lang
   String _t(String en, String hi, String mr) {

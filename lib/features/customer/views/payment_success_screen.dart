@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'rate_review_screen.dart';
+import 'customer_home_screen.dart' as customer_home;
 
 class PaymentSuccessScreen extends StatelessWidget {
   CustomerStrings get c => languageProvider.customerStrings;
@@ -290,7 +291,13 @@ class PaymentSuccessScreen extends StatelessWidget {
       SizedBox(
         width: double.infinity,
         child: OutlinedButton(
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.openingBookingDetails))),
+          onPressed: () {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (_) => const customer_home.CustomerHomeScreen()),
+              (route) => false,
+            );
+          },
           style: OutlinedButton.styleFrom(
             side: const BorderSide(color: Color(0xFFD1D5DB)),
             foregroundColor: const Color(0xFF374151),

@@ -22,11 +22,12 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: _buildAppBar(context),
-      body: Column(
-        children: [
-          _buildProgressBar(),
-          Expanded(
-            child: SingleChildScrollView(
+      bottomNavigationBar: _buildFooter(context),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            _buildProgressBar(),
+            Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,9 +47,8 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
                 ],
               ),
             ),
-          ),
-          _buildFooter(context),
-        ],
+          ],
+        ),
       ),
     );
   }

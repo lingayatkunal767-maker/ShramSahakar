@@ -29,6 +29,7 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
     {'id': 'Debit/Credit Card', 'label': 'Debit/Credit Card', 'icon': Icons.credit_card_outlined, 'sub': null},
     {'id': c.netBanking, 'label': c.netBanking, 'icon': Icons.account_balance_outlined, 'sub': null},
     {'id': c.wallet, 'label': c.wallet, 'icon': Icons.wallet_outlined, 'sub': null},
+    {'id': 'Cash', 'label': 'Cash (Pay directly to worker)', 'icon': Icons.money, 'sub': null},
   ];
 
   @override
@@ -42,10 +43,11 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       appBar: _buildAppBar(context),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
+      bottomNavigationBar: _buildFooter(context),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,9 +71,8 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
                 ],
               ),
             ),
-          ),
-          _buildFooter(context),
-        ],
+          ],
+        ),
       ),
     );
   }
