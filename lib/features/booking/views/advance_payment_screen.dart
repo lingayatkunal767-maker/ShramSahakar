@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'bulk_booking_payment_success_screen.dart';
 
 class AdvancePaymentScreen extends StatefulWidget {
   const AdvancePaymentScreen({super.key});
@@ -597,7 +598,11 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
       width: double.infinity,
       child: ElevatedButton(
         onPressed: () {
-          // Proceed to actual payment
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(builder: (_) => const BulkBookingPaymentSuccessScreen()),
+            (route) => false,
+          );
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF1C003D), // Deep Purple

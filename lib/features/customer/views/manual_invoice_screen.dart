@@ -273,9 +273,21 @@ class ManualInvoiceScreen extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 10),
-      GestureDetector(
-        onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.openingBookingDetails))),
-        child: Text(c.viewBookingDetails, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183), fontWeight: FontWeight.w600)),
+      SizedBox(
+        width: double.infinity,
+        child: OutlinedButton.icon(
+          onPressed: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          },
+          icon: const Icon(Icons.home_outlined, size: 18),
+          label: Text('Back to Home', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600)),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: const Color(0xFF4B2183),
+            side: const BorderSide(color: Color(0xFF4B2183)),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          ),
+        ),
       ),
     ]);
   }

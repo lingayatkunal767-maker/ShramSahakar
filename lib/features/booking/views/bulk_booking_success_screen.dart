@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'final_estimation_screen.dart';
 
 class BulkBookingSuccessScreen extends StatelessWidget {
   const BulkBookingSuccessScreen({super.key});
@@ -40,6 +41,8 @@ class BulkBookingSuccessScreen extends StatelessWidget {
             _buildImportantNote(),
             const SizedBox(height: 32),
             _buildActionButtons(context),
+            const SizedBox(height: 32),
+            _buildDemoModeSection(context),
           ],
         ),
       ),
@@ -588,6 +591,67 @@ class BulkBookingSuccessScreen extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildDemoModeSection(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.amber.shade50,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.amber.shade200, width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.build_circle, color: Colors.amber.shade800, size: 20),
+              const SizedBox(width: 8),
+              Text(
+                'Demo Mode',
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.amber.shade900,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Skip waiting and simulate receiving the estimation from the Society Chairman.',
+            style: GoogleFonts.inter(
+              fontSize: 13,
+              color: Colors.amber.shade900,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const FinalEstimationScreen()),
+                );
+              },
+              icon: const Icon(Icons.flash_on, size: 18),
+              label: Text('Simulate: Admin Sends Estimation', style: GoogleFonts.inter(fontWeight: FontWeight.w600)),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.amber.shade600,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                elevation: 0,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

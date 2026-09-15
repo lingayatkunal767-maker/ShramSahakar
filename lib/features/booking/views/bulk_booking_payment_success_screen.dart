@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'bulk_booking_invoice_screen.dart';
 
 class BulkBookingPaymentSuccessScreen extends StatelessWidget {
   const BulkBookingPaymentSuccessScreen({super.key});
@@ -275,12 +276,14 @@ class BulkBookingPaymentSuccessScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Order Details',
-                style: GoogleFonts.inter(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: const Color(0xFF111827),
+              Expanded(
+                child: Text(
+                  'Order Details',
+                  style: GoogleFonts.inter(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF111827),
+                  ),
                 ),
               ),
               Container(
@@ -674,7 +677,10 @@ class BulkBookingPaymentSuccessScreen extends StatelessWidget {
         Expanded(
           child: ElevatedButton(
             onPressed: () {
-              // Navigate to my orders
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const BulkBookingInvoiceScreen()),
+              );
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF1C003D),
@@ -690,7 +696,7 @@ class BulkBookingPaymentSuccessScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'View My Orders',
+                    'View Invoice',
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,

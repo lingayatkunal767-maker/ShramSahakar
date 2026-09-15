@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'advance_payment_screen.dart';
+import 'bulk_booking_reject_estimation_screen.dart';
 
 class FinalEstimationScreen extends StatelessWidget {
   const FinalEstimationScreen({super.key});
@@ -565,14 +567,17 @@ class FinalEstimationScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'Advance Payment (25% of A)',
-                      style: GoogleFonts.inter(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: const Color(0xFF4C1D95),
+                    Expanded(
+                      child: Text(
+                        'Advance Payment (25% of A)',
+                        style: GoogleFonts.inter(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF4C1D95),
+                        ),
                       ),
                     ),
+                    const SizedBox(width: 8),
                     Text(
                       '₹13,250',
                       style: GoogleFonts.inter(
@@ -712,8 +717,10 @@ class FinalEstimationScreen extends StatelessWidget {
         Expanded(
           child: OutlinedButton(
             onPressed: () {
-              // Reject action
-              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const BulkBookingRejectEstimationScreen()),
+              );
             },
             style: OutlinedButton.styleFrom(
               side: const BorderSide(color: Color(0xFFDC2626)), // Red border for reject
@@ -740,7 +747,10 @@ class FinalEstimationScreen extends StatelessWidget {
           flex: 2,
           child: ElevatedButton(
             onPressed: () {
-              // Accept Action / Proceed to Payment
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AdvancePaymentScreen()),
+              );
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF1C003D), // Deep Purple
