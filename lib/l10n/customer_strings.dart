@@ -5,6 +5,23 @@ class CustomerStrings {
 
   static CustomerStrings of(String lang) => CustomerStrings(lang);
 
+  String get nameMobileNumberEmail => _t('Name, Mobile Number, Email', 'नाम, मोबाइल नंबर, ईमेल', 'नाव, मोबाईल नंबर, ईमेल');
+  String get savedAddresses => _t('Saved Addresses', 'सहेजे गए पते', 'जतन केलेले पत्ते');
+  String get homeWorkOtherAddresses => _t('Home, Work & Other Addresses', 'घर, काम और अन्य पते', 'घर, कामाचे आणि इतर पत्ते');
+  String get num2Saved => _t('2 Saved', '2 सहेजे गए', '2 जतन केले');
+  String get viewUpcomingOngoingBooking => _t('View upcoming and ongoing booking details', 'आगामी और चल रही बुकिंग का विवरण देखें', 'आगामी आणि चालू बुकिंग तपशील पहा');
+  String get financialsPreferences => _t('FINANCIALS & PREFERENCES', 'वित्तीय और प्राथमिकताएँ', 'आर्थिक आणि प्राधान्ये');
+  String get paymentsTransactions => _t('Payments & Transactions', 'भुगतान और लेनदेन', 'देयके आणि व्यवहार');
+  String get paymentMethodsVisitingCharges => _t('Payment Methods, Visiting Charges', 'भुगतान के तरीके, विजिटिंग शुल्क', 'पेमेंट पद्धती, भेट शुल्क');
+  String get bookingPaymentAndAlerts => _t('Booking, Payment and Alerts', 'बुकिंग, भुगतान और अलर्ट', 'बुकिंग, पेमेंट आणि अलर्ट');
+  String get supportGovernance => _t('SUPPORT & GOVERNANCE', 'समर्थन और शासन', 'समर्थन आणि प्रशासन');
+  String get helpSupport => _t('Help & Support', 'सहायता और समर्थन', 'मदत आणि समर्थन');
+  String get faqs24x7HelplineReport => _t('FAQs, 24x7 Helpline, Report an issue', 'अक्सर पूछे जाने वाले प्रश्न, 24x7 हेल्पलाइन, समस्या की रिपोर्ट करें', 'वारंवार विचारले जाणारे प्रश्न, 24x7 हेल्पलाइन, समस्येची तक्रार करा');
+  String get privacySecurity => _t('Privacy & Security', 'गोपनीयता और सुरक्षा', 'गोपनीयता आणि सुरक्षा');
+  String get accountSecurityBiometricLock => _t('Account Security, Biometric Lock', 'खाता सुरक्षा, बायोमेट्रिक लॉक', 'खाते सुरक्षा, बायोमेट्रिक लॉक');
+  String get termsConditions => _t('Terms & Conditions', 'नियम और शर्तें', 'अटी आणि शर्ती');
+  String get platformTermsCooperativeBylaws => _t('Platform Terms, Cooperative Bylaws', 'प्लेटफ़ॉर्म शर्तें, सहकारी उपनियम', 'प्लॅटफॉर्म अटी, सहकारी उपविधी');
+
   String _t(String en, String hi, String mr) {
     String value;
     switch (lang) {
@@ -122,6 +139,28 @@ class CustomerStrings {
   String get experiencedPlumberSpecializingIn => _t('Experienced plumber specializing in household plumbing, tap repair, pipe fitting and leakage repair.', 'घरेलू प्लंबिंग, नल मरम्मत, पाइप फिटिंग और रिसाव मरम्मत में विशेषज्ञ अनुभवी प्लंबर।', 'घरगुती प्लंबिंग, नळ दुरुस्ती, पाइप फिटिंग आणि गळती दुरुस्तीत तज्ज्ञ अनुभवी प्लंबर.');
   String get experiencedPlumberWith8 => _t('Experienced plumber with 8+ years of work experience. Specializes in leak repair, pipe installation and bathroom fitting.', '८+ वर्ष के कार्य अनुभव वाले अनुभवी प्लंबर। रिसाव मरम्मत, पाइप स्थापना और बाथरूम फिटिंग में विशेषज्ञ।', '८+ वर्षांच्या कामाच्या अनुभवासह अनुभवी प्लंबर. गळती दुरुस्ती, पाइप बसवणे आणि बाथरूम फिटिंगमध्ये तज्ज्ञ.');
   String get finalServiceAmount => _t('FINAL SERVICE AMOUNT', 'अंतिम सेवा राशि', 'अंतिम सेवा रक्कम');
+  String get upcomingBookings => _t('Upcoming Bookings', 'आगामी बुकिंग', 'आगामी बुकिंग');
+  String get bookingHistory => _t('Booking History', 'बुकिंग इतिहास', 'बुकिंग इतिहास');
+  String get trackLive => _t('Track Live', 'लाइव ट्रैक करें', 'थेट ट्रॅक करा');
+  String get bookAgain => _t('Book Again', 'फिर से बुक करें', 'पुन्हा बुक करा');
+  String get onTheWay => _t('On the Way', 'रास्ते में', 'वाटेत');
+  String get inProgress => _t('In Progress', 'प्रगति पर है', 'प्रगतीपथावर');
+  String get urgentHelpText => _t('Need urgent help?\nGet immediate assistance.', 'तत्काल सहायता चाहिए?\nतुरंत सहायता प्राप्त करें।', 'तातडीची मदत हवी आहे?\nलगेच मदत मिळवा.');
+  String get yourBookingWith => _t('Your booking with ', 'आपकी बुकिंग ', 'तुमची बुकिंग ');
+  String get isConfirmed => _t(' is confirmed.', ' के साथ पक्की हो गई है।', ' सोबत निश्चित झाली आहे.');
+  String get searchServicesHint => _t('Search services (e.g., Plumbing...)', 'सेवाएं खोजें (जैसे, प्लंबिंग...)', 'सेवा शोधा (उदा. प्लंबिंग...)');
+  String get categoryAll => _t('All', 'सभी', 'सर्व');
+  String get categoryMore => _t('More', 'अधिक', 'अधिक');
+  String get categoryPlumbing => _t('Plumbing', 'प्लंबिंग', 'प्लंबिंग');
+  String get categoryElectrical => _t('Electrical', 'इलेक्ट्रिकल', 'इलेक्ट्रिकल');
+  String get categoryCarpentry => _t('Carpentry', 'बढ़ईगिरी', 'सुतारकाम');
+  String get categoryPainting => _t('Painting', 'पेंटिंग', 'पेंटिंग');
+  String get plumbingDesc => _t('Pipe repair, installation, leakage fixing and more.', 'पाइप की मरम्मत, स्थापना, रिसाव ठीक करना और बहुत कुछ।', 'पाईप दुरुस्ती, बसवणे, गळती काढणे आणि बरेच काही.');
+  String get electricalDesc => _t('Wiring, appliance repair, switchboard fixing and more.', 'वायरिंग, उपकरण मरम्मत, स्विचबोर्ड ठीक करना और बहुत कुछ।', 'वायरिंग, उपकरण दुरुस्ती, स्विचबोर्ड बसवणे आणि बरेच काही.');
+  String get carpentryDesc => _t('Furniture repair, wood work, door fixing and more.', 'फर्नीचर मरम्मत, लकड़ी का काम, दरवाजे ठीक करना और बहुत कुछ।', 'फर्निचर दुरुस्ती, लाकूडकाम, दरवाजे बसवणे आणि बरेच काही.');
+  String get paintingDesc => _t('Wall painting, touch-ups, texture painting and more.', 'दीवार पेंटिंग, टच-अप, टेक्सचर पेंटिंग और बहुत कुछ।', 'भिंत रंगवणे, टच-अप, टेक्सचर पेंटिंग आणि बरेच काही.');
+  String get viewAllAlt => _t('View All >', 'सभी देखें >', 'सर्व पहा >');
+  String get puneMh => _t('Pune, MH', 'पुणे, महाराष्ट्र', 'पुणे, महाराष्ट्र');
   String get english => _t('English', 'अंग्रेज़ी', 'इंग्रजी');
   String get language => _t('Language', 'भाषा', 'भाषा');
   String get languageSubtitle => _t('English • हिन्दी • मराठी', 'English • हिन्दी • मराठी', 'English • हिन्दी • मराठी');
@@ -137,6 +176,7 @@ class CustomerStrings {
   String get goodMatch => _t('Good Match', 'अच्छा विकल्प', 'चांगली जुळणी');
   String get greatServiceFixedThe => _t('Great service! Fixed the leak quickly and professionally. Highly recommended.', 'बढ़िया सेवा! रिसाव जल्दी और पेशेवर तरीके से ठीक किया। अत्यधिक अनुशंसित।', 'उत्कृष्ट सेवा! गळती जलद आणि व्यावसायिकरित्या दुरुस्त केली. अत्यंत शिफारसीय.');
   String get helpUsFindThe => _t('Help us find the right worker', 'सही कामगार खोजने में हमारी मदद करें', 'योग्य कामगार शोधण्यात आम्हाला मदत करा');
+  String get accountAndDetails => _t('ACCOUNT & DETAILS', 'खाता और विवरण', 'खाते आणि तपशील');
   String get aboutServices => _t('About Services', 'सेवाओं के बारे में', 'सेवांबद्दल');
   String get cooperativeGigServicesPlatform => _t('Co-operative gig services platform', 'सहकारी गिग सेवा मंच', 'सहकारी गिग सेवा व्यासपीठ');
   String get howWasYourExperience => _t('How was your experience?', 'आपका अनुभव कैसा रहा?', 'तुमचा अनुभव कसा होता?');

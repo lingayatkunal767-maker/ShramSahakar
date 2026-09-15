@@ -164,7 +164,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Hi, Rahul Sharma 👋',
+                languageProvider.customerStrings.hiName('Rahul Sharma'),
                 style: GoogleFonts.inter(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
@@ -198,7 +198,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   size: 14, color: Color(0xFF4B5563)),
               const SizedBox(width: 4),
               Text(
-                'Pune, MH',
+                languageProvider.customerStrings.puneMh,
                 style: GoogleFonts.inter(
                   fontSize: 11,
                   fontWeight: FontWeight.w500,
@@ -272,7 +272,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             child: TextField(
               style: GoogleFonts.inter(fontSize: 13),
               decoration: InputDecoration(
-                hintText: 'Search services (e.g., Plumbing...)',
+                hintText: languageProvider.customerStrings.searchServicesHint,
                 hintStyle: GoogleFonts.inter(
                     color: const Color(0xFF9CA3AF), fontSize: 13),
                 prefixIcon: const Icon(Icons.search_rounded,
@@ -290,16 +290,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   // ─── Service Categories ──────────────────────────────────────────────────
   Widget _buildCategories(BuildContext context) {
     final categories = [
-      {'icon': Icons.grid_view_rounded, 'label': 'All', 'active': true},
-      {'icon': Icons.plumbing_rounded, 'label': 'Plumbing', 'active': false},
-      {'icon': Icons.bolt_rounded, 'label': 'Electrical', 'active': false},
-      {'icon': Icons.handyman_rounded, 'label': 'Carpentry', 'active': false},
-      {
-        'icon': Icons.format_paint_rounded,
-        'label': 'Painting',
-        'active': false
-      },
-      {'icon': Icons.more_horiz_rounded, 'label': 'More', 'active': false},
+      {'icon': Icons.grid_view_rounded, 'label': languageProvider.customerStrings.categoryAll, 'active': true},
+      {'icon': Icons.plumbing_rounded, 'label': languageProvider.customerStrings.categoryPlumbing, 'active': false},
+      {'icon': Icons.bolt_rounded, 'label': languageProvider.customerStrings.categoryElectrical, 'active': false},
+      {'icon': Icons.handyman_rounded, 'label': languageProvider.customerStrings.categoryCarpentry, 'active': false},
+      {'icon': Icons.format_paint_rounded, 'label': languageProvider.customerStrings.categoryPainting, 'active': false},
+      {'icon': Icons.more_horiz_rounded, 'label': languageProvider.customerStrings.categoryMore, 'active': false},
     ];
 
     return SingleChildScrollView(
@@ -319,32 +315,32 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     'icon': Icons.plumbing_rounded,
                     'bg': const Color(0xFFEBF0FF),
                     'iconColor': const Color(0xFF3812A6),
-                    'name': 'Plumbing Service',
-                    'desc': 'Pipe repair, installation, leakage fixing and more.',
+                    'name': languageProvider.customerStrings.serviceNameOf('plumbing'),
+                    'desc': languageProvider.customerStrings.plumbingDesc,
                     'price': '₹399',
                   },
                   'Electrical': {
                     'icon': Icons.bolt_rounded,
                     'bg': const Color(0xFFFFF7ED),
                     'iconColor': const Color(0xFFEA580C),
-                    'name': 'Electrical Service',
-                    'desc': 'Wiring, appliance repair, switchboard fixing and more.',
+                    'name': languageProvider.customerStrings.serviceNameOf('electrical'),
+                    'desc': languageProvider.customerStrings.electricalDesc,
                     'price': '₹499',
                   },
                   'Carpentry': {
                     'icon': Icons.handyman_rounded,
                     'bg': const Color(0xFFF0FDF4),
                     'iconColor': const Color(0xFF16A34A),
-                    'name': 'Carpentry Service',
-                    'desc': 'Furniture repair, wood work, door fixing and more.',
+                    'name': languageProvider.customerStrings.serviceNameOf('carpentry'),
+                    'desc': languageProvider.customerStrings.carpentryDesc,
                     'price': '₹449',
                   },
                   'Painting': {
                     'icon': Icons.format_paint_rounded,
                     'bg': const Color(0xFFFDF2F8),
                     'iconColor': const Color(0xFFDB2777),
-                    'name': 'Painting Service',
-                    'desc': 'Wall painting, touch-ups, texture painting and more.',
+                    'name': languageProvider.customerStrings.serviceNameOf('painting'),
+                    'desc': languageProvider.customerStrings.paintingDesc,
                     'price': '₹599',
                   },
                 };
@@ -457,7 +453,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               ),
               const SizedBox(width: 8),
               Text(
-                'View All >',
+                languageProvider.customerStrings.viewAllAlt,
                 style: GoogleFonts.inter(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -496,7 +492,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       children: [
                         Expanded(
                           child: Text(
-                            'Plumbing Service',
+                            languageProvider.customerStrings.serviceNameOf('plumbing'),
                             style: GoogleFonts.inter(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
@@ -641,7 +637,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             children: [
               Expanded(
                 child: Text(
-                  'Need urgent help?\nGet immediate assistance.',
+                  languageProvider.customerStrings.urgentHelpText,
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     color: const Color(0xFF111827),
@@ -893,7 +889,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             ),
             const SizedBox(width: 8),
             Text(
-              'View All >',
+              languageProvider.customerStrings.viewAllAlt,
               style: GoogleFonts.inter(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -1030,7 +1026,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             ),
             const SizedBox(width: 8),
             Text(
-              'View All >',
+              languageProvider.customerStrings.viewAllAlt,
               style: GoogleFonts.inter(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -1072,14 +1068,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           color: const Color(0xFF111827),
                         ),
                         children: [
-                          const TextSpan(text: 'Your booking with '),
+                          TextSpan(text: languageProvider.customerStrings.yourBookingWith),
                           TextSpan(
                             text: 'Suresh Kumar',
                             style: GoogleFonts.inter(
                                 fontWeight: FontWeight.w700,
                                 color: const Color(0xFF111827)),
                           ),
-                          const TextSpan(text: ' is confirmed.'),
+                          TextSpan(text: languageProvider.customerStrings.isConfirmed),
                         ],
                       ),
                     ),
@@ -1098,7 +1094,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           ),
                         ),
                         Text(
-                          '2m ago',
+                          languageProvider.customerStrings.num2mAgo,
                           style: GoogleFonts.inter(
                             fontSize: 10,
                             fontWeight: FontWeight.w500,

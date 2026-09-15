@@ -53,7 +53,15 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               ? WorkerWelfareScreen(
                   onBack: () => setState(() => _currentIndex = 0),
                 )
-              : SafeArea(
+              : _currentIndex == 2
+                  ? WorkerEarningsScreen(
+                      onBack: () => setState(() => _currentIndex = 0),
+                    )
+                  : _currentIndex == 1
+                      ? WorkerJobsScreen(
+                          onBack: () => setState(() => _currentIndex = 0),
+                        )
+                      : SafeArea(
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 child: Padding(
@@ -945,13 +953,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
     final isSelected = _currentIndex == index;
     return GestureDetector(
       onTap: () {
-        if (index == 1) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerJobsScreen()));
-        } else if (index == 2) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerEarningsScreen()));
-        } else {
-          setState(() => _currentIndex = index);
-        }
+        setState(() => _currentIndex = index);
       },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),

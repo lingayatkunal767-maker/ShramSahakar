@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'rate_review_screen.dart';
-import 'customer_home_screen.dart' as customer_home;
+import 'customer_main_screen.dart' as customer_home;
 
 class PaymentSuccessScreen extends StatelessWidget {
   CustomerStrings get c => languageProvider.customerStrings;
@@ -294,7 +294,7 @@ class PaymentSuccessScreen extends StatelessWidget {
           onPressed: () {
             Navigator.pushAndRemoveUntil(
               context,
-              MaterialPageRoute(builder: (_) => const customer_home.CustomerHomeScreen()),
+              MaterialPageRoute(builder: (_) => const customer_home.CustomerMainScreen(initialIndex: 1)),
               (route) => false,
             );
           },

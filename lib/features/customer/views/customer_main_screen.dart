@@ -8,7 +8,8 @@ import 'customer_profile_screen.dart';
 import 'customer_payments_screen.dart';
 
 class CustomerMainScreen extends StatefulWidget {
-  const CustomerMainScreen({super.key});
+  final int initialIndex;
+  const CustomerMainScreen({super.key, this.initialIndex = 0});
 
   @override
   State<CustomerMainScreen> createState() => _CustomerMainScreenState();
@@ -17,8 +18,13 @@ class CustomerMainScreen extends StatefulWidget {
 class _CustomerMainScreenState extends State<CustomerMainScreen> {
   CustomerStrings get c => languageProvider.customerStrings;
 
-  int _currentIndex = 0;
+  late int _currentIndex;
 
+  @override
+  void initState() {
+    super.initState();
+    _currentIndex = widget.initialIndex;
+  }
 
 
   @override
@@ -46,32 +52,26 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
                       onBack: () => setState(() => _currentIndex = 0),
                     )
                   : screens[_currentIndex],
-      floatingActionButton: _currentIndex == 1 || _currentIndex == 3 || _currentIndex == 4
-          ? null
-          : FloatingActionButton(
-              onPressed: () {
-                // Voice search / navigation mock
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(c.listeningForVoiceCommands)),
-                );
-              },
-              backgroundColor: const Color(0xFF3812A6), // Premium purple
-              elevation: 4,
-              shape: const CircleBorder(),
-              child: const Icon(Icons.mic_rounded, color: Colors.white, size: 28),
-            ),
-      floatingActionButtonLocation: _currentIndex == 1 || _currentIndex == 3 || _currentIndex == 4
-          ? null
-          : FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: _currentIndex == 1 || _currentIndex == 3 || _currentIndex == 4
-          ? null
-          : BottomAppBar(
-              color: Colors.white,
-              elevation: 10,
-              shadowColor: Colors.black12,
-              shape: const CircularNotchedRectangle(),
-              notchMargin: 8.0,
-              child: SizedBox(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          // Voice search / navigation mock
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(c.listeningForVoiceCommands)),
+          );
+        },
+        backgroundColor: const Color(0xFF3812A6), // Premium purple
+        elevation: 4,
+        shape: const CircleBorder(),
+        child: const Icon(Icons.mic_rounded, color: Colors.white, size: 28),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      bottomNavigationBar: BottomAppBar(
+        color: Colors.white,
+        elevation: 10,
+        shadowColor: Colors.black12,
+        shape: const CircularNotchedRectangle(),
+        notchMargin: 8.0,
+        child: SizedBox(
                 height: 60,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,

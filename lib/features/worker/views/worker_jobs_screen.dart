@@ -12,7 +12,9 @@ import 'worker_job_details_screen.dart';
 import 'worker_completed_job_details_screen.dart';
 
 class WorkerJobsScreen extends StatefulWidget {
-  const WorkerJobsScreen({super.key});
+  final VoidCallback? onBack;
+
+  const WorkerJobsScreen({super.key, this.onBack});
 
   @override
   State<WorkerJobsScreen> createState() => _WorkerJobsScreenState();
@@ -103,11 +105,13 @@ class _WorkerJobsScreenState extends State<WorkerJobsScreen> {
                     children: [
                       Row(
                         children: [
-                          IconButton(
-                            icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF191C1E)),
-                            onPressed: () => Navigator.pop(context),
-                          ),
-                          const SizedBox(width: 4),
+                          if (widget.onBack != null)
+                            IconButton(
+                              icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF191C1E)),
+                              onPressed: widget.onBack,
+                            ),
+                          if (widget.onBack != null)
+                            const SizedBox(width: 4),
                           Text(
                             languageProvider.strings.jobs,
                             style: GoogleFonts.inter(

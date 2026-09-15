@@ -282,7 +282,7 @@ class _TrainingCertificationsScreenState extends State<TrainingCertificationsScr
                   color: textGray,
                 ),
               ),
-              Text(languageProvider.customerStrings.progress100toint,
+              Text('${(progress * 100).toInt()}% Progress',
                 style: GoogleFonts.inter(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
