@@ -78,12 +78,12 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
                   children: [
                     _buildNavItem(
                       icon: Icons.home_rounded,
-                      label: 'Home',
+                      label: c.home,
                       index: 0,
                     ),
                     _buildNavItem(
                       icon: Icons.calendar_month_outlined,
-                      label: 'Bookings',
+                      label: c.bookings,
                       index: 1,
                     ),
                     // Empty space for the FAB
@@ -103,12 +103,12 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
                     ),
                     _buildNavItem(
                       icon: Icons.account_balance_wallet_outlined,
-                      label: 'Payments',
+                      label: c.payments,
                       index: 3,
                     ),
                     _buildNavItem(
                       icon: Icons.person_outline_rounded,
-                      label: 'Profile',
+                      label: c.profile,
                       index: 4,
                     ),
                   ],

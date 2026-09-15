@@ -21,10 +21,11 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: _buildAppBar(context),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
+      bottomNavigationBar: _buildBottomFooter(context),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,9 +51,8 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
                 ],
               ),
             ),
-          ),
-          _buildBottomFooter(context),
-        ],
+          ],
+        ),
       ),
     );
   }
