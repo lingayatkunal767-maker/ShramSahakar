@@ -22,7 +22,6 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: _buildAppBar(context),
-      bottomNavigationBar: _buildFooter(context),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -43,10 +42,10 @@ class _FinalBillScreenState extends State<FinalBillScreen> {
                   _buildTotalCard(),
                   const SizedBox(height: 16),
                   _buildConfirmCheckbox(),
-                  const SizedBox(height: 24),
                 ],
               ),
             ),
+            _buildFooter(context),
           ],
         ),
       ),

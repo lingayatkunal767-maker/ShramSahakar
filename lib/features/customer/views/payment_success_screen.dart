@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'rate_review_screen.dart';
+import 'booking_tracking_screen.dart';
 import 'customer_main_screen.dart' as customer_home;
 
 class PaymentSuccessScreen extends StatelessWidget {
@@ -12,12 +13,14 @@ class PaymentSuccessScreen extends StatelessWidget {
   final String workerName;
   final String? service;
   final String paymentMethod;
+  final bool isFinalPayment;
 
   const PaymentSuccessScreen({
     super.key,
     this.workerName = 'Ramesh Patil',
     this.service,
     this.paymentMethod = 'UPI',
+    this.isFinalPayment = false,
   });
 
   @override
@@ -61,7 +64,7 @@ class PaymentSuccessScreen extends StatelessWidget {
       elevation: 0,
       scrolledUnderElevation: 0,
       leading: IconButton(icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2183)), onPressed: () => Navigator.pop(context)),
-      title: Text('Requests', style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
+      title: Text('Payment Success', style: GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w700, color: const Color(0xFF3B0764))),
       actions: [
         IconButton(icon: const Icon(Icons.notifications_none, color: Color(0xFF4B2183)), onPressed: () {}),
         const CircleAvatar(radius: 16, backgroundColor: Color(0xFF4B2183), child: Icon(Icons.person, color: Colors.white, size: 18)),
@@ -151,16 +154,25 @@ class PaymentSuccessScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(14),
             child: Column(children: [
-              _paidRow(c.inspectionCharge, '₹100'),
-              const SizedBox(height: 8),
-              _paidRow(c.finalServiceAmount, '₹550'),
-              const Divider(height: 20, color: Color(0xFFE5E7EB)),
-              _detailRow(c.totalProjectCost, '₹650'),
-              const SizedBox(height: 8),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('Total Paid', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
-                Text('₹650', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w800, color: const Color(0xFF16A34A))),
-              ]),
+              if (!isFinalPayment) ...[
+                _paidRow('Visiting Charge', '₹100'),
+                const Divider(height: 20, color: Color(0xFFE5E7EB)),
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Text('Total Paid', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                  Text('₹100', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w800, color: const Color(0xFF16A34A))),
+                ]),
+              ] else ...[
+                _paidRow(c.inspectionCharge, '₹100'),
+                const SizedBox(height: 8),
+                _paidRow(c.finalServiceAmount, '₹550'),
+                const Divider(height: 20, color: Color(0xFFE5E7EB)),
+                _detailRow(c.totalProjectCost, '₹650'),
+                const SizedBox(height: 8),
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Text('Total Paid', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                  Text('₹650', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w800, color: const Color(0xFF16A34A))),
+                ]),
+              ],
             ]),
           ),
         ],
@@ -221,8 +233,8 @@ class PaymentSuccessScreen extends StatelessWidget {
         const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 18),
         const SizedBox(width: 10),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Service Completed & Bill Paid', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF166534))),
-          Text('Your payment has been recorded successfully. No dues remain.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF166534), height: 1.3)),
+          Text(isFinalPayment ? 'Service Completed & Bill Paid' : 'Visiting Charge Paid', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF166534))),
+          Text(isFinalPayment ? 'Your payment has been recorded successfully. No dues remain.' : 'Your visiting charge of ₹100 has been received successfully.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF166534), height: 1.3)),
         ])),
       ]),
     );
@@ -236,16 +248,28 @@ class PaymentSuccessScreen extends StatelessWidget {
         children: [
           Text('NEXT STEPS', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF4B5563), letterSpacing: 0.5)),
           const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _stepItem(Icons.check_circle, 'Pay', true, false),
-              _stepLine(true),
-              _stepItem(Icons.star_border, c.review, false, true),
-              _stepLine(false),
-              _stepItem(Icons.receipt_outlined, c.invoice, false, false),
-            ],
-          ),
+          if (isFinalPayment)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _stepItem(Icons.check_circle, 'Pay', true, false),
+                _stepLine(true),
+                _stepItem(Icons.star_border, c.review, false, true),
+                _stepLine(false),
+                _stepItem(Icons.receipt_outlined, c.invoice, false, false),
+              ],
+            )
+          else
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _stepItem(Icons.check_circle, 'Pay', true, false),
+                _stepLine(true),
+                _stepItem(Icons.location_on, 'Track', false, true),
+                _stepLine(false),
+                _stepItem(Icons.handyman, 'Service', false, false),
+              ],
+            ),
         ],
       ),
     );
@@ -272,42 +296,80 @@ class PaymentSuccessScreen extends StatelessWidget {
   }
 
   Widget _buildActionButtons(BuildContext context) {
-    return Column(children: [
-      SizedBox(
-        width: double.infinity,
-        child: ElevatedButton.icon(
-          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => RateReviewScreen(workerName: workerName, service: service ?? languageProvider.customerStrings.kitchenSinkRepair))),
-          icon: const Icon(Icons.star_border, size: 18),
-          label: Text('Rate & Review Worker', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF4B2183),
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(vertical: 15),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+    if (isFinalPayment) {
+      return Column(children: [
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => RateReviewScreen(workerName: workerName, service: service ?? languageProvider.customerStrings.kitchenSinkRepair))),
+            icon: const Icon(Icons.star_border, size: 18),
+            label: Text('Rate & Review Worker', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF4B2183),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 15),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            ),
           ),
         ),
-      ),
-      const SizedBox(height: 10),
-      SizedBox(
-        width: double.infinity,
-        child: OutlinedButton(
-          onPressed: () {
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (_) => const customer_home.CustomerMainScreen(initialIndex: 1)),
-              (route) => false,
-            );
-          },
-          style: OutlinedButton.styleFrom(
-            side: const BorderSide(color: Color(0xFFD1D5DB)),
-            foregroundColor: const Color(0xFF374151),
-            padding: const EdgeInsets.symmetric(vertical: 15),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton(
+            onPressed: () {
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (_) => const customer_home.CustomerMainScreen(initialIndex: 0)),
+                (route) => false,
+              );
+            },
+            style: OutlinedButton.styleFrom(
+              side: const BorderSide(color: Color(0xFFD1D5DB)),
+              foregroundColor: const Color(0xFF374151),
+              padding: const EdgeInsets.symmetric(vertical: 15),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            ),
+            child: Text('Back to Home', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600)),
           ),
-          child: Text('View Booking Details', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600)),
         ),
-      ),
-    ]);
+      ]);
+    } else {
+      return Column(children: [
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const BookingTrackingScreen())),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF4B2183),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 15),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            ),
+            child: Text('Proceed to Booking Tracking', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700)),
+          ),
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton(
+            onPressed: () {
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (_) => const customer_home.CustomerMainScreen(initialIndex: 0)),
+                (route) => false,
+              );
+            },
+            style: OutlinedButton.styleFrom(
+              side: const BorderSide(color: Color(0xFFD1D5DB)),
+              foregroundColor: const Color(0xFF374151),
+              padding: const EdgeInsets.symmetric(vertical: 15),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            ),
+            child: Text('Back to Home', style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600)),
+          ),
+        ),
+      ]);
+    }
   }
 
   Widget _buildBottomNav(BuildContext context) {
