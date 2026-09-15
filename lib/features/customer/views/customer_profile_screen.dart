@@ -350,14 +350,18 @@ class _CustomerProfileScreenState extends State<CustomerProfileScreen> {
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Row(
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
                                   const Icon(Icons.edit_rounded, color: Color(0xFF3812A6), size: 12),
                                   const SizedBox(width: 4),
-                                  Text(languageProvider.customerStrings.edit,
-                                    style: GoogleFonts.inter(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                      color: const Color(0xFF3812A6),
+                                  Flexible(
+                                    child: Text(languageProvider.customerStrings.edit,
+                                      style: GoogleFonts.inter(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: const Color(0xFF3812A6),
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
                                 ],

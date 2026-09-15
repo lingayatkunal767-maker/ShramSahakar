@@ -293,21 +293,24 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('Visiting: ₹100', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
-                                  const SizedBox(height: 2),
-                                  Text('Working: ₹400', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
-                                ],
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text('Visiting: ₹100', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
+                                    const SizedBox(height: 2),
+                                    Text('Working: ₹400', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                                  ],
+                                ),
                               ),
+                              const SizedBox(width: 8),
                               ElevatedButton(
                                 onPressed: onBookNow,
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xFF4B2183),
                                   foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                                   minimumSize: Size.zero,
                                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 ),
@@ -459,21 +462,24 @@ class AiRecommendedWorkersScreen extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('Visiting: $visitingPrice', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
-                                  const SizedBox(height: 2),
-                                  Text('Working: $workingPrice', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
-                                ],
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text('Visiting: $visitingPrice', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
+                                    const SizedBox(height: 2),
+                                    Text('Working: $workingPrice', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF111827))),
+                                  ],
+                                ),
                               ),
+                              const SizedBox(width: 8),
                               ElevatedButton(
                                 onPressed: onBookNow,
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xFF4B2183),
                                   foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                                   minimumSize: Size.zero,
                                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 ),

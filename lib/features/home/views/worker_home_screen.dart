@@ -45,56 +45,53 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   }
 
   Widget _buildScaffold(BuildContext context, WorkerStrings s) {
+    final List<Widget> screens = [
+      SafeArea(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 14),
+                _buildAppBar(s),
+                const SizedBox(height: 18),
+                _buildGreeting(s),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(flex: 3, child: _buildAvailabilityCard(s)),
+                    const SizedBox(width: 10),
+                    Expanded(flex: 2, child: _buildEmergencyJobsCard(s)),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                _buildTodaysSummary(s),
+                const SizedBox(height: 20),
+                _buildCurrentJobSection(s),
+                const SizedBox(height: 20),
+                _buildUpcomingBookingBanner(s),
+                const SizedBox(height: 20),
+                _buildNewServiceRequestSection(s),
+                const SizedBox(height: 28),
+              ],
+            ),
+          ),
+        ),
+      ),
+      WorkerJobsScreen(onBack: () => setState(() => _currentIndex = 0)),
+      WorkerEarningsScreen(onBack: () => setState(() => _currentIndex = 0)),
+      WorkerWelfareScreen(onBack: () => setState(() => _currentIndex = 0)),
+      const WorkerProfileScreen(),
+    ];
+
     return Scaffold(
       backgroundColor: bgGray,
-      body: _currentIndex == 4
-          ? const WorkerProfileScreen()
-          : _currentIndex == 3
-              ? WorkerWelfareScreen(
-                  onBack: () => setState(() => _currentIndex = 0),
-                )
-              : _currentIndex == 2
-                  ? WorkerEarningsScreen(
-                      onBack: () => setState(() => _currentIndex = 0),
-                    )
-                  : _currentIndex == 1
-                      ? WorkerJobsScreen(
-                          onBack: () => setState(() => _currentIndex = 0),
-                        )
-                      : SafeArea(
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 14),
-                      _buildAppBar(s),
-                      const SizedBox(height: 18),
-                      _buildGreeting(s),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          Expanded(flex: 3, child: _buildAvailabilityCard(s)),
-                          const SizedBox(width: 10),
-                          Expanded(flex: 2, child: _buildEmergencyJobsCard(s)),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      _buildTodaysSummary(s),
-                      const SizedBox(height: 20),
-                      _buildCurrentJobSection(s),
-                      const SizedBox(height: 20),
-                      _buildUpcomingBookingBanner(s),
-                      const SizedBox(height: 20),
-                      _buildNewServiceRequestSection(s),
-                      const SizedBox(height: 28),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+      body: IndexedStack(
+        index: _currentIndex,
+        children: screens,
+      ),
       bottomNavigationBar: _buildBottomNav(s),
     );
   }

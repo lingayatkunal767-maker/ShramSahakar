@@ -1,8 +1,8 @@
 import '../../../l10n/customer_strings.dart';
+import 'payment_success_screen.dart';
 import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'booking_tracking_screen.dart';
 
 class ConfirmVisitScreen extends StatefulWidget {
   const ConfirmVisitScreen({super.key});
@@ -396,23 +396,14 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
           width: double.infinity,
           child: ElevatedButton(
             onPressed: () {
-              showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: Text(c.paymentSuccessful),
-                  content: Text('Your visit is confirmed via $_selectedPaymentMethod!'),
-                  actions: [
-                    TextButton(
-                      onPressed: () {
-                        Navigator.pop(context); // close dialog
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => const BookingTrackingScreen()),
-                        );
-                      },
-                      child: Text(c.trackWorker),
-                    ),
-                  ],
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => PaymentSuccessScreen(
+                    workerName: 'Worker',
+                    service: 'Visit & Inspection',
+                    paymentMethod: _selectedPaymentMethod,
+                  ),
                 ),
               );
             },
