@@ -25,7 +25,6 @@ dependencies:
   # Hardware/Location & Media
   geolocator: ^11.0.0
   permission_handler: ^11.3.1
-  google_maps_flutter: ^2.7.0
   image_picker: ^1.2.3
 
   # UI & Formatting
@@ -37,6 +36,9 @@ dependencies:
   pinput: ^6.0.2
   fl_chart: ^1.2.0
   speech_to_text: ^7.4.0
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:
