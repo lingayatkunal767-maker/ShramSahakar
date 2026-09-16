@@ -106,6 +106,12 @@ class VoiceNavigationService extends ChangeNotifier {
     'rate_review': 'Rate and review screen. Please share your feedback and rate the worker\'s performance out of five stars.',
     'service_in_progress': 'Service in progress. The worker is currently doing the job. You can view the estimated completion time on this screen.',
     'work_completed': 'Work completed. The worker has successfully finished the service. You can now proceed to view the invoice and make the final payment.',
+    'worker_home': 'Worker Home screen. Here you can see your daily summary, manage your availability, and view new service requests.',
+    'worker_availability': 'Availability Toggle. Turn this on to receive new service requests. Turn it off if you are not available to work.',
+    'worker_emergency_jobs': 'Emergency Jobs. Tap here to view high priority jobs that need immediate attention.',
+    'worker_todays_summary': 'Today\'s Summary. This section shows your total earnings and jobs completed today.',
+    'worker_current_job': 'Current Job. Shows the details of the service request you are currently working on.',
+    'worker_new_request': 'New Service Request. You have a new booking request. Tap view request to see the details.',
   };
 
   static const Map<String, String> _hiStrings = {
@@ -126,6 +132,12 @@ class VoiceNavigationService extends ChangeNotifier {
     'rate_review': 'रेट और रिव्यू स्क्रीन। कृपया अपनी प्रतिक्रिया साझा करें और वर्कर के काम को पांच में से स्टार दें।',
     'service_in_progress': 'सेवा चल रही है। वर्कर अभी काम कर रहा है। आप यहाँ काम पूरा होने का अनुमानित समय देख सकते हैं।',
     'work_completed': 'काम पूरा हुआ। वर्कर ने सफलतापूर्वक सेवा समाप्त कर ली है। अब आप इनवॉइस देख सकते हैं और भुगतान कर सकते हैं।',
+    'worker_home': 'वर्कर होम स्क्रीन। यहाँ आप अपना दैनिक सारांश देख सकते हैं, अपनी उपलब्धता बदल सकते हैं, और नए सेवा अनुरोध देख सकते हैं।',
+    'worker_availability': 'उपलब्धता टॉगल। नए सेवा अनुरोध प्राप्त करने के लिए इसे चालू करें। यदि आप काम के लिए उपलब्ध नहीं हैं तो इसे बंद कर दें।',
+    'worker_emergency_jobs': 'आपातकालीन नौकरियां। उच्च प्राथमिकता वाली नौकरियां देखने के लिए यहां टैप करें जिन्हें तुरंत ध्यान देने की आवश्यकता है।',
+    'worker_todays_summary': 'आज का सारांश। यह भाग आपकी आज की कुल कमाई और पूरे किए गए काम दिखाता है।',
+    'worker_current_job': 'वर्तमान काम। उस सेवा अनुरोध का विवरण दिखाता है जिस पर आप वर्तमान में काम कर रहे हैं।',
+    'worker_new_request': 'नया सेवा अनुरोध। आपके पास एक नया बुकिंग अनुरोध है। विवरण देखने के लिए अनुरोध देखें पर टैप करें।',
   };
 
   static const Map<String, String> _mrStrings = {
@@ -146,5 +158,11 @@ class VoiceNavigationService extends ChangeNotifier {
     'rate_review': 'रेट आणि रिव्ह्यू स्क्रीन. कृपया आपला अभिप्राय सामायिक करा आणि कामगाराला पाच पैकी स्टार द्या.',
     'service_in_progress': 'सेवा सुरू आहे. कामगार सध्या काम करत आहे. काम पूर्ण होण्याची अंदाजित वेळ आपण येथे पाहू शकता.',
     'work_completed': 'काम पूर्ण झाले. कामगाराने यशस्वीरित्या सेवा पूर्ण केली आहे. आता आपण इनव्हॉइस पाहू शकता आणि पेमेंट करू शकता.',
+    'worker_home': 'वर्कर होम स्क्रीन. येथे आपण आपला दैनंदिन सारांश पाहू शकता, आपली उपलब्धता बदलू शकता आणि नवीन सेवा विनंत्या पाहू शकता.',
+    'worker_availability': 'उपलब्धता टॉगल. नवीन सेवा विनंत्या प्राप्त करण्यासाठी हे चालू करा. आपण कामासाठी उपलब्ध नसल्यास ते बंद करा.',
+    'worker_emergency_jobs': 'आणीबाणीच्या नोकर्‍या. उच्च प्राधान्य असलेल्या नोकर्‍या पाहण्यासाठी येथे टॅप करा ज्यावर त्वरित लक्ष देणे आवश्यक आहे.',
+    'worker_todays_summary': 'आजचा सारांश. हा भाग तुमची आजची एकूण कमाई आणि पूर्ण झालेली कामे दाखवतो.',
+    'worker_current_job': 'सध्याचे काम. तुम्ही सध्या ज्या सेवा विनंतीवर काम करत आहात त्याचे तपशील दाखवते.',
+    'worker_new_request': 'नवीन सेवा विनंती. तुमच्याकडे नवीन बुकिंग विनंती आहे. तपशील पाहण्यासाठी विनंती पहा वर टॅप करा.',
   };
 }

@@ -26,6 +26,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   bool _emergencyMode = false;
   bool _earningsVisible = false;
   int _currentIndex = 0;
+  Offset _fabPosition = const Offset(300, 600);
 
   static const Color primaryPurple = Color(0xFF5B1FA8);
   static const Color tealBg = Color(0xFF86F2E4);
@@ -88,29 +89,46 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       const WorkerProfileScreen(),
     ];
 
-    return Scaffold(
-      backgroundColor: bgGray,
-      body: IndexedStack(
-        index: _currentIndex,
-        children: screens,
-      ),
-      floatingActionButton: ListenableBuilder(
-        listenable: VoiceNavigationService.instance,
-        builder: (context, _) {
-          final isActive = VoiceNavigationService.instance.isVoiceNavigationActive;
-          return FloatingActionButton(
-            onPressed: () {
-              VoiceNavigationService.instance.toggleVoiceNavigation('main');
+    return Stack(
+      children: [
+        Scaffold(
+          backgroundColor: bgGray,
+          body: IndexedStack(
+            index: _currentIndex,
+            children: screens,
+          ),
+          bottomNavigationBar: _buildBottomNav(s),
+        ),
+        Positioned(
+          left: _fabPosition.dx,
+          top: _fabPosition.dy,
+          child: GestureDetector(
+            onPanUpdate: (details) {
+              setState(() {
+                _fabPosition = Offset(
+                  _fabPosition.dx + details.delta.dx,
+                  _fabPosition.dy + details.delta.dy,
+                );
+              });
             },
-            backgroundColor: isActive ? Colors.green : const Color(0xFF3812A6), // Premium purple
-            elevation: 4,
-            shape: const CircleBorder(),
-            child: Icon(isActive ? Icons.record_voice_over : Icons.voice_over_off, color: Colors.white, size: 28),
-          );
-        },
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      bottomNavigationBar: _buildBottomNav(s),
+            child: ListenableBuilder(
+              listenable: VoiceNavigationService.instance,
+              builder: (context, _) {
+                final isActive = VoiceNavigationService.instance.isVoiceNavigationActive;
+                return FloatingActionButton(
+                  onPressed: () {
+                    VoiceNavigationService.instance.toggleVoiceNavigation('worker_home');
+                  },
+                  backgroundColor: isActive ? Colors.green : const Color(0xFF3812A6), // Premium purple
+                  elevation: 4,
+                  shape: const CircleBorder(),
+                  child: Icon(isActive ? Icons.record_voice_over : Icons.voice_over_off, color: Colors.white, size: 28),
+                );
+              },
+            ),
+          ),
+        ),
+      ],
     );
   }
 
