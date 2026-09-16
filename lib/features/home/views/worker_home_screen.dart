@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import 'package:google_fonts/google_fonts.dart';
+import 'package:sih_app/core/services/voice_navigation_service.dart';
 import 'worker_emergency_screen.dart';
 
 import '../../../l10n/language_provider.dart';
@@ -92,6 +94,22 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
         index: _currentIndex,
         children: screens,
       ),
+      floatingActionButton: ListenableBuilder(
+        listenable: VoiceNavigationService.instance,
+        builder: (context, _) {
+          final isActive = VoiceNavigationService.instance.isVoiceNavigationActive;
+          return FloatingActionButton(
+            onPressed: () {
+              VoiceNavigationService.instance.toggleVoiceNavigation('main');
+            },
+            backgroundColor: isActive ? Colors.green : const Color(0xFF3812A6), // Premium purple
+            elevation: 4,
+            shape: const CircleBorder(),
+            child: Icon(isActive ? Icons.record_voice_over : Icons.voice_over_off, color: Colors.white, size: 28),
+          );
+        },
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       bottomNavigationBar: _buildBottomNav(s),
     );
   }
@@ -107,7 +125,8 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               'assets/images/shramsahakar_logo_new.png',
               height: 42,
               fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => const Icon(Icons.handyman, color: Colors.grey),
+              errorBuilder: (_, __, ___) =>
+                  const Icon(Icons.handyman, color: Colors.grey),
             ),
             const SizedBox(width: 10),
             Column(
@@ -126,7 +145,8 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                     ),
                     const SizedBox(width: 5),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
                         color: const Color(0xFFF1DBFF),
                         borderRadius: BorderRadius.circular(4),
@@ -163,12 +183,16 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(13),
-                boxShadow: const [BoxShadow(color: cardShadow, blurRadius: 8, offset: Offset(0, 2))],
+                boxShadow: const [
+                  BoxShadow(
+                      color: cardShadow, blurRadius: 8, offset: Offset(0, 2))
+                ],
               ),
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  const Icon(Icons.notifications_none_rounded, color: Color(0xFF191C1E), size: 22),
+                  const Icon(Icons.notifications_none_rounded,
+                      color: Color(0xFF191C1E), size: 22),
                   Positioned(
                     top: 9,
                     right: 9,
@@ -188,7 +212,10 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             const SizedBox(width: 8),
             GestureDetector(
               onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkerEmergencyScreen()));
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => const WorkerEmergencyScreen()));
               },
               child: Container(
                 width: 42,
@@ -196,7 +223,12 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 decoration: BoxDecoration(
                   color: const Color(0xFFFF0000), // Vibrant Emergency Red
                   borderRadius: BorderRadius.circular(13),
-                  boxShadow: [BoxShadow(color: const Color(0xFFFF0000).withValues(alpha: 0.5), blurRadius: 10, offset: const Offset(0, 4))],
+                  boxShadow: [
+                    BoxShadow(
+                        color: const Color(0xFFFF0000).withValues(alpha: 0.5),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4))
+                  ],
                 ),
                 child: Center(
                   child: Text(
@@ -241,7 +273,8 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.verified_rounded, color: Color(0xFF006F66), size: 14),
+              const Icon(Icons.verified_rounded,
+                  color: Color(0xFF006F66), size: 14),
               const SizedBox(width: 5),
               Text(
                 s.verifiedWorkerMember,
@@ -266,7 +299,9 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: const [BoxShadow(color: cardShadow, blurRadius: 8, offset: Offset(0, 2))],
+        boxShadow: const [
+          BoxShadow(color: cardShadow, blurRadius: 8, offset: Offset(0, 2))
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,7 +342,12 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   color: _isAvailable ? greenColor : const Color(0xFF9CA3AF),
                   shape: BoxShape.circle,
                   boxShadow: _isAvailable
-                      ? [BoxShadow(color: greenColor.withValues(alpha: 0.4), blurRadius: 4, spreadRadius: 1)]
+                      ? [
+                          BoxShadow(
+                              color: greenColor.withValues(alpha: 0.4),
+                              blurRadius: 4,
+                              spreadRadius: 1)
+                        ]
                       : null,
                 ),
               ),
@@ -428,25 +468,35 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(child: _buildSummaryCard(
+              Expanded(
+                  child: _buildSummaryCard(
                 label: s.jobs,
                 icon: Icons.assignment_outlined,
                 iconColor: primaryPurple,
                 valueWidget: Text(
                   '2',
-                  style: GoogleFonts.inter(fontSize: 32, fontWeight: FontWeight.w800, color: const Color(0xFF191C1E), letterSpacing: -1),
+                  style: GoogleFonts.inter(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w800,
+                      color: const Color(0xFF191C1E),
+                      letterSpacing: -1),
                 ),
                 subLabel: s.assigned,
                 accent: const Color(0xFFF1DBFF),
               )),
               const SizedBox(width: 10),
-              Expanded(child: _buildSummaryCard(
+              Expanded(
+                  child: _buildSummaryCard(
                 label: s.done,
                 icon: Icons.check_circle_outline_rounded,
                 iconColor: const Color(0xFF006A61),
                 valueWidget: Text(
                   '1',
-                  style: GoogleFonts.inter(fontSize: 32, fontWeight: FontWeight.w800, color: const Color(0xFF006A61), letterSpacing: -1),
+                  style: GoogleFonts.inter(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w800,
+                      color: const Color(0xFF006A61),
+                      letterSpacing: -1),
                 ),
                 subLabel: s.completed,
                 accent: const Color(0xFFDCFDF6),
@@ -473,7 +523,9 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: const [BoxShadow(color: cardShadow, blurRadius: 8, offset: Offset(0, 2))],
+        boxShadow: const [
+          BoxShadow(color: cardShadow, blurRadius: 8, offset: Offset(0, 2))
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -484,12 +536,17 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             children: [
               Text(
                 label,
-                style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF6B7280), letterSpacing: 0.5),
+                style: GoogleFonts.inter(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF6B7280),
+                    letterSpacing: 0.5),
               ),
               Container(
                 width: 24,
                 height: 24,
-                decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(6)),
+                decoration: BoxDecoration(
+                    color: accent, borderRadius: BorderRadius.circular(6)),
                 child: Icon(icon, color: iconColor, size: 13),
               ),
             ],
@@ -497,7 +554,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           const SizedBox(height: 6),
           valueWidget,
           const SizedBox(height: 1),
-          Text(subLabel, style: GoogleFonts.inter(fontSize: 10, color: const Color(0xFF9CA3AF), fontWeight: FontWeight.w500)),
+          Text(subLabel,
+              style: GoogleFonts.inter(
+                  fontSize: 10,
+                  color: const Color(0xFF9CA3AF),
+                  fontWeight: FontWeight.w500)),
         ],
       ),
     );
@@ -509,7 +570,9 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: const [BoxShadow(color: cardShadow, blurRadius: 8, offset: Offset(0, 2))],
+        boxShadow: const [
+          BoxShadow(color: cardShadow, blurRadius: 8, offset: Offset(0, 2))
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -520,16 +583,25 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             children: [
               Text(
                 s.earnings,
-                style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF6B7280), letterSpacing: 0.5),
+                style: GoogleFonts.inter(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF6B7280),
+                    letterSpacing: 0.5),
               ),
               GestureDetector(
-                onTap: () => setState(() => _earningsVisible = !_earningsVisible),
+                onTap: () =>
+                    setState(() => _earningsVisible = !_earningsVisible),
                 child: Container(
                   width: 24,
                   height: 24,
-                  decoration: BoxDecoration(color: const Color(0xFFF4F6F9), borderRadius: BorderRadius.circular(6)),
+                  decoration: BoxDecoration(
+                      color: const Color(0xFFF4F6F9),
+                      borderRadius: BorderRadius.circular(6)),
                   child: Icon(
-                    _earningsVisible ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                    _earningsVisible
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
                     color: const Color(0xFF6B7280),
                     size: 13,
                   ),
@@ -546,11 +618,6 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               color: const Color(0xFF191C1E),
               letterSpacing: -0.5,
             ),
-          ),
-          const SizedBox(height: 1),
-          Text(
-            s.dividendPool,
-            style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFF006A61)),
           ),
         ],
       ),
@@ -578,7 +645,8 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 Container(
                   width: 7,
                   height: 7,
-                  decoration: const BoxDecoration(color: primaryPurple, shape: BoxShape.circle),
+                  decoration: const BoxDecoration(
+                      color: primaryPurple, shape: BoxShape.circle),
                 ),
               ],
             ),
@@ -590,7 +658,10 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               ),
               child: Text(
                 s.activeDispatch,
-                style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: primaryPurple),
+                style: GoogleFonts.inter(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: primaryPurple),
               ),
             ),
           ],
@@ -601,7 +672,9 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(18),
-            boxShadow: const [BoxShadow(color: cardShadow, blurRadius: 10, offset: Offset(0, 3))],
+            boxShadow: const [
+              BoxShadow(color: cardShadow, blurRadius: 10, offset: Offset(0, 3))
+            ],
           ),
           child: Column(
             children: [
@@ -614,7 +687,8 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                       color: const Color(0xFFF1DBFF),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(Icons.plumbing_rounded, color: primaryPurple, size: 20),
+                    child: const Icon(Icons.plumbing_rounded,
+                        color: primaryPurple, size: 20),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -623,31 +697,43 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                       children: [
                         Text(
                           s.plumbingService,
-                          style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+                          style: GoogleFonts.inter(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF191C1E)),
                         ),
                         Text(
                           s.amitSharma,
-                          style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: const Color(0xFF6B7280)),
+                          style: GoogleFonts.inter(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w500,
+                              color: const Color(0xFF6B7280)),
                         ),
                       ],
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: primaryPurple,
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
                       s.onTheWay,
-                      style: GoogleFonts.inter(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.3),
+                      style: GoogleFonts.inter(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.3),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 10),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 decoration: BoxDecoration(
                   color: bgGray,
                   borderRadius: BorderRadius.circular(12),
@@ -657,12 +743,16 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                     Expanded(
                       child: Row(
                         children: [
-                          const Icon(Icons.location_on_outlined, color: primaryPurple, size: 13),
+                          const Icon(Icons.location_on_outlined,
+                              color: primaryPurple, size: 13),
                           const SizedBox(width: 5),
                           Flexible(
                             child: Text(
                               s.greenwoodHeightsFlat402,
-                              style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF191C1E), fontWeight: FontWeight.w500),
+                              style: GoogleFonts.inter(
+                                  fontSize: 11,
+                                  color: const Color(0xFF191C1E),
+                                  fontWeight: FontWeight.w500),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -672,15 +762,24 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                     Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 7, vertical: 3),
                           decoration: BoxDecoration(
                             color: tealBg,
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: Text(s.distance2_4km, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006A61))),
+                          child: Text(s.distance2_4km,
+                              style: GoogleFonts.inter(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: const Color(0xFF006A61))),
                         ),
                         const SizedBox(width: 8),
-                        Text(s.inMins, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF4C4452))),
+                        Text(s.inMins,
+                            style: GoogleFonts.inter(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF4C4452))),
                       ],
                     ),
                   ],
@@ -693,20 +792,24 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const WorkerEnrouteScreen()),
+                      MaterialPageRoute(
+                          builder: (_) => const WorkerEnrouteScreen()),
                     );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: primaryPurple,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 10),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
                     elevation: 0,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(s.viewJobDetails, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700)),
+                      Text(s.viewJobDetails,
+                          style: GoogleFonts.inter(
+                              fontSize: 13, fontWeight: FontWeight.w700)),
                       const SizedBox(width: 6),
                       const Icon(Icons.arrow_forward_rounded, size: 14),
                     ],
@@ -741,7 +844,8 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               color: Colors.white.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.calendar_today_rounded, color: Colors.white, size: 18),
+            child: const Icon(Icons.calendar_today_rounded,
+                color: Colors.white, size: 18),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -750,11 +854,17 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               children: [
                 Text(
                   s.upcomingBooking,
-                  style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white),
+                  style: GoogleFonts.inter(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white),
                 ),
                 Text(
                   s.electricalRepairToday,
-                  style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w400, color: Colors.white.withValues(alpha: 0.7)),
+                  style: GoogleFonts.inter(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.white.withValues(alpha: 0.7)),
                 ),
               ],
             ),
@@ -765,10 +875,15 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               color: tealBg,
               borderRadius: BorderRadius.circular(999),
             ),
-            child: Text(s.oneNew, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006F66))),
+            child: Text(s.oneNew,
+                style: GoogleFonts.inter(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF006F66))),
           ),
           const SizedBox(width: 6),
-          const Icon(Icons.chevron_right_rounded, color: Colors.white54, size: 18),
+          const Icon(Icons.chevron_right_rounded,
+              color: Colors.white54, size: 18),
         ],
       ),
     );
@@ -788,15 +903,25 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   Flexible(
                     child: Text(
                       s.newServiceRequest,
-                      style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+                      style: GoogleFonts.inter(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF191C1E)),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const SizedBox(width: 8),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(color: tealBg, borderRadius: BorderRadius.circular(999)),
-                    child: Text(s.oneNew, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF006F66))),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                        color: tealBg,
+                        borderRadius: BorderRadius.circular(999)),
+                    child: Text(s.oneNew,
+                        style: GoogleFonts.inter(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF006F66))),
                   ),
                 ],
               ),
@@ -804,7 +929,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             const SizedBox(width: 8),
             Text(
               s.coopDirect,
-              style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: primaryPurple, letterSpacing: 0.3),
+              style: GoogleFonts.inter(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  color: primaryPurple,
+                  letterSpacing: 0.3),
             ),
           ],
         ),
@@ -814,7 +943,9 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(18),
-            boxShadow: const [BoxShadow(color: cardShadow, blurRadius: 10, offset: Offset(0, 3))],
+            boxShadow: const [
+              BoxShadow(color: cardShadow, blurRadius: 10, offset: Offset(0, 3))
+            ],
           ),
           child: Column(
             children: [
@@ -828,7 +959,8 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                       color: const Color(0xFFF1DBFF),
                       borderRadius: BorderRadius.circular(13),
                     ),
-                    child: const Icon(Icons.plumbing_rounded, color: primaryPurple, size: 22),
+                    child: const Icon(Icons.plumbing_rounded,
+                        color: primaryPurple, size: 22),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -841,25 +973,39 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                             Flexible(
                               child: Text(
                                 s.pipeLeakRepair,
-                                style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: const Color(0xFF191C1E)),
+                                style: GoogleFonts.inter(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                    color: const Color(0xFF191C1E)),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
                             const SizedBox(width: 8),
-                            Text(s.distance1_8km, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: primaryPurple)),
+                            Text(s.distance1_8km,
+                                style: GoogleFonts.inter(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    color: primaryPurple)),
                           ],
                         ),
                         const SizedBox(height: 2),
                         Text(
                           s.tapReplacementPipeInspection,
-                          style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280), fontWeight: FontWeight.w400),
+                          style: GoogleFonts.inter(
+                              fontSize: 11,
+                              color: const Color(0xFF6B7280),
+                              fontWeight: FontWeight.w400),
                         ),
                         const SizedBox(height: 5),
                         Row(
                           children: [
-                            const Icon(Icons.calendar_today_outlined, color: Color(0xFF6B7280), size: 12),
+                            const Icon(Icons.calendar_today_outlined,
+                                color: Color(0xFF6B7280), size: 12),
                             const SizedBox(width: 4),
-                            Text(s.today0200PM, style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF6B7280))),
+                            Text(s.today0200PM,
+                                style: GoogleFonts.inter(
+                                    fontSize: 11,
+                                    color: const Color(0xFF6B7280))),
                           ],
                         ),
                       ],
@@ -876,7 +1022,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   Flexible(
                     child: Text(
                       s.estPayout,
-                      style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF4C4452), letterSpacing: 0.2),
+                      style: GoogleFonts.inter(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF4C4452),
+                          letterSpacing: 0.2),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -901,14 +1051,19 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                       );
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
                         color: primaryPurple,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
                         s.viewRequest,
-                        style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: 0.1),
+                        style: GoogleFonts.inter(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                            letterSpacing: 0.1),
                       ),
                     ),
                   ),
@@ -926,7 +1081,10 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        boxShadow: [BoxShadow(color: Color(0x0D000000), blurRadius: 16, offset: Offset(0, -3))],
+        boxShadow: [
+          BoxShadow(
+              color: Color(0x0D000000), blurRadius: 16, offset: Offset(0, -3))
+        ],
       ),
       child: SafeArea(
         child: Padding(
@@ -936,7 +1094,8 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             children: [
               _buildNavItem(0, Icons.home_rounded, s.navHome),
               _buildNavItem(1, Icons.work_outline_rounded, s.navJobs),
-              _buildNavItem(2, Icons.account_balance_wallet_outlined, s.navEarnings),
+              _buildNavItem(
+                  2, Icons.account_balance_wallet_outlined, s.navEarnings),
               _buildNavItem(3, Icons.health_and_safety_outlined, s.navWelfare),
               _buildNavItem(4, Icons.person_outline_rounded, s.navProfile),
             ],
@@ -962,7 +1121,9 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: isSelected ? primaryPurple : const Color(0xFF9CA3AF), size: 22),
+            Icon(icon,
+                color: isSelected ? primaryPurple : const Color(0xFF9CA3AF),
+                size: 22),
             const SizedBox(height: 3),
             Text(
               label,
