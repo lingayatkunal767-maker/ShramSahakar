@@ -1,0 +1,129 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_tts/flutter_tts.dart';
+import 'package:sih_app/l10n/language_provider.dart';
+
+class VoiceNavigationService extends ChangeNotifier {
+  VoiceNavigationService._();
+  static final VoiceNavigationService instance = VoiceNavigationService._();
+
+  final FlutterTts _flutterTts = FlutterTts();
+  
+  bool _isSpeaking = false;
+  bool _isVoiceNavigationActive = false;
+
+  bool get isVoiceNavigationActive => _isVoiceNavigationActive;
+  bool get isSpeaking => _isSpeaking;
+
+  /// Initializes TTS settings and tries to pick an Indian Female voice
+  Future<void> init() async {
+    await _flutterTts.setVolume(1.0);
+    // Slightly higher pitch generally sounds more female if the default is male
+    await _flutterTts.setPitch(1.2); 
+    await _flutterTts.setSpeechRate(0.5);
+    
+    _flutterTts.setStartHandler(() {
+      _isSpeaking = true;
+      notifyListeners();
+    });
+
+    _flutterTts.setCompletionHandler(() {
+      _isSpeaking = false;
+      notifyListeners();
+    });
+
+    _flutterTts.setErrorHandler((msg) {
+      _isSpeaking = false;
+      notifyListeners();
+    });
+  }
+
+  /// Toggles the global voice navigation guide mode
+  Future<void> toggleVoiceNavigation(String featureKey) async {
+    _isVoiceNavigationActive = !_isVoiceNavigationActive;
+    notifyListeners();
+
+    if (_isVoiceNavigationActive) {
+      // If just turned on, speak the current feature
+      await speakFeature(featureKey, force: true);
+    } else {
+      // If turned off, stop any ongoing speech
+      await stop();
+    }
+  }
+
+  /// Stops current speech
+  Future<void> stop() async {
+    await _flutterTts.stop();
+    _isSpeaking = false;
+    notifyListeners();
+  }
+
+  /// Speaks the description based on the feature key and current language
+  /// If [force] is true, it speaks regardless of [isVoiceNavigationActive].
+  /// Normally called in initState of pages, so it only speaks if active.
+  Future<void> speakFeature(String featureKey, {bool force = false}) async {
+    if (!_isVoiceNavigationActive && !force) return;
+
+    await stop(); // stop previous speech
+
+    final lang = languageProvider.lang;
+    String textToSpeak = '';
+    String ttsLocale = 'en-IN';
+
+    if (lang == 'hi') {
+      ttsLocale = 'hi-IN';
+      textToSpeak = _hiStrings[featureKey] ?? 'इस सुविधा का विवरण उपलब्ध नहीं है।';
+    } else if (lang == 'mr') {
+      ttsLocale = 'mr-IN';
+      textToSpeak = _mrStrings[featureKey] ?? 'या सुविधेचे वर्णन उपलब्ध नाही.';
+    } else {
+      ttsLocale = 'en-IN';
+      textToSpeak = _enStrings[featureKey] ?? 'Description for this feature is not available.';
+    }
+
+    // Attempt to set a specific voice if available, otherwise fallback to locale + pitch
+    await _flutterTts.setLanguage(ttsLocale);
+    await _flutterTts.speak(textToSpeak);
+  }
+
+  // --- Feature Strings Dictionary ---
+
+  static const Map<String, String> _enStrings = {
+    'main': 'Welcome to the dashboard. You can search for services, view active bookings, and explore categories. Tap on any service like Electrician or Plumber to proceed.',
+    'booking_tracking': 'Live tracking screen. You can track your worker\'s live location on the map, and see the estimated time of arrival.',
+    'chat': 'Chat screen. Here you can send text or voice messages to your worker. Type your message at the bottom and press send.',
+    'estimate_review': 'Estimate review screen. Please review the service charges and materials estimated by the worker. You can approve it or request changes.',
+    'inspection_in_progress': 'Inspection in progress. The worker has arrived and is currently inspecting the site. Please wait for them to provide the final estimate.',
+    'manual_invoice': 'Invoice screen. Please review the final bill details before making the payment. You can pay securely via UPI or cash.',
+    'payment_success': 'Payment successful. Your payment has been successfully received. Thank you for using our service!',
+    'rate_review': 'Rate and review screen. Please share your feedback and rate the worker\'s performance out of five stars.',
+    'service_in_progress': 'Service in progress. The worker is currently doing the job. You can view the estimated completion time on this screen.',
+    'work_completed': 'Work completed. The worker has successfully finished the service. You can now proceed to view the invoice and make the final payment.',
+  };
+
+  static const Map<String, String> _hiStrings = {
+    'main': 'डैशबोर्ड में आपका स्वागत है। यहाँ आप सेवाएँ खोज सकते हैं, अपनी बुकिंग देख सकते हैं, और इलेक्ट्रीशियन या प्लंबर जैसी श्रेणियों को चुन सकते हैं।',
+    'booking_tracking': 'लाइव ट्रैकिंग स्क्रीन। यहाँ आप नक्शे पर अपने वर्कर की लाइव लोकेशन देख सकते हैं, और आने का अनुमानित समय जान सकते हैं।',
+    'chat': 'चैट स्क्रीन। यहाँ आप अपने वर्कर को संदेश भेज सकते हैं। नीचे अपना संदेश टाइप करें और भेजें दबाएं।',
+    'estimate_review': 'अनुमान समीक्षा स्क्रीन। कृपया वर्कर द्वारा अनुमानित सर्विस चार्ज और सामग्री की जांच करें। आप इसे मंजूर कर सकते हैं या बदलाव मांग सकते हैं।',
+    'inspection_in_progress': 'निरीक्षण चल रहा है। वर्कर पहुँच गया है और साइट की जांच कर रहा है। कृपया उनके अनुमान का इंतजार करें।',
+    'manual_invoice': 'इनवॉइस स्क्रीन। कृपया भुगतान करने से पहले अंतिम बिल विवरण जांच लें। आप यूपीआई या नकद भुगतान कर सकते हैं।',
+    'payment_success': 'भुगतान सफल रहा। आपका भुगतान सफलतापूर्वक प्राप्त हो गया है। हमारी सेवा का उपयोग करने के लिए धन्यवाद!',
+    'rate_review': 'रेट और रिव्यू स्क्रीन। कृपया अपनी प्रतिक्रिया साझा करें और वर्कर के काम को पांच में से स्टार दें।',
+    'service_in_progress': 'सेवा चल रही है। वर्कर अभी काम कर रहा है। आप यहाँ काम पूरा होने का अनुमानित समय देख सकते हैं।',
+    'work_completed': 'काम पूरा हुआ। वर्कर ने सफलतापूर्वक सेवा समाप्त कर ली है। अब आप इनवॉइस देख सकते हैं और भुगतान कर सकते हैं।',
+  };
+
+  static const Map<String, String> _mrStrings = {
+    'main': 'डॅशबोर्डवर आपले स्वागत आहे. येथे आपण सेवा शोधू शकता, आपली सक्रिय बुकिंग पाहू शकता आणि इलेक्ट्रिशियन किंवा प्लंबर सारख्या श्रेणी निवडू शकता.',
+    'booking_tracking': 'लाइव्ह ट्रॅकिंग स्क्रीन. येथे आपण नकाशावर आपल्या कामगाराचे थेट लोकेशन पाहू शकता आणि त्यांच्या येण्याची अंदाजित वेळ पाहू शकता.',
+    'chat': 'चॅट स्क्रीन. येथे आपण आपल्या कामगाराला मेसेज पाठवू शकता. खाली आपला मेसेज टाइप करा आणि सेंड दाबा.',
+    'estimate_review': 'अंदाज पुनरावलोकन स्क्रीन. कृपया कामगाराने दिलेल्या सर्व्हिस चार्ज आणि साहित्याच्या अंदाजाची तपासणी करा. आपण मंजूर करू शकता किंवा बदल सांगू शकता.',
+    'inspection_in_progress': 'तपासणी सुरू आहे. कामगार आला आहे आणि साइटची तपासणी करत आहे. कृपया त्यांच्या अंदाजाची प्रतीक्षा करा.',
+    'manual_invoice': 'इनव्हॉइस स्क्रीन. कृपया पेमेंट करण्यापूर्वी अंतिम बिलाचा तपशील तपासा. आपण यूपीआय किंवा रोख पेमेंट करू शकता.',
+    'payment_success': 'पेमेंट यशस्वी झाले. आपले पेमेंट यशस्वीरित्या प्राप्त झाले आहे. आमच्या सेवेचा वापर केल्याबद्दल धन्यवाद!',
+    'rate_review': 'रेट आणि रिव्ह्यू स्क्रीन. कृपया आपला अभिप्राय सामायिक करा आणि कामगाराला पाच पैकी स्टार द्या.',
+    'service_in_progress': 'सेवा सुरू आहे. कामगार सध्या काम करत आहे. काम पूर्ण होण्याची अंदाजित वेळ आपण येथे पाहू शकता.',
+    'work_completed': 'काम पूर्ण झाले. कामगाराने यशस्वीरित्या सेवा पूर्ण केली आहे. आता आपण इनव्हॉइस पाहू शकता आणि पेमेंट करू शकता.',
+  };
+}

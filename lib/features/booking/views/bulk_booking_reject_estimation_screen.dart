@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../l10n/customer_strings.dart';
+import '../../../l10n/language_provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class BulkBookingRejectEstimationScreen extends StatefulWidget {
@@ -9,20 +12,19 @@ class BulkBookingRejectEstimationScreen extends StatefulWidget {
 }
 
 class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEstimationScreen> {
-  String _selectedReason = 'Estimation is too high';
+  int _selectedReasonIndex = 0;
 
-  final List<String> _reasons = [
-    'Estimation is too high',
-    'Some services/charges are not required',
-    'Material cost is too high',
-    'Worker count is more than required',
-    'Need changes in services or workers',
-    'Other (Please specify)',
-  ];
+
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+
+    
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final s = CustomerStrings.of(languageProvider.lang);
+        return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       appBar: AppBar(
         backgroundColor: const Color(0xFFFAFAFA),
@@ -43,24 +45,26 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeader(),
+            _buildHeader(s),
             const SizedBox(height: 24),
-            _buildAlertCard(),
+            _buildAlertCard(s),
             const SizedBox(height: 24),
-            _buildRequestSummary(),
+            _buildRequestSummary(s),
             const SizedBox(height: 24),
-            _buildReasonSection(),
+            _buildReasonSection(s),
             const SizedBox(height: 24),
-            _buildInfoNote(),
+            _buildInfoNote(s),
             const SizedBox(height: 32),
-            _buildActionButtons(context),
+            _buildActionButtons(context, s),
           ],
         ),
       ),
+        );
+      },
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(CustomerStrings s) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -70,7 +74,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Reject Estimation',
+                s.rejectEstimationTitle,
                 style: GoogleFonts.inter(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
@@ -80,7 +84,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
               ),
               const SizedBox(height: 8),
               Text(
-                'Please let us know the reason for rejecting this estimation.',
+                s.pleaseLetUsKnowTheReason,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF6B7280),
@@ -180,7 +184,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
     );
   }
 
-  Widget _buildAlertCard() {
+  Widget _buildAlertCard(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -206,7 +210,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Estimation Rejected',
+                  s.estimationRejected,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -215,7 +219,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Your estimation will be sent back to the society manager for review and update.',
+                  s.estimationSentBack,
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     color: const Color(0xFF6B7280),
@@ -230,7 +234,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                'Request ID',
+                s.requestId,
                 style: GoogleFonts.inter(
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
@@ -239,7 +243,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
               ),
               const SizedBox(height: 4),
               Text(
-                'REQ-250520-',
+                s.reqPrefix,
                 style: GoogleFonts.inter(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
@@ -247,7 +251,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
                 ),
               ),
               Text(
-                '00123',
+                s.reqSuffix,
                 style: GoogleFonts.inter(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
@@ -261,7 +265,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
     );
   }
 
-  Widget _buildRequestSummary() {
+  Widget _buildRequestSummary(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -273,7 +277,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Request Summary',
+            s.requestSummary,
             style: GoogleFonts.inter(
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -283,47 +287,47 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
           const SizedBox(height: 24),
           _buildSummaryItem(
             icon: Icons.business,
-            title: 'Cooperative\nSociety',
-            value: 'Seva Shram Cooperative\nSociety',
+            title: s.cooperativeSociety,
+            value: s.sevaShramCooperativeSocietyMultiline,
           ),
           const SizedBox(height: 16),
           _buildSummaryItem(
             icon: Icons.home_rounded,
-            title: 'Work Purpose',
-            value: 'Household Work',
+            title: s.selectWorkPurpose,
+            value: s.householdWork,
           ),
           const SizedBox(height: 16),
           _buildSummaryItem(
             icon: Icons.business_center_outlined,
-            title: 'Services\nRequested',
-            value: 'Plumbing, Electrician,\nCarpenter',
-            subtitle: '3 Services',
+            title: s.servicesRequested,
+            value: s.plumbingElectricianCarpenterMultiline,
+            subtitle: s.threeServices,
           ),
           const SizedBox(height: 16),
           _buildSummaryItem(
             icon: Icons.group_outlined,
-            title: 'Worker\nArrangement',
-            value: 'I will select the number of\nworkers',
-            subtitle: 'Total Workers: 18',
+            title: s.workerArrangement,
+            value: s.iWillSelectTheNumberOfWorkers,
+            subtitle: s.totalWorkers18,
           ),
           const SizedBox(height: 16),
           _buildSummaryItem(
             icon: Icons.calendar_today_outlined,
-            title: 'Preferred Date &\nTime',
-            value: '20 May 2025, 10:00 AM –\n01:00 PM',
+            title: s.preferredDateSectionTitle,
+            value: s.date20May10to1,
           ),
           const SizedBox(height: 16),
           _buildSummaryItem(
             icon: Icons.location_on_outlined,
-            title: 'Work Location',
-            value: '123, Shanti Nagar, Near Sai\nMandir, Pune, Maharashtra\n411002',
+            title: s.workLocation,
+            value: s.puneAddressMultiline,
           ),
           const SizedBox(height: 16),
           const Divider(color: Color(0xFFE5E7EB)),
           const SizedBox(height: 16),
-          _buildAmountRow(Icons.description_outlined, 'Total Estimation', '₹53,000', const Color(0xFF111827)),
+          _buildAmountRow(Icons.description_outlined, s.totalEstimation, s.rupee53000, const Color(0xFF111827)),
           const SizedBox(height: 12),
-          _buildAmountRow(Icons.account_balance_wallet_outlined, 'Advance Paid (25%)', '₹13,250', const Color(0xFF10B981)),
+          _buildAmountRow(Icons.account_balance_wallet_outlined, s.advancePaid25, s.rupee13250, const Color(0xFF10B981)),
         ],
       ),
     );
@@ -425,12 +429,12 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
     );
   }
 
-  Widget _buildReasonSection() {
+  Widget _buildReasonSection(CustomerStrings s) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Reason for Rejection',
+          s.reasonForRejection,
           style: GoogleFonts.inter(
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -439,7 +443,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
         ),
         const SizedBox(height: 4),
         Text(
-          'Please select a reason and add any additional details.',
+          s.pleaseSelectAReason,
           style: GoogleFonts.inter(
             fontSize: 13,
             color: const Color(0xFF6B7280),
@@ -456,14 +460,23 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ..._reasons.map((reason) {
-                final isSelected = _selectedReason == reason;
+              ...[
+                s.estimationTooHigh,
+                s.someServicesNotRequired,
+                s.materialCostIsTooHigh,
+                s.workerCountIsMoreThanRequired,
+                s.needChangesInServicesOrWorkers,
+                s.otherPleaseSpecify,
+              ].asMap().entries.map((entry) {
+                final int idx = entry.key;
+                final String reason = entry.value;
+                final isSelected = _selectedReasonIndex == idx;
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 12.0),
                   child: InkWell(
                     onTap: () {
                       setState(() {
-                        _selectedReason = reason;
+                        _selectedReasonIndex = idx;
                       });
                     },
                     child: Row(
@@ -489,7 +502,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
               }),
               const SizedBox(height: 12),
               Text(
-                'Additional Comments (Optional)',
+                s.additionalCommentsOptional,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -506,7 +519,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
                   maxLines: 4,
                   style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF111827)),
                   decoration: InputDecoration(
-                    hintText: 'Write your comments here...',
+                    hintText: s.writeYourCommentsHere,
                     hintStyle: GoogleFonts.inter(color: const Color(0xFF9CA3AF), fontSize: 13),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.all(16),
@@ -517,7 +530,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
               Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  '0/300',
+                  s.zeroBy300,
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     color: const Color(0xFF9CA3AF),
@@ -531,7 +544,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
     );
   }
 
-  Widget _buildInfoNote() {
+  Widget _buildInfoNote(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -545,7 +558,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              'Your feedback will help the society manager update the estimation. You will be notified once the revised estimation is ready.',
+              s.yourFeedbackWillHelp,
               style: GoogleFonts.inter(
                 fontSize: 12,
                 color: const Color(0xFF4B5563),
@@ -558,7 +571,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
     );
   }
 
-  Widget _buildActionButtons(BuildContext context) {
+  Widget _buildActionButtons(BuildContext context, CustomerStrings s) {
     return Row(
       children: [
         Expanded(
@@ -581,7 +594,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
                   const Icon(Icons.cancel_outlined, color: Color(0xFF1C003D), size: 18),
                   const SizedBox(width: 8),
                   Text(
-                    'Cancel',
+                    s.cancel,
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -617,7 +630,7 @@ class _BulkBookingRejectEstimationScreenState extends State<BulkBookingRejectEst
                   const Icon(Icons.send_outlined, color: Colors.white, size: 18),
                   const SizedBox(width: 8),
                   Text(
-                    'Submit Rejection',
+                    s.submitRejection,
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,

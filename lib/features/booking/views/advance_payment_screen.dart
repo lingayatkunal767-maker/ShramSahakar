@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'bulk_booking_payment_success_screen.dart';
 
 class AdvancePaymentScreen extends StatefulWidget {
@@ -14,45 +16,51 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF1F5F9), // Light slate background
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFF1F5F9),
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF111827)),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(
-          left: 16.0,
-          right: 16.0,
-          top: 8.0,
-          bottom: 32.0,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeader(),
-            const SizedBox(height: 24),
-            _buildAlertCard(),
-            const SizedBox(height: 24),
-            _buildOrderSummaryCard(),
-            const SizedBox(height: 24),
-            _buildPaymentSummaryCard(),
-            const SizedBox(height: 24),
-            _buildChoosePaymentMethodCard(),
-            const SizedBox(height: 32),
-            _buildPayButton(),
-          ],
-        ),
-      ),
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final s = languageProvider.customerStrings;
+        return Scaffold(
+          backgroundColor: const Color(0xFFF1F5F9),
+          appBar: AppBar(
+            backgroundColor: const Color(0xFFF1F5F9),
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back, color: Color(0xFF111827)),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.only(
+              left: 16.0,
+              right: 16.0,
+              top: 8.0,
+              bottom: 32.0,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeader(s),
+                const SizedBox(height: 24),
+                _buildAlertCard(s),
+                const SizedBox(height: 24),
+                _buildOrderSummaryCard(s),
+                const SizedBox(height: 24),
+                _buildPaymentSummaryCard(s),
+                const SizedBox(height: 24),
+                _buildChoosePaymentMethodCard(s),
+                const SizedBox(height: 32),
+                _buildPayButton(s),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(CustomerStrings s) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -62,17 +70,17 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Advance Payment',
+                s.advancePaymentTitle,
                 style: GoogleFonts.inter(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF1C003D), // Deep Purple
+                  color: const Color(0xFF1C003D),
                   height: 1.2,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'Pay 25% advance to confirm your bulk order.',
+                s.advancePaymentSubtitle,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF6B7280),
@@ -91,7 +99,6 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
               alignment: Alignment.center,
               clipBehavior: Clip.none,
               children: [
-                // Base background shape
                 Container(
                   width: 60,
                   height: 30,
@@ -101,7 +108,6 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
-                // Phone mock
                 Container(
                   width: 45,
                   height: 75,
@@ -114,7 +120,6 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
                     child: Icon(Icons.security, color: Color(0xFF1C003D), size: 20),
                   ),
                 ),
-                // Credit card mock
                 Positioned(
                   right: -10,
                   bottom: 10,
@@ -134,7 +139,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
                           margin: const EdgeInsets.only(left: 4, bottom: 2),
                           width: 8,
                           height: 4,
-                          color: const Color(0xFFF59E0B), // Chip mock
+                          color: const Color(0xFFF59E0B),
                         ),
                         Container(
                           margin: const EdgeInsets.only(left: 4),
@@ -146,7 +151,6 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
                     ),
                   ),
                 ),
-                // Coins/disks mock
                 Positioned(
                   left: -5,
                   bottom: -5,
@@ -171,11 +175,11 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
     );
   }
 
-  Widget _buildAlertCard() {
+  Widget _buildAlertCard(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F3FF), // Light purple bg
+        color: const Color(0xFFF5F3FF),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFEDE9FE)),
       ),
@@ -196,7 +200,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Estimation Accepted',
+                  s.estimationReceived,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -205,7 +209,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Your estimation has been accepted.\nPay the required 25% advance to start the work.',
+                  s.societyWillReviewAndEstimate,
                   style: GoogleFonts.inter(
                     fontSize: 12,
                     color: const Color(0xFF6B7280),
@@ -220,7 +224,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
     );
   }
 
-  Widget _buildOrderSummaryCard() {
+  Widget _buildOrderSummaryCard(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -232,7 +236,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Order Summary',
+            s.bookingSummary,
             style: GoogleFonts.inter(
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -242,38 +246,38 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
           const SizedBox(height: 20),
           _buildSummaryItem(
             icon: Icons.business,
-            title: 'Cooperative\nSociety',
-            value: 'Seva Shram Cooperative\nSociety',
+            title: s.cooperativensociety,
+            value: s.sevaShramSociety,
           ),
           const SizedBox(height: 16),
           _buildSummaryItem(
             icon: Icons.business_center_outlined,
-            title: 'Services',
-            value: 'Plumbing, Electrician, Carpenter',
-            subtitle: '3 Services',
+            title: s.servicesRequested,
+            value: s.plumbingElectricianCarpenter,
+            subtitle: s.services3,
           ),
           const SizedBox(height: 16),
           _buildSummaryItem(
             icon: Icons.group_outlined,
-            title: 'Total Workers',
+            title: s.totalWorkersLabel,
             value: '18',
           ),
           const SizedBox(height: 16),
           _buildSummaryItem(
             icon: Icons.home_rounded,
-            title: 'Work Purpose',
-            value: 'Household Work',
+            title: s.workPurpose,
+            value: s.purposeHouseholdWork,
           ),
           const SizedBox(height: 16),
           _buildSummaryItem(
             icon: Icons.calendar_today_outlined,
-            title: 'Work Date',
+            title: s.workDate,
             value: '20 May 2025',
           ),
           const SizedBox(height: 16),
           _buildSummaryItem(
             icon: Icons.access_time_outlined,
-            title: 'Work Time',
+            title: s.workTime,
             value: '10:00 AM – 1:00 PM',
           ),
         ],
@@ -343,7 +347,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
     );
   }
 
-  Widget _buildPaymentSummaryCard() {
+  Widget _buildPaymentSummaryCard(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -355,7 +359,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Payment Summary',
+            s.paymentSummary,
             style: GoogleFonts.inter(
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -375,11 +379,11 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Expanded(child: _buildPaymentSummaryBox(Icons.description_outlined, 'Total Estimation', '₹53,000')),
-                    const Icon(Icons.remove, color: Color(0xFFD1D5DB), size: 16), // Divider like element or arrow
-                    Expanded(child: _buildPaymentSummaryBox(Icons.percent, 'Advance Required', '25%')),
+                    Expanded(child: _buildPaymentSummaryBox(Icons.description_outlined, s.totalEstimationAmount, '₹53,000')),
+                    const Icon(Icons.remove, color: Color(0xFFD1D5DB), size: 16),
+                    Expanded(child: _buildPaymentSummaryBox(Icons.percent, s.advanceRequired, '25%')),
                     const Icon(Icons.arrow_forward, color: Color(0xFF9CA3AF), size: 16),
-                    Expanded(child: _buildPaymentSummaryBox(Icons.account_balance_wallet_outlined, 'Remaining Amount', '₹39,750')),
+                    Expanded(child: _buildPaymentSummaryBox(Icons.account_balance_wallet_outlined, s.remainingAmount, '₹39,750')),
                   ],
                 ),
                 const SizedBox(height: 20),
@@ -413,7 +417,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'The 25% advance is required to confirm your order. The remaining amount will be payable according to the final work completion terms.',
+                  s.the25AdvanceIsRequired,
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     color: const Color(0xFF6B7280),
@@ -463,7 +467,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
     );
   }
 
-  Widget _buildChoosePaymentMethodCard() {
+  Widget _buildChoosePaymentMethodCard(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -475,7 +479,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Choose Payment Method',
+            s.choosePaymentMethod,
             style: GoogleFonts.inter(
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -485,22 +489,22 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
           const SizedBox(height: 16),
           _buildPaymentMethodOption(
             id: 'UPI',
-            title: 'UPI',
-            subtitle: 'Pay using any UPI app',
-            icon: Icons.qr_code_scanner, // Placeholder for UPI icon
+            title: s.upi,
+            subtitle: s.payUsingAnyUpiApp,
+            icon: Icons.qr_code_scanner,
           ),
           const SizedBox(height: 12),
           _buildPaymentMethodOption(
             id: 'CARD',
-            title: 'Debit / Credit Card',
-            subtitle: 'Pay using Visa, Mastercard, Rupay etc.',
+            title: s.debitCreditCard,
+            subtitle: s.payUsingVisaMastercardRupayEtc,
             icon: Icons.credit_card,
           ),
           const SizedBox(height: 12),
           _buildPaymentMethodOption(
             id: 'NETBANKING',
-            title: 'Net Banking',
-            subtitle: 'Pay using your bank account',
+            title: s.netBanking,
+            subtitle: s.payUsingYourBankAccount,
             icon: Icons.account_balance,
           ),
           const SizedBox(height: 16),
@@ -510,7 +514,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
               const Icon(Icons.lock, color: Color(0xFF4C1D95), size: 14),
               const SizedBox(width: 8),
               Text(
-                'Your payment is securely processed.',
+                s.yourPaymentIsSecurelyProcessed,
                 style: GoogleFonts.inter(
                   fontSize: 11,
                   color: const Color(0xFF6B7280),
@@ -593,7 +597,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
     );
   }
 
-  Widget _buildPayButton() {
+  Widget _buildPayButton(CustomerStrings s) {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
@@ -605,7 +609,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
           );
         },
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF1C003D), // Deep Purple
+          backgroundColor: const Color(0xFF1C003D),
           padding: const EdgeInsets.symmetric(vertical: 16),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -616,7 +620,7 @@ class _AdvancePaymentScreenState extends State<AdvancePaymentScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              'Pay ₹13,250',
+              s.payNowAmount,
               style: GoogleFonts.inter(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
