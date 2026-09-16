@@ -312,8 +312,10 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
 
   // ── AVAILABILITY CARD ─────────────────────────────────────────────────────
   Widget _buildAvailabilityCard(s) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+    return GestureDetector(
+      onTap: () => VoiceNavigationService.instance.speakFeature('worker_availability'),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
@@ -391,6 +393,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   Widget _buildEmergencyJobsCard(s) {
     return GestureDetector(
       onTap: () {
+        VoiceNavigationService.instance.speakFeature('worker_emergency_jobs');
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -450,9 +453,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
 
   // ── TODAY'S SUMMARY ───────────────────────────────────────────────────────
   Widget _buildTodaysSummary(s) {
-    return Column(
-      children: [
-        Row(
+    return GestureDetector(
+      onTap: () => VoiceNavigationService.instance.speakFeature('worker_todays_summary'),
+      child: Column(
+        children: [
+          Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
@@ -644,9 +649,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
 
   // ── CURRENT JOB ───────────────────────────────────────────────────────────
   Widget _buildCurrentJobSection(s) {
-    return Column(
-      children: [
-        Row(
+    return GestureDetector(
+      onTap: () => VoiceNavigationService.instance.speakFeature('worker_current_job'),
+      child: Column(
+        children: [
+          Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
@@ -909,9 +916,11 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
 
   // ── NEW SERVICE REQUEST ───────────────────────────────────────────────────
   Widget _buildNewServiceRequestSection(s) {
-    return Column(
-      children: [
-        Row(
+    return GestureDetector(
+      onTap: () => VoiceNavigationService.instance.speakFeature('worker_new_request'),
+      child: Column(
+        children: [
+          Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
