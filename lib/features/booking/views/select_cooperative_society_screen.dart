@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'select_services_screen.dart';
-
+import '../../../l10n/language_provider.dart';
 
 class SelectCooperativeSocietyScreen extends StatefulWidget {
   const SelectCooperativeSocietyScreen({super.key});
@@ -13,7 +13,7 @@ class SelectCooperativeSocietyScreen extends StatefulWidget {
 
 class _SelectCooperativeSocietyScreenState
     extends State<SelectCooperativeSocietyScreen> {
-  int _selectedIndex = 0; // Seva Shram Cooperative Society selected by default
+  int _selectedIndex = 0;
 
   final List<Map<String, dynamic>> _societies = [
     {
@@ -62,25 +62,29 @@ class _SelectCooperativeSocietyScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: _buildAppBar(context),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(
-          left: 16.0,
-          right: 16.0,
-          top: 16.0,
-          bottom: 24.0,
-        ),
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final s = languageProvider.customerStrings;
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: _buildAppBar(context),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.only(
+              left: 16.0,
+              right: 16.0,
+              top: 16.0,
+              bottom: 24.0,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildHeader(),
+                _buildHeader(s),
                 const SizedBox(height: 24),
-                _buildSearchAndFilter(),
+                _buildSearchAndFilter(s),
                 const SizedBox(height: 20),
                 Text(
-                  'Nearby Societies',
+                  s.nearbySocieties,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -90,16 +94,17 @@ class _SelectCooperativeSocietyScreenState
                 const SizedBox(height: 12),
                 ...List.generate(
                   _societies.length,
-                  (index) => _buildSocietyCard(index),
+                  (index) => _buildSocietyCard(index, s),
                 ),
                 const SizedBox(height: 16),
-                _buildInfoCard(),
+                _buildInfoCard(s),
                 const SizedBox(height: 32),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      final selectedSociety = _societies[_selectedIndex]['name'] as String;
+                      final selectedSociety =
+                          _societies[_selectedIndex]['name'] as String;
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -110,7 +115,7 @@ class _SelectCooperativeSocietyScreenState
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1C003D), // Deep Purple
+                      backgroundColor: const Color(0xFF1C003D),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -121,7 +126,7 @@ class _SelectCooperativeSocietyScreenState
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Continue',
+                          s.continueBtnLabel,
                           style: GoogleFonts.inter(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -141,6 +146,8 @@ class _SelectCooperativeSocietyScreenState
               ],
             ),
           ),
+        );
+      },
     );
   }
 
@@ -156,7 +163,7 @@ class _SelectCooperativeSocietyScreenState
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(dynamic s) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -165,7 +172,7 @@ class _SelectCooperativeSocietyScreenState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Select Cooperative\nSociety',
+                s.selectCooperativeSociety,
                 style: GoogleFonts.inter(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -175,7 +182,7 @@ class _SelectCooperativeSocietyScreenState
               ),
               const SizedBox(height: 8),
               Text(
-                'Choose the cooperative society you want\nto place a bulk order with.',
+                s.chooseSocietyForBulkOrder,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF6B7280),
@@ -185,7 +192,6 @@ class _SelectCooperativeSocietyScreenState
             ],
           ),
         ),
-        // Graphic Placeholder
         Container(
           width: 70,
           height: 70,
@@ -205,7 +211,7 @@ class _SelectCooperativeSocietyScreenState
     );
   }
 
-  Widget _buildSearchAndFilter() {
+  Widget _buildSearchAndFilter(dynamic s) {
     return Row(
       children: [
         Expanded(
@@ -219,7 +225,7 @@ class _SelectCooperativeSocietyScreenState
             child: TextField(
               style: GoogleFonts.inter(fontSize: 14),
               decoration: InputDecoration(
-                hintText: 'Search society name or location...',
+                hintText: s.searchSocietyNameOrLocation,
                 hintStyle: GoogleFonts.inter(
                   color: const Color(0xFF9CA3AF),
                   fontSize: 13,
@@ -254,7 +260,7 @@ class _SelectCooperativeSocietyScreenState
               ),
               const SizedBox(width: 6),
               Text(
-                'Filter',
+                s.filter,
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -268,7 +274,7 @@ class _SelectCooperativeSocietyScreenState
     );
   }
 
-  Widget _buildSocietyCard(int index) {
+  Widget _buildSocietyCard(int index, dynamic s) {
     final society = _societies[index];
     final isSelected = _selectedIndex == index;
 
@@ -285,7 +291,8 @@ class _SelectCooperativeSocietyScreenState
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? const Color(0xFF1C003D) : const Color(0xFFE5E7EB),
+            color:
+                isSelected ? const Color(0xFF1C003D) : const Color(0xFFE5E7EB),
             width: isSelected ? 1.5 : 1,
           ),
           boxShadow: isSelected
@@ -321,7 +328,7 @@ class _SelectCooperativeSocietyScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    society['name'],
+                    s.getSocietyName(society['name']),
                     style: GoogleFonts.inter(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
@@ -339,7 +346,7 @@ class _SelectCooperativeSocietyScreenState
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
-                          '${society['location']} • ${society['distance']}',
+                          '${s.puneMaharashtra} • ${society['distance']}',
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             color: const Color(0xFF6B7280),
@@ -368,7 +375,8 @@ class _SelectCooperativeSocietyScreenState
                         ),
                       ),
                       const SizedBox(width: 12),
-                      Container(width: 1, height: 12, color: const Color(0xFFD1D5DB)),
+                      Container(
+                          width: 1, height: 12, color: const Color(0xFFD1D5DB)),
                       const SizedBox(width: 12),
                       const Icon(
                         Icons.people_outline,
@@ -378,7 +386,7 @@ class _SelectCooperativeSocietyScreenState
                       const SizedBox(width: 4),
                       Flexible(
                         child: Text(
-                          '${society['workers']} Workers',
+                          s.workersCount(society['workers']),
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             color: const Color(0xFF6B7280),
@@ -400,7 +408,9 @@ class _SelectCooperativeSocietyScreenState
                 shape: BoxShape.circle,
                 color: isSelected ? const Color(0xFF1C003D) : Colors.white,
                 border: Border.all(
-                  color: isSelected ? const Color(0xFF1C003D) : const Color(0xFFD1D5DB),
+                  color: isSelected
+                      ? const Color(0xFF1C003D)
+                      : const Color(0xFFD1D5DB),
                 ),
               ),
               child: isSelected
@@ -417,7 +427,7 @@ class _SelectCooperativeSocietyScreenState
     );
   }
 
-  Widget _buildInfoCard() {
+  Widget _buildInfoCard(dynamic s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -438,7 +448,7 @@ class _SelectCooperativeSocietyScreenState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Why choose a society?',
+                  s.whyChooseASociety,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -447,7 +457,7 @@ class _SelectCooperativeSocietyScreenState
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Societies provide trusted workers, better coordination, and transparent service.',
+                  s.societiesProvideTrustedWorkers,
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     color: const Color(0xFF6B7280),
@@ -457,7 +467,6 @@ class _SelectCooperativeSocietyScreenState
               ],
             ),
           ),
-          // Small graphic placeholder
           Container(
             width: 40,
             height: 40,
@@ -474,5 +483,4 @@ class _SelectCooperativeSocietyScreenState
       ),
     );
   }
-
 }

@@ -1,6 +1,8 @@
 import '../../../l10n/customer_strings.dart';
 import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:sih_app/core/services/voice_navigation_service.dart';
+import 'package:sih_app/core/widgets/voice_guide_wrapper.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:speech_to_text/speech_recognition_result.dart';
@@ -134,6 +136,22 @@ class _ChatScreenState extends State<ChatScreen> {
           ],
         ),
         actions: [
+          ListenableBuilder(
+            listenable: VoiceNavigationService.instance,
+            builder: (context, _) {
+              final isActive = VoiceNavigationService.instance.isVoiceNavigationActive;
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const VoiceGuide(featureKey: 'chat'),
+                  IconButton(
+                    icon: Icon(isActive ? Icons.record_voice_over : Icons.voice_over_off, color: isActive ? Colors.green : const Color(0xFF4B2183)),
+                    onPressed: () => VoiceNavigationService.instance.toggleVoiceNavigation('chat'),
+                  ),
+                ],
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.call_outlined, color: Color(0xFF4B2183)),
             onPressed: () {

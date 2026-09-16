@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'advance_payment_screen.dart';
 import 'bulk_booking_reject_estimation_screen.dart';
 
@@ -8,58 +10,64 @@ class FinalEstimationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF111827)),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(
-          left: 16.0,
-          right: 16.0,
-          top: 8.0,
-          bottom: 32.0,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeader(),
-            const SizedBox(height: 24),
-            _buildAlertCard(),
-            const SizedBox(height: 24),
-            _buildRequestSummary(),
-            const SizedBox(height: 32),
-            Text(
-              'Estimation Details',
-              style: GoogleFonts.inter(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: const Color(0xFF111827),
-              ),
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final s = languageProvider.customerStrings;
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: AppBar(
+            backgroundColor: Colors.white,
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back, color: Color(0xFF111827)),
+              onPressed: () => Navigator.pop(context),
             ),
-            const SizedBox(height: 16),
-            _buildLabourCostCard(),
-            const SizedBox(height: 16),
-            _buildMaterialCostCard(),
-            const SizedBox(height: 16),
-            _buildOtherChargesCard(),
-            const SizedBox(height: 24),
-            _buildGrandTotalCard(),
-            const SizedBox(height: 32),
-            _buildActionButtons(context),
-          ],
-        ),
-      ),
+          ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.only(
+              left: 16.0,
+              right: 16.0,
+              top: 8.0,
+              bottom: 32.0,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeader(s),
+                const SizedBox(height: 24),
+                _buildAlertCard(s),
+                const SizedBox(height: 24),
+                _buildRequestSummary(s),
+                const SizedBox(height: 32),
+                Text(
+                  s.estimationDetails,
+                  style: GoogleFonts.inter(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF111827),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                _buildLabourCostCard(s),
+                const SizedBox(height: 16),
+                _buildMaterialCostCard(s),
+                const SizedBox(height: 16),
+                _buildOtherChargesCard(s),
+                const SizedBox(height: 24),
+                _buildGrandTotalCard(s),
+                const SizedBox(height: 32),
+                _buildActionButtons(context, s),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(CustomerStrings s) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -69,17 +77,17 @@ class FinalEstimationScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Final Estimation\nReceived',
+                s.finalEstimationReceived,
                 style: GoogleFonts.inter(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF1C003D), // Deep Purple
+                  color: const Color(0xFF1C003D),
                   height: 1.2,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'The cooperative society has reviewed your request and shared the final estimation.',
+                s.finalEstimationReceivedSubtitle,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF6B7280),
@@ -98,7 +106,6 @@ class FinalEstimationScreen extends StatelessWidget {
               alignment: Alignment.center,
               clipBehavior: Clip.none,
               children: [
-                // Base background shape
                 Container(
                   width: 60,
                   height: 20,
@@ -108,7 +115,6 @@ class FinalEstimationScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
-                // Clipboard mock
                 Container(
                   width: 50,
                   height: 65,
@@ -138,7 +144,6 @@ class FinalEstimationScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Calculator mock
                 Positioned(
                   right: -10,
                   bottom: -10,
@@ -159,11 +164,11 @@ class FinalEstimationScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAlertCard() {
+  Widget _buildAlertCard(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F3FF), // Light purple bg
+        color: const Color(0xFFF5F3FF),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFEDE9FE)),
       ),
@@ -184,7 +189,7 @@ class FinalEstimationScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Estimation is ready!',
+                  s.estimationIsReady,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -193,7 +198,7 @@ class FinalEstimationScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Please review the details below and accept or reject the estimation.',
+                  s.reviewAndAcceptOrReject,
                   style: GoogleFonts.inter(
                     fontSize: 12,
                     color: const Color(0xFF6B7280),
@@ -208,7 +213,7 @@ class FinalEstimationScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                'REQUEST ID',
+                s.requestId,
                 style: GoogleFonts.inter(
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
@@ -221,7 +226,7 @@ class FinalEstimationScreen extends StatelessWidget {
                 style: GoogleFonts.inter(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF4C1D95), // Deeper purple
+                  color: const Color(0xFF4C1D95),
                 ),
               ),
             ],
@@ -231,7 +236,7 @@ class FinalEstimationScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRequestSummary() {
+  Widget _buildRequestSummary(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -246,7 +251,7 @@ class FinalEstimationScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Request Summary',
+                s.requestSummary,
                 style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -254,7 +259,7 @@ class FinalEstimationScreen extends StatelessWidget {
                 ),
               ),
               Text(
-                'View Details >',
+                s.viewDetails,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -266,40 +271,40 @@ class FinalEstimationScreen extends StatelessWidget {
           const SizedBox(height: 24),
           _buildSummaryItem(
             icon: Icons.business,
-            title: 'Cooperative\nSociety',
-            value: 'Seva Shram Cooperative\nSociety',
+            title: s.cooperativensociety,
+            value: s.sevaShramSociety,
           ),
           const SizedBox(height: 20),
           _buildSummaryItem(
             icon: Icons.home_rounded,
-            title: 'Work Purpose',
-            value: 'Household Work',
+            title: s.workPurpose,
+            value: s.purposeHouseholdWork,
           ),
           const SizedBox(height: 20),
           _buildSummaryItem(
             icon: Icons.business_center_outlined,
-            title: 'Services\nRequested',
-            value: 'Plumbing, Electrician,\nCarpenter',
-            subtitle: '3 Services',
+            title: s.servicesnrequested,
+            value: s.plumbingElectricianCarpenter,
+            subtitle: s.services3,
           ),
           const SizedBox(height: 20),
           _buildSummaryItem(
             icon: Icons.group_outlined,
-            title: 'Worker\nArrangement',
-            value: 'I will select the number of\nworkers',
-            subtitle: 'Total Workers: 18',
+            title: s.workernarrangement,
+            value: s.iWillSelectWorkers,
+            subtitle: s.totalWorkers18,
           ),
           const SizedBox(height: 20),
           _buildSummaryItem(
             icon: Icons.calendar_today_outlined,
-            title: 'Preferred Date &\nTime',
-            value: '20 May 2025, 10:00 AM –\n01:00 PM',
+            title: s.preferredDateNtime,
+            value: s.preferredDateValue,
           ),
           const SizedBox(height: 20),
           _buildSummaryItem(
             icon: Icons.location_on_outlined,
-            title: 'Work\nLocation',
-            value: '123, Shanti Nagar, Near Sai\nMandir, Pune, Maharashtra\n411002',
+            title: s.worknlocation,
+            value: s.workLocationAddress,
           ),
         ],
       ),
@@ -368,7 +373,7 @@ class FinalEstimationScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildLabourCostCard() {
+  Widget _buildLabourCostCard(CustomerStrings s) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -385,7 +390,7 @@ class FinalEstimationScreen extends StatelessWidget {
                 const Icon(Icons.person_outline, color: Color(0xFF4C1D95), size: 20),
                 const SizedBox(width: 8),
                 Text(
-                  '1. Labour Cost',
+                  s.labourCostSection,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -400,24 +405,24 @@ class FinalEstimationScreen extends StatelessWidget {
             color: const Color(0xFFF9FAFB),
             child: Row(
               children: [
-                Expanded(flex: 2, child: _tableHeader('SERVICE')),
-                Expanded(flex: 1, child: Center(child: _tableHeader('WORKERS'))),
-                Expanded(flex: 2, child: Center(child: _tableHeader('RATE / WORKER / DAY'))),
-                Expanded(flex: 1, child: Center(child: _tableHeader('DAYS'))),
-                Expanded(flex: 2, child: Align(alignment: Alignment.centerRight, child: _tableHeader('TOTAL (₹)'))),
+                Expanded(flex: 2, child: _tableHeader(s.serviceHeaderLabel)),
+                Expanded(flex: 1, child: Center(child: _tableHeader(s.workersHeaderLabel))),
+                Expanded(flex: 2, child: Center(child: _tableHeader(s.ratePerWorkerDay))),
+                Expanded(flex: 1, child: Center(child: _tableHeader(s.daysHeaderLabel))),
+                Expanded(flex: 2, child: Align(alignment: Alignment.centerRight, child: _tableHeader(s.totalRupeeHeader))),
               ],
             ),
           ),
           _labourRow('Plumbing', '5', '₹800', '2', '₹8,000'),
           _labourRow('Electrician', '10', '₹750', '2', '₹15,000'),
           _labourRow('Carpenter', '3', '₹850', '3', '₹7,650'),
-          _buildTotalRow('Total Labour Cost', '₹30,650'),
+          _buildTotalRow(s.totalLabourCost, '₹30,650'),
         ],
       ),
     );
   }
 
-  Widget _buildMaterialCostCard() {
+  Widget _buildMaterialCostCard(CustomerStrings s) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -434,7 +439,7 @@ class FinalEstimationScreen extends StatelessWidget {
                 const Icon(Icons.inventory_2_outlined, color: Color(0xFF4C1D95), size: 20),
                 const SizedBox(width: 8),
                 Text(
-                  '2. Material Cost',
+                  s.materialCostSection,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -449,22 +454,22 @@ class FinalEstimationScreen extends StatelessWidget {
             color: const Color(0xFFF9FAFB),
             child: Row(
               children: [
-                Expanded(flex: 3, child: _tableHeader('MATERIAL / ITEM')),
-                Expanded(flex: 3, child: _tableHeader('DESCRIPTION')),
-                Expanded(flex: 2, child: Align(alignment: Alignment.centerRight, child: _tableHeader('ESTIMATED\nCOST (₹)'))),
+                Expanded(flex: 3, child: _tableHeader(s.materialItemHeader)),
+                Expanded(flex: 3, child: _tableHeader(s.descriptionHeader)),
+                Expanded(flex: 2, child: Align(alignment: Alignment.centerRight, child: _tableHeader(s.estimatedCostHeader))),
               ],
             ),
           ),
-          _materialRow('PVC Pipes & Fittings', 'Pipes, joints, elbows,\nclips, etc.', '₹6,500'),
-          _materialRow('Electrical Wires &\nAccessories', 'Wires, switches, MCB,\npoints, etc.', '₹7,800'),
-          _materialRow('Wood & Hardware', 'Plywood, nails, screws,\nhinges, etc.', '₹5,200'),
-          _buildTotalRow('Total Material Cost', '₹19,500'),
+          _materialRow(s.pvcPipesFittings, s.pipesJointsElbows, '₹6,500'),
+          _materialRow(s.electricalWiresAccessories, s.wiresSwitchesMCB, '₹7,800'),
+          _materialRow(s.woodHardware, s.plywoodNailsScrews, '₹5,200'),
+          _buildTotalRow(s.totalMaterialCost, '₹19,500'),
         ],
       ),
     );
   }
 
-  Widget _buildOtherChargesCard() {
+  Widget _buildOtherChargesCard(CustomerStrings s) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -481,7 +486,7 @@ class FinalEstimationScreen extends StatelessWidget {
                 const Icon(Icons.local_shipping_outlined, color: Color(0xFF4C1D95), size: 20),
                 const SizedBox(width: 8),
                 Text(
-                  '3. Other Charges',
+                  s.otherChargesSection,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -496,7 +501,7 @@ class FinalEstimationScreen extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Transportation & Logistics', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
+                Text(s.transportationLogistics, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
                 Text('₹1,500', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
               ],
             ),
@@ -506,22 +511,22 @@ class FinalEstimationScreen extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Society Service Charge (Admin)', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
+                Text(s.societyServiceCharge, style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
                 Text('₹1,350', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF4B5563))),
               ],
             ),
           ),
-          _buildTotalRow('Total Other Charges', '₹2,850'),
+          _buildTotalRow(s.totalOtherCharges, '₹2,850'),
         ],
       ),
     );
   }
 
-  Widget _buildGrandTotalCard() {
+  Widget _buildGrandTotalCard(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFFAF5FF), // Light purple bg
+        color: const Color(0xFFFAF5FF),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: const Color(0xFFF3E8FF)),
       ),
@@ -546,7 +551,7 @@ class FinalEstimationScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Total Estimation (A)',
+                      s.totalEstimationA,
                       style: GoogleFonts.inter(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -569,7 +574,7 @@ class FinalEstimationScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Advance Payment (25% of A)',
+                        s.advancePayment25,
                         style: GoogleFonts.inter(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
@@ -589,7 +594,6 @@ class FinalEstimationScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 16),
-                // Dashed line representation
                 Row(
                   children: List.generate(
                     40,
@@ -608,7 +612,7 @@ class FinalEstimationScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Balance Amount (After Work\nCompletion)',
+                        s.balanceAmountAfterWork,
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -641,10 +645,10 @@ class FinalEstimationScreen extends StatelessWidget {
       style: GoogleFonts.inter(
         fontSize: 8,
         fontWeight: FontWeight.w800,
-        color: const Color(0xFF4C1D95), // Deep purple
+        color: const Color(0xFF4C1D95),
         letterSpacing: 0.5,
       ),
-      textAlign: text.contains('TOTAL') || text.contains('COST') ? TextAlign.right : (text.contains('RATE') || text.contains('WORKERS') || text.contains('DAYS') ? TextAlign.center : TextAlign.left),
+      textAlign: text.contains('TOTAL') || text.contains('COST') || text.contains('₹') ? TextAlign.right : (text.contains('RATE') || text.contains('WORKERS') || text.contains('DAYS') ? TextAlign.center : TextAlign.left),
     );
   }
 
@@ -681,7 +685,7 @@ class FinalEstimationScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: const BoxDecoration(
-        color: Color(0xFFFAF5FF), // Very light purple background for total
+        color: Color(0xFFFAF5FF),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(12),
           bottomRight: Radius.circular(12),
@@ -711,7 +715,7 @@ class FinalEstimationScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildActionButtons(BuildContext context) {
+  Widget _buildActionButtons(BuildContext context, CustomerStrings s) {
     return Row(
       children: [
         Expanded(
@@ -723,7 +727,7 @@ class FinalEstimationScreen extends StatelessWidget {
               );
             },
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: Color(0xFFDC2626)), // Red border for reject
+              side: const BorderSide(color: Color(0xFFDC2626)),
               padding: const EdgeInsets.symmetric(vertical: 16),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -732,11 +736,11 @@ class FinalEstimationScreen extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                'Reject',
+                s.rejectLabel,
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFFDC2626), // Red text
+                  color: const Color(0xFFDC2626),
                 ),
               ),
             ),
@@ -753,7 +757,7 @@ class FinalEstimationScreen extends StatelessWidget {
               );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF1C003D), // Deep Purple
+              backgroundColor: const Color(0xFF1C003D),
               padding: const EdgeInsets.symmetric(vertical: 16),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -766,7 +770,7 @@ class FinalEstimationScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Accept & Proceed',
+                    s.acceptAndProceed,
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,

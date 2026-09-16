@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'select_cooperative_society_screen.dart';
+import '../../../l10n/language_provider.dart';
 
 class WorkPurposeScreen extends StatefulWidget {
   const WorkPurposeScreen({super.key});
@@ -12,49 +13,57 @@ class WorkPurposeScreen extends StatefulWidget {
 class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
   int _selectedIndex = 0; // Household Work selected by default
 
-  final List<Map<String, dynamic>> _purposes = [
-    {
-      'title': 'Household Work',
-      'isPopular': true,
-      'description': 'Work related to your home or personal household needs.',
-      'examples': 'Home repairs, plumbing, electrical work, painting, etc.',
-      'icon': Icons.home_rounded,
-    },
-    {
-      'title': 'Private Work',
-      'isPopular': false,
-      'description': 'Work for private offices, shops, businesses, or commercial spaces.',
-      'examples': 'Office renovation, shop fitting, maintenance, etc.',
-      'icon': Icons.storefront_rounded,
-    },
-    {
-      'title': 'Government Work',
-      'isPopular': false,
-      'description': 'Work related to government departments or public projects.',
-      'examples': 'Public construction, repairs, maintenance, etc.',
-      'icon': Icons.account_balance_rounded,
-    },
-  ];
+  List<Map<String, dynamic>> _getPurposes() {
+    final s = languageProvider.customerStrings;
+    return [
+      {
+        'title': s.purposeHouseholdWork,
+        'isPopular': true,
+        'description': s.purposeHouseholdDesc,
+        'examples': s.purposeHouseholdExamples,
+        'icon': Icons.home_rounded,
+      },
+      {
+        'title': s.purposePrivateWork,
+        'isPopular': false,
+        'description': s.purposePrivateDesc,
+        'examples': s.purposePrivateExamples,
+        'icon': Icons.storefront_rounded,
+      },
+      {
+        'title': s.purposeGovernmentWork,
+        'isPopular': false,
+        'description': s.purposeGovernmentDesc,
+        'examples': s.purposeGovernmentExamples,
+        'icon': Icons.account_balance_rounded,
+      },
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: _buildAppBar(context),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(
-          left: 16.0,
-          right: 16.0,
-          top: 16.0,
-          bottom: 24.0,
-        ),
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final s = languageProvider.customerStrings;
+        final purposes = _getPurposes();
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: _buildAppBar(context),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.only(
+              left: 16.0,
+              right: 16.0,
+              top: 16.0,
+              bottom: 24.0,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildHeader(),
+                _buildHeader(s),
                 const SizedBox(height: 24),
                 Text(
-                  'Select Work Purpose',
+                  s.selectWorkPurpose,
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -63,7 +72,7 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Choose the purpose that best describes your work.',
+                  s.choosePurposeThatBestDescribes,
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     color: const Color(0xFF6B7280),
@@ -71,15 +80,15 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
                 ),
                 const SizedBox(height: 16),
                 ...List.generate(
-                  _purposes.length,
-                  (index) => _buildPurposeCard(index),
+                  purposes.length,
+                  (index) => _buildPurposeCard(index, purposes[index], s),
                 ),
                 const SizedBox(height: 8),
-                _buildInfoCard(),
+                _buildInfoCard(s),
                 const SizedBox(height: 24),
                 Center(
                   child: Text(
-                    'Secure • Inclusive • Cooperative',
+                    s.secureInclusiveCooperative,
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       color: const Color(0xFF9CA3AF),
@@ -95,12 +104,13 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const SelectCooperativeSocietyScreen(),
+                          builder: (context) =>
+                              const SelectCooperativeSocietyScreen(),
                         ),
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1C003D), // Deep Purple
+                      backgroundColor: const Color(0xFF1C003D),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -111,7 +121,7 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Continue',
+                          s.continueBtnLabel,
                           style: GoogleFonts.inter(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -131,6 +141,8 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
               ],
             ),
           ),
+        );
+      },
     );
   }
 
@@ -146,7 +158,7 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(dynamic s) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -155,7 +167,7 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Work Purpose',
+                s.workPurpose,
                 style: GoogleFonts.inter(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -165,7 +177,7 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'What is this bulk service request for?',
+                s.whatIsThisBulkServiceRequestFor,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF6B7280),
@@ -175,7 +187,6 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
             ],
           ),
         ),
-        // Graphic Placeholder
         Container(
           width: 70,
           height: 70,
@@ -195,8 +206,7 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
     );
   }
 
-  Widget _buildPurposeCard(int index) {
-    final purpose = _purposes[index];
+  Widget _buildPurposeCard(int index, Map<String, dynamic> purpose, dynamic s) {
     final isSelected = _selectedIndex == index;
 
     return GestureDetector(
@@ -212,7 +222,8 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? const Color(0xFF1C003D) : const Color(0xFFE5E7EB),
+            color:
+                isSelected ? const Color(0xFF1C003D) : const Color(0xFFE5E7EB),
             width: isSelected ? 1.5 : 1,
           ),
           boxShadow: isSelected
@@ -265,13 +276,14 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
                       if (purpose['isPopular']) ...[
                         const SizedBox(width: 8),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
                             color: const Color(0xFF1C003D),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
-                            'POPULAR',
+                            s.popular,
                             style: GoogleFonts.inter(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
@@ -301,9 +313,9 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
                         height: 1.4,
                       ),
                       children: [
-                        const TextSpan(
-                          text: 'Examples: ',
-                          style: TextStyle(
+                        TextSpan(
+                          text: s.purposeExamples,
+                          style: const TextStyle(
                             fontWeight: FontWeight.w700,
                             color: Color(0xFF1C003D),
                           ),
@@ -329,7 +341,9 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
                 shape: BoxShape.circle,
                 color: isSelected ? const Color(0xFF1C003D) : Colors.white,
                 border: Border.all(
-                  color: isSelected ? const Color(0xFF1C003D) : const Color(0xFFD1D5DB),
+                  color: isSelected
+                      ? const Color(0xFF1C003D)
+                      : const Color(0xFFD1D5DB),
                 ),
               ),
               child: isSelected
@@ -346,11 +360,11 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
     );
   }
 
-  Widget _buildInfoCard() {
+  Widget _buildInfoCard(dynamic s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF9F5FF), // Very light purple
+        color: const Color(0xFFF9F5FF),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFE9D5FF)),
       ),
@@ -368,7 +382,7 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Why do we ask this?',
+                  s.whyDoWeAskThis,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -377,7 +391,7 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Your work purpose helps the cooperative society understand your requirement and prepare the appropriate estimation.',
+                  s.workPurposeHelpsCooperativeSociety,
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     color: const Color(0xFF4B5563),
@@ -391,5 +405,4 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
       ),
     );
   }
-
 }

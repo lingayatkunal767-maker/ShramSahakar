@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 // Import next screen, we can route to Review or Date/Time screen later.
@@ -96,37 +98,44 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: _buildAppBar(),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(
-          left: 16.0,
-          right: 16.0,
-          top: 16.0,
-          bottom: 24.0,
-        ),
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final s = languageProvider.customerStrings;
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: _buildAppBar(),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.only(
+              left: 16.0,
+              right: 16.0,
+              top: 16.0,
+              bottom: 24.0,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildHeader(),
+                _buildHeader(s),
                 const SizedBox(height: 24),
-                _buildSectionTitle('1. Required Services', 'Select one or more services you need.'),
+                _buildSectionTitle(s.requiredServices,
+                    s.requiredServicesSubtitle),
                 const SizedBox(height: 16),
-                _buildServicesGrid(),
+                _buildServicesGrid(s),
                 const SizedBox(height: 32),
-                _buildSectionTitle('2. Who will arrange the workers?'),
+                _buildSectionTitle(s.whoWillArrangeWorkers),
                 const SizedBox(height: 16),
-                _buildWorkerArrangementOptions(),
-                if (_workerArrangement == 'I_WILL_SELECT' && _workerCounts.isNotEmpty) ...[
+                _buildWorkerArrangementOptions(s),
+                if (_workerArrangement == 'I_WILL_SELECT' &&
+                    _workerCounts.isNotEmpty) ...[
                   const SizedBox(height: 32),
-                  _buildSectionTitle('3. Select Worker Count', 'Choose how many workers you need for each selected service.'),
+                  _buildSectionTitle(s.selectWorkerCountTitle,
+                      s.selectWorkerCountSubtitle),
                   const SizedBox(height: 16),
-                  _buildWorkerCountList(),
+                  _buildWorkerCountList(s),
                   const SizedBox(height: 16),
-                  _buildTotalWorkers(),
+                  _buildTotalWorkers(s),
                   const SizedBox(height: 16),
-                  _buildInfoCard(),
+                  _buildInfoCard(s),
                 ],
                 const SizedBox(height: 32),
                 SizedBox(
@@ -154,7 +163,7 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Continue',
+                          s.continueText,
                           style: GoogleFonts.inter(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -174,6 +183,8 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
               ],
             ),
           ),
+        );
+      },
     );
   }
 
@@ -189,7 +200,7 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(CustomerStrings s) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -198,7 +209,7 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Select Services',
+                s.chooseServicesForBulkOrderTitle,
                 style: GoogleFonts.inter(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -208,7 +219,7 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Choose the services required for your\nbulk order.',
+                s.chooseServicesForBulkOrderDesc,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF6B7280),
@@ -263,7 +274,7 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
     );
   }
 
-  Widget _buildServicesGrid() {
+  Widget _buildServicesGrid(CustomerStrings s) {
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
@@ -287,7 +298,9 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: isSelected ? const Color(0xFF1C003D) : const Color(0xFFE5E7EB),
+                color: isSelected
+                    ? const Color(0xFF1C003D)
+                    : const Color(0xFFE5E7EB),
                 width: isSelected ? 1.5 : 1,
               ),
             ),
@@ -301,7 +314,9 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: isSelected ? const Color(0xFFF3E8FF) : const Color(0xFFF9FAFB),
+                        color: isSelected
+                            ? const Color(0xFFF3E8FF)
+                            : const Color(0xFFF9FAFB),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Icon(
@@ -314,21 +329,25 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
                       width: 20,
                       height: 20,
                       decoration: BoxDecoration(
-                        color: isSelected ? const Color(0xFF1C003D) : Colors.white,
+                        color:
+                            isSelected ? const Color(0xFF1C003D) : Colors.white,
                         borderRadius: BorderRadius.circular(4),
                         border: Border.all(
-                          color: isSelected ? const Color(0xFF1C003D) : const Color(0xFFD1D5DB),
+                          color: isSelected
+                              ? const Color(0xFF1C003D)
+                              : const Color(0xFFD1D5DB),
                         ),
                       ),
                       child: isSelected
-                          ? const Icon(Icons.check, size: 14, color: Colors.white)
+                          ? const Icon(Icons.check,
+                              size: 14, color: Colors.white)
                           : null,
                     ),
                   ],
                 ),
                 const Spacer(),
                 Text(
-                  service,
+                  s.getServiceName(service),
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -337,7 +356,7 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  details['desc'],
+                  s.getServiceDesc(service),
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     color: const Color(0xFF6B7280),
@@ -354,15 +373,15 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
     );
   }
 
-  Widget _buildWorkerArrangementOptions() {
+  Widget _buildWorkerArrangementOptions(CustomerStrings s) {
     return Row(
       children: [
         Expanded(
           child: _buildArrangementCard(
             'I_WILL_SELECT',
             Icons.person,
-            'I will select the number of workers',
-            'I will specify how many workers I need for each selected service.',
+            s.iWillSelectWorkers,
+            s.iWillSelectWorkersDesc,
           ),
         ),
         const SizedBox(width: 12),
@@ -370,15 +389,16 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
           child: _buildArrangementCard(
             'SECRETARY_WILL_ASSIGN',
             Icons.people,
-            'Society Secretary will assign workers',
-            'The Society Secretary will decide and assign the required workers based on my work requirement.',
+            s.secretaryWillAssign,
+            s.secretaryWillAssignDesc,
           ),
         ),
       ],
     );
   }
 
-  Widget _buildArrangementCard(String value, IconData icon, String title, String desc) {
+  Widget _buildArrangementCard(
+      String value, IconData icon, String title, String desc) {
     bool isSelected = _workerArrangement == value;
     return GestureDetector(
       onTap: () {
@@ -392,7 +412,8 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? const Color(0xFF1C003D) : const Color(0xFFE5E7EB),
+            color:
+                isSelected ? const Color(0xFF1C003D) : const Color(0xFFE5E7EB),
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -406,7 +427,9 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: isSelected ? const Color(0xFF1C003D) : const Color(0xFFF3E8FF),
+                    color: isSelected
+                        ? const Color(0xFF1C003D)
+                        : const Color(0xFFF3E8FF),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(
@@ -422,7 +445,9 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
                     shape: BoxShape.circle,
                     color: Colors.white,
                     border: Border.all(
-                      color: isSelected ? const Color(0xFF1C003D) : const Color(0xFFD1D5DB),
+                      color: isSelected
+                          ? const Color(0xFF1C003D)
+                          : const Color(0xFFD1D5DB),
                       width: isSelected ? 5 : 1, // Creates radio button effect
                     ),
                   ),
@@ -454,7 +479,7 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
     );
   }
 
-  Widget _buildWorkerCountList() {
+  Widget _buildWorkerCountList(CustomerStrings s) {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: const Color(0xFFE5E7EB)),
@@ -469,7 +494,8 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
           return Column(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 child: Row(
                   children: [
                     Container(
@@ -487,7 +513,7 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        service,
+                        s.getServiceName(service),
                         style: GoogleFonts.inter(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -495,7 +521,8 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
                         ),
                       ),
                     ),
-                    _buildCounterButton(Icons.remove, () => _updateWorkerCount(service, -1)),
+                    _buildCounterButton(
+                        Icons.remove, () => _updateWorkerCount(service, -1)),
                     SizedBox(
                       width: 40,
                       child: Text(
@@ -508,7 +535,8 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
                         ),
                       ),
                     ),
-                    _buildCounterButton(Icons.add, () => _updateWorkerCount(service, 1)),
+                    _buildCounterButton(
+                        Icons.add, () => _updateWorkerCount(service, 1)),
                   ],
                 ),
               ),
@@ -540,12 +568,12 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
     );
   }
 
-  Widget _buildTotalWorkers() {
+  Widget _buildTotalWorkers(CustomerStrings s) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          'Total Workers',
+          s.totalWorkers,
           style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w700,
@@ -553,7 +581,7 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
           ),
         ),
         Text(
-          '$_totalWorkers Workers',
+          s.workersCount(_totalWorkers.toString()),
           style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w700,
@@ -564,7 +592,7 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
     );
   }
 
-  Widget _buildInfoCard() {
+  Widget _buildInfoCard(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -583,7 +611,7 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              'Worker count helps the society understand your requirement. Final estimation will be provided by the society.',
+              s.workerCountHelpsSociety,
               style: GoogleFonts.inter(
                 fontSize: 12,
                 color: const Color(0xFF4B5563),
@@ -595,5 +623,4 @@ class _SelectServicesScreenState extends State<SelectServicesScreen> {
       ),
     );
   }
-
 }
