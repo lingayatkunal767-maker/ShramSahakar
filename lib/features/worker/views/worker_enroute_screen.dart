@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_arrived_screen.dart'; // Just keeping the import in case we navigate
 import '../../../l10n/language_provider.dart';
@@ -301,28 +303,43 @@ class WorkerEnrouteScreen extends StatelessWidget {
     return Container(
       height: 180,
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F5E9), // Light green fallback for map
+        color: const Color(0xFFE8F5E9),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Stack(
         children: [
-          // Fallback map lines if image fails
+          // MapTiler Live Map
           Positioned.fill(
-            child: Opacity(
-              opacity: 0.5,
-              child: Icon(Icons.map, size: 100, color: Colors.green[200]),
-            ),
-          ),
-          // Route Line (Fake)
-          Center(
-            child: Container(
-              height: 4,
-              width: 150,
-              decoration: BoxDecoration(
-                color: const Color(0xFF6B21A8),
-                borderRadius: BorderRadius.circular(2),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: FlutterMap(
+                options: const MapOptions(
+                  initialCenter: LatLng(19.0835, 74.7345),
+                  initialZoom: 14.5,
+                ),
+                children: [
+                  TileLayer(
+                    urlTemplate: 'https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=Mls35dXohsemHfInXx1P',
+                    userAgentPackageName: 'com.example.sih_app',
+                  ),
+                  const MarkerLayer(
+                    markers: [
+                      Marker(
+                        point: LatLng(19.080, 74.730),
+                        width: 40,
+                        height: 40,
+                        child: Icon(Icons.motorcycle, color: Color(0xFF6B21A8), size: 32),
+                      ),
+                      Marker(
+                        point: LatLng(19.087, 74.739),
+                        width: 40,
+                        height: 40,
+                        child: Icon(Icons.location_on, color: Color(0xFFBA1A1A), size: 40),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              transform: Matrix4.rotationZ(-0.2),
             ),
           ),
           // ETA Pill
@@ -352,66 +369,6 @@ class WorkerEnrouteScreen extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
-          ),
-          // Start Location Marker
-          Positioned(
-            bottom: 40,
-            left: 40,
-            child: Column(
-              children: [
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF6B21A8),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.motorcycle, color: Colors.white, size: 18),
-                ),
-                const SizedBox(height: 4),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF4C4452).withValues(alpha: 0.9),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text(
-                    s.sataraCoopHub,
-                    style: _appText(fontSize: 9, color: Colors.white),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          // End Location Marker
-          Positioned(
-            top: 40,
-            right: 60,
-            child: Column(
-              children: [
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF006A61),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.location_on, color: Colors.white, size: 18),
-                ),
-                const SizedBox(height: 4),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF4C4452).withValues(alpha: 0.9),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text(
-                    s.greenwoodHtsF402,
-                    style: _appText(fontSize: 9, color: Colors.white),
-                  ),
-                ),
-              ],
             ),
           ),
           // Google Maps Pill
