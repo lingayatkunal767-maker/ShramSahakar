@@ -7,6 +7,7 @@ import '../../home/views/worker_home_screen.dart';
 import 'worker_decline_request_screen.dart';
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/worker_strings.dart';
+import '../../../core/widgets/voice_guide_wrapper.dart';
 
 class WorkerServiceRequestScreen extends StatelessWidget {
   final Map<String, dynamic> worker;
@@ -59,6 +60,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
+            const VoiceGuide(featureKey: 'worker_service_request_screen'),
             _buildAppBar(context),
             Expanded(
               child: SingleChildScrollView(

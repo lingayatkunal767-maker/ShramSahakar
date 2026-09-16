@@ -6,6 +6,7 @@ import 'worker_arrived_screen.dart'; // Just keeping the import in case we navig
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/worker_strings.dart';
 import '../../customer/views/chat_screen.dart';
+import '../../../core/widgets/voice_guide_wrapper.dart';
 
 class WorkerEnrouteScreen extends StatelessWidget {
   const WorkerEnrouteScreen({super.key});
@@ -44,6 +45,7 @@ class WorkerEnrouteScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
+            const VoiceGuide(featureKey: 'worker_enroute_screen'),
             _buildAppBar(context),
             Expanded(
               child: SingleChildScrollView(
