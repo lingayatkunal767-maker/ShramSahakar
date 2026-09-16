@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'select_cooperative_society_screen.dart';
 import '../../../l10n/language_provider.dart';
+import 'package:sih_app/core/widgets/voice_guide_wrapper.dart';
 
 class WorkPurposeScreen extends StatefulWidget {
   const WorkPurposeScreen({super.key});
@@ -60,6 +61,7 @@ class _WorkPurposeScreenState extends State<WorkPurposeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const VoiceGuide(featureKey: 'bulk_booking'),
                 _buildHeader(s),
                 const SizedBox(height: 24),
                 Text(

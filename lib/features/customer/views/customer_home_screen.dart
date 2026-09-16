@@ -9,6 +9,7 @@ import 'choose_worker_screen.dart';
 import 'ai_worker_matching_screen.dart';
 import 'booking_tracking_screen.dart';
 import '../../booking/views/work_purpose_screen.dart';
+import 'package:sih_app/core/services/voice_navigation_service.dart';
 import '../../booking/views/emergency_service_screen.dart';
 import 'select_service_screen.dart';
 
@@ -30,9 +31,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     super.initState();
     _scrollController = ScrollController();
     _scrollController.addListener(() {
-      if (_scrollController.position.userScrollDirection == ScrollDirection.reverse) {
+      if (_scrollController.position.userScrollDirection ==
+          ScrollDirection.reverse) {
         if (_isFabExpanded) setState(() => _isFabExpanded = false);
-      } else if (_scrollController.position.userScrollDirection == ScrollDirection.forward) {
+      } else if (_scrollController.position.userScrollDirection ==
+          ScrollDirection.forward) {
         if (!_isFabExpanded) setState(() => _isFabExpanded = true);
       }
     });
@@ -53,30 +56,31 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           SafeArea(
             child: SingleChildScrollView(
               controller: _scrollController,
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(),
-              const SizedBox(height: 12),
-              _buildSearchBar(),
-              const SizedBox(height: 12),
-              _buildCategories(context),
-              const SizedBox(height: 12),
-              _buildEmergencyCard(context),
-              const SizedBox(height: 12),
-              _buildFeatureCards(context),
-              const SizedBox(height: 12),
-              _buildUpcomingBooking(context),
-              const SizedBox(height: 12),
-              _buildRecentBookings(),
-              const SizedBox(height: 12),
-              _buildNotificationsPreview(),
-              const SizedBox(height: 80),
-            ],
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildHeader(),
+                  const SizedBox(height: 12),
+                  _buildSearchBar(),
+                  const SizedBox(height: 12),
+                  _buildCategories(context),
+                  const SizedBox(height: 12),
+                  _buildEmergencyCard(context),
+                  const SizedBox(height: 12),
+                  _buildFeatureCards(context),
+                  const SizedBox(height: 12),
+                  _buildUpcomingBooking(context),
+                  const SizedBox(height: 12),
+                  _buildRecentBookings(),
+                  const SizedBox(height: 12),
+                  _buildNotificationsPreview(),
+                  const SizedBox(height: 80),
+                ],
+              ),
+            ),
           ),
-        ),
-      ),
           Positioned(
             bottom: _fabBottom,
             right: _fabRight,
@@ -102,13 +106,17 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
                     height: 50,
-                    padding: EdgeInsets.symmetric(horizontal: _isFabExpanded ? 16 : 0),
+                    padding: EdgeInsets.symmetric(
+                        horizontal: _isFabExpanded ? 16 : 0),
                     width: _isFabExpanded ? 170 : 50,
                     decoration: BoxDecoration(
                       color: const Color(0xFF4B2183), // Dark purple
                       borderRadius: BorderRadius.circular(30),
                       boxShadow: const [
-                        BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 4)),
+                        BoxShadow(
+                            color: Colors.black26,
+                            blurRadius: 4,
+                            offset: Offset(0, 4)),
                       ],
                     ),
                     child: ClipRect(
@@ -123,7 +131,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               if (_isFabExpanded) ...[
-                                Text(languageProvider.customerStrings.bookAService,
+                                Text(
+                                  languageProvider.customerStrings.bookAService,
                                   style: GoogleFonts.inter(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
@@ -174,7 +183,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 2),
-              Text(languageProvider.customerStrings.goodMorning,
+              Text(
+                languageProvider.customerStrings.goodMorning,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF6B7280),
@@ -290,12 +300,36 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   // ─── Service Categories ──────────────────────────────────────────────────
   Widget _buildCategories(BuildContext context) {
     final categories = [
-      {'icon': Icons.grid_view_rounded, 'label': languageProvider.customerStrings.categoryAll, 'active': true},
-      {'icon': Icons.plumbing_rounded, 'label': languageProvider.customerStrings.categoryPlumbing, 'active': false},
-      {'icon': Icons.bolt_rounded, 'label': languageProvider.customerStrings.categoryElectrical, 'active': false},
-      {'icon': Icons.handyman_rounded, 'label': languageProvider.customerStrings.categoryCarpentry, 'active': false},
-      {'icon': Icons.format_paint_rounded, 'label': languageProvider.customerStrings.categoryPainting, 'active': false},
-      {'icon': Icons.more_horiz_rounded, 'label': languageProvider.customerStrings.categoryMore, 'active': false},
+      {
+        'icon': Icons.grid_view_rounded,
+        'label': languageProvider.customerStrings.categoryAll,
+        'active': true
+      },
+      {
+        'icon': Icons.plumbing_rounded,
+        'label': languageProvider.customerStrings.categoryPlumbing,
+        'active': false
+      },
+      {
+        'icon': Icons.bolt_rounded,
+        'label': languageProvider.customerStrings.categoryElectrical,
+        'active': false
+      },
+      {
+        'icon': Icons.handyman_rounded,
+        'label': languageProvider.customerStrings.categoryCarpentry,
+        'active': false
+      },
+      {
+        'icon': Icons.format_paint_rounded,
+        'label': languageProvider.customerStrings.categoryPainting,
+        'active': false
+      },
+      {
+        'icon': Icons.more_horiz_rounded,
+        'label': languageProvider.customerStrings.categoryMore,
+        'active': false
+      },
     ];
 
     return SingleChildScrollView(
@@ -315,7 +349,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     'icon': Icons.plumbing_rounded,
                     'bg': const Color(0xFFEBF0FF),
                     'iconColor': const Color(0xFF3812A6),
-                    'name': languageProvider.customerStrings.serviceNameOf('plumbing'),
+                    'name': languageProvider.customerStrings
+                        .serviceNameOf('plumbing'),
                     'desc': languageProvider.customerStrings.plumbingDesc,
                     'price': '₹399',
                   },
@@ -323,7 +358,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     'icon': Icons.bolt_rounded,
                     'bg': const Color(0xFFFFF7ED),
                     'iconColor': const Color(0xFFEA580C),
-                    'name': languageProvider.customerStrings.serviceNameOf('electrical'),
+                    'name': languageProvider.customerStrings
+                        .serviceNameOf('electrical'),
                     'desc': languageProvider.customerStrings.electricalDesc,
                     'price': '₹499',
                   },
@@ -331,7 +367,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     'icon': Icons.handyman_rounded,
                     'bg': const Color(0xFFF0FDF4),
                     'iconColor': const Color(0xFF16A34A),
-                    'name': languageProvider.customerStrings.serviceNameOf('carpentry'),
+                    'name': languageProvider.customerStrings
+                        .serviceNameOf('carpentry'),
                     'desc': languageProvider.customerStrings.carpentryDesc,
                     'price': '₹449',
                   },
@@ -339,7 +376,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     'icon': Icons.format_paint_rounded,
                     'bg': const Color(0xFFFDF2F8),
                     'iconColor': const Color(0xFFDB2777),
-                    'name': languageProvider.customerStrings.serviceNameOf('painting'),
+                    'name': languageProvider.customerStrings
+                        .serviceNameOf('painting'),
                     'desc': languageProvider.customerStrings.paintingDesc,
                     'price': '₹599',
                   },
@@ -393,8 +431,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     cat['label'] as String,
                     style: GoogleFonts.inter(
                       fontSize: 11,
-                      fontWeight:
-                          isActive ? FontWeight.w700 : FontWeight.w500,
+                      fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
                       color: isActive
                           ? const Color(0xFF3812A6)
                           : const Color(0xFF4B5563),
@@ -415,7 +452,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => const BookingTrackingScreen()),
+          MaterialPageRoute(
+              builder: (context) => const BookingTrackingScreen()),
         );
       },
       child: Container(
@@ -424,168 +462,175 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: const Color(0xFFF3F4F6)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Header row
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Text(languageProvider.customerStrings.upcomingBooking,
-                  style: GoogleFonts.inter(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF111827),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Header row
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    languageProvider.customerStrings.upcomingBooking,
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF111827),
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                languageProvider.customerStrings.viewAllAlt,
-                style: GoogleFonts.inter(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF6B7280),
+                const SizedBox(width: 8),
+                Text(
+                  languageProvider.customerStrings.viewAllAlt,
+                  style: GoogleFonts.inter(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF6B7280),
+                  ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          // Worker row
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Avatar
-              Container(
-                width: 52,
-                height: 52,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Color(0xFFF3F4F6),
+              ],
+            ),
+            const SizedBox(height: 12),
+            // Worker row
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Avatar
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Color(0xFFF3F4F6),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Image.asset(
+                    'assets/images/plumber_avatar.jpg',
+                    fit: BoxFit.cover,
+                  ),
                 ),
-                clipBehavior: Clip.antiAlias,
-                child: Image.asset(
-                  'assets/images/plumber_avatar.jpg',
-                  fit: BoxFit.cover,
-                ),
-              ),
-              const SizedBox(width: 10),
-              // Details
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            languageProvider.customerStrings.serviceNameOf('plumbing'),
-                            style: GoogleFonts.inter(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: const Color(0xFF111827),
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 6, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFDCFCE7),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(languageProvider.customerStrings.confirmed,
-                            style: GoogleFonts.inter(
-                              fontSize: 9,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFF15803D),
+                const SizedBox(width: 10),
+                // Details
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              languageProvider.customerStrings
+                                  .serviceNameOf('plumbing'),
+                              style: GoogleFonts.inter(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFF111827),
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Suresh Kumar',
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: const Color(0xFF6B7280),
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFDCFCE7),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              languageProvider.customerStrings.confirmed,
+                              style: GoogleFonts.inter(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF15803D),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        const Icon(Icons.calendar_today_outlined,
-                            size: 12, color: Color(0xFF9CA3AF)),
-                        const SizedBox(width: 5),
-                        Expanded(
-                          child: Text(
-                            '28 May 2025, 10:00 AM',
-                            style: GoogleFonts.inter(
-                              fontSize: 11,
-                              color: const Color(0xFF4B5563),
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Suresh Kumar',
+                        style: GoogleFonts.inter(
+                          fontSize: 12,
+                          color: const Color(0xFF6B7280),
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        const Icon(Icons.location_on_outlined,
-                            size: 12, color: Color(0xFF9CA3AF)),
-                        const SizedBox(width: 5),
-                        Expanded(
-                          child: Text(
-                            'Green Park Society, Pune',
-                            style: GoogleFonts.inter(
-                              fontSize: 11,
-                              color: const Color(0xFF4B5563),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          const Icon(Icons.calendar_today_outlined,
+                              size: 12, color: Color(0xFF9CA3AF)),
+                          const SizedBox(width: 5),
+                          Expanded(
+                            child: Text(
+                              '28 May 2025, 10:00 AM',
+                              style: GoogleFonts.inter(
+                                fontSize: 11,
+                                color: const Color(0xFF4B5563),
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          const Icon(Icons.location_on_outlined,
+                              size: 12, color: Color(0xFF9CA3AF)),
+                          const SizedBox(width: 5),
+                          Expanded(
+                            child: Text(
+                              'Green Park Society, Pune',
+                              style: GoogleFonts.inter(
+                                fontSize: 11,
+                                color: const Color(0xFF4B5563),
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          // Call / Chat buttons
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              _actionIconBtn(Icons.phone_outlined),
-              const SizedBox(width: 10),
-              _actionIconBtn(Icons.chat_bubble_outline_rounded, onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen(workerName: 'Ramesh Kumar')));
-              }),
-            ],
-          ),
-        ],
+              ],
+            ),
+            const SizedBox(height: 12),
+            // Call / Chat buttons
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                _actionIconBtn(Icons.phone_outlined),
+                const SizedBox(width: 10),
+                _actionIconBtn(Icons.chat_bubble_outline_rounded, onTap: () {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) =>
+                              const ChatScreen(workerName: 'Ramesh Kumar')));
+                }),
+              ],
+            ),
+          ],
+        ),
       ),
-    ),
     );
   }
 
@@ -606,74 +651,91 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
   // ─── Emergency Card ────────────────────────────────────────────────────────
   Widget _buildEmergencyCard(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: const Color(0xFFFFF5F5), // Light pinkish red
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFFFE4E6)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(languageProvider.customerStrings.emergency,
-                style: GoogleFonts.inter(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  color: const Color(0xFFDC2626),
-                ),
-              ),
-              const SizedBox(width: 8),
-              const Icon(Icons.emergency, color: Color(0xFFDC2626), size: 18),
-            ],
+    return GestureDetector(
+      onTap: () {
+        if (VoiceNavigationService.instance.isVoiceNavigationActive) {
+          VoiceNavigationService.instance
+              .speakFeature('emergency_service', force: true);
+        }
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const EmergencyServiceScreen(),
           ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: Text(
-                  languageProvider.customerStrings.urgentHelpText,
+        );
+      },
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFF5F5), // Light pinkish red
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0xFFFFE4E6)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  languageProvider.customerStrings.emergency,
                   style: GoogleFonts.inter(
-                    fontSize: 13,
-                    color: const Color(0xFF111827),
-                    height: 1.4,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFFDC2626),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const EmergencyServiceScreen(),
+                const SizedBox(width: 8),
+                const Icon(Icons.emergency, color: Color(0xFFDC2626), size: 18),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: Text(
+                    languageProvider.customerStrings.urgentHelpText,
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      color: const Color(0xFF111827),
+                      height: 1.4,
                     ),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFDC2626),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  elevation: 0,
-                ),
-                child: Text(languageProvider.customerStrings.requestNow,
-                  style: GoogleFonts.inter(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
                   ),
                 ),
-              ),
-            ],
-          ),
-        ],
+                const SizedBox(width: 12),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const EmergencyServiceScreen(),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFDC2626),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    elevation: 0,
+                  ),
+                  child: Text(
+                    languageProvider.customerStrings.requestNow,
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -688,6 +750,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           Expanded(
             child: GestureDetector(
               onTap: () {
+                if (VoiceNavigationService.instance.isVoiceNavigationActive) {
+                  VoiceNavigationService.instance
+                      .speakFeature('bulk_booking', force: true);
+                }
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -696,7 +762,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 );
               },
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                 decoration: BoxDecoration(
                   color: const Color(0xFFEEF2FF), // Very soft blue
                   borderRadius: BorderRadius.circular(16),
@@ -705,161 +772,188 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 child: Stack(
                   clipBehavior: Clip.none,
                   children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Text(languageProvider.customerStrings.bulkBooking,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                languageProvider.customerStrings.bulkBooking,
+                                style: GoogleFonts.inter(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                  color:
+                                      const Color(0xFF1E3A8A), // Dark blue text
+                                ),
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.all(6),
+                              decoration: const BoxDecoration(
+                                color: Color(0xFF4F46E5), // Indigo blue
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(Icons.people_alt_rounded,
+                                  color: Colors.white, size: 20),
+                            ),
+                          ],
+                        ),
+                        const Spacer(),
+                        const SizedBox(height: 8),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      const WorkPurposeScreen(),
+                                ),
+                              );
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(
+                                  0xFF001489), // Deep blue for button
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              elevation: 0,
+                            ),
+                            child: Text(
+                              languageProvider.customerStrings.bookNow,
                               style: GoogleFonts.inter(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w800,
-                                color: const Color(0xFF1E3A8A), // Dark blue text
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
                               ),
-                            ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.all(6),
-                            decoration: const BoxDecoration(
-                              color: Color(0xFF4F46E5), // Indigo blue
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(Icons.people_alt_rounded, color: Colors.white, size: 20),
-                          ),
-                        ],
-                      ),
-                      const Spacer(),
-                      const SizedBox(height: 8),
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const WorkPurposeScreen(),
-                              ),
-                            );
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001489), // Deep blue for button
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            elevation: 0,
-                          ),
-                          child: Text(languageProvider.customerStrings.bookNow,
-                            style: GoogleFonts.inter(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  Positioned(
-                    bottom: -10,
-                    right: -10,
-                    child: IgnorePointer(
-                      child: Icon(
-                        Icons.groups_rounded,
-                        size: 70,
-                        color: const Color(0xFF4F46E5).withValues(alpha: 0.1),
+                      ],
+                    ),
+                    Positioned(
+                      bottom: -10,
+                      right: -10,
+                      child: IgnorePointer(
+                        child: Icon(
+                          Icons.groups_rounded,
+                          size: 70,
+                          color: const Color(0xFF4F46E5).withValues(alpha: 0.1),
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
             ),
           ),
           const SizedBox(width: 12),
           // AI Worker Matching
           Expanded(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF0FDF4), // Light green
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFDCFCE7)),
-              ),
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Text(languageProvider.customerStrings.autoMatch,
+            child: GestureDetector(
+              onTap: () {
+                if (VoiceNavigationService.instance.isVoiceNavigationActive) {
+                  VoiceNavigationService.instance
+                      .speakFeature('ai_matching', force: true);
+                }
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const AiWorkerMatchingScreen(),
+                  ),
+                );
+              },
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF0FDF4), // Light green
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: const Color(0xFFDCFCE7)),
+                ),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                languageProvider.customerStrings.autoMatch,
+                                style: GoogleFonts.inter(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                  color: const Color(
+                                      0xFF065F46), // Dark green text
+                                ),
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.all(6),
+                              decoration: const BoxDecoration(
+                                color: Color(0xFF059669), // Green icon bg
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(Icons.psychology_rounded,
+                                  color: Colors.white, size: 20),
+                            ),
+                          ],
+                        ),
+                        const Spacer(),
+                        const SizedBox(height: 8),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      const AiWorkerMatchingScreen(),
+                                ),
+                              );
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor:
+                                  const Color(0xFF059669), // Dark green
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              elevation: 0,
+                            ),
+                            child: Text(
+                              languageProvider.customerStrings.findBestMatch,
                               style: GoogleFonts.inter(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w800,
-                                color: const Color(0xFF065F46), // Dark green text
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
                               ),
-                            ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.all(6),
-                            decoration: const BoxDecoration(
-                              color: Color(0xFF059669), // Green icon bg
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(Icons.psychology_rounded, color: Colors.white, size: 20),
-                          ),
-                        ],
-                      ),
-                      const Spacer(),
-                      const SizedBox(height: 8),
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const AiWorkerMatchingScreen(),
-                              ),
-                            );
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF059669), // Dark green
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            elevation: 0,
-                          ),
-                          child: Text(languageProvider.customerStrings.findBestMatch,
-                            style: GoogleFonts.inter(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  Positioned(
-                    bottom: -10,
-                    right: -10,
-                    child: IgnorePointer(
-                      child: Icon(
-                        Icons.memory_rounded,
-                        size: 70,
-                        color: const Color(0xFF059669).withValues(alpha: 0.1),
+                      ],
+                    ),
+                    Positioned(
+                      bottom: -10,
+                      right: -10,
+                      child: IgnorePointer(
+                        child: Icon(
+                          Icons.memory_rounded,
+                          size: 70,
+                          color: const Color(0xFF059669).withValues(alpha: 0.1),
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -877,7 +971,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: Text(languageProvider.customerStrings.recentBookings,
+              child: Text(
+                languageProvider.customerStrings.recentBookings,
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -931,7 +1026,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(languageProvider.customerStrings.wallPainting,
+                    Text(
+                      languageProvider.customerStrings.wallPainting,
                       style: GoogleFonts.inter(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -969,7 +1065,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             color: const Color(0xFFDCFCE7),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: Text(languageProvider.customerStrings.completed,
+                          child: Text(
+                            languageProvider.customerStrings.completed,
                             style: GoogleFonts.inter(
                               fontSize: 8,
                               fontWeight: FontWeight.w600,
@@ -1014,7 +1111,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: Text(languageProvider.customerStrings.notifications,
+              child: Text(
+                languageProvider.customerStrings.notifications,
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -1068,14 +1166,18 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           color: const Color(0xFF111827),
                         ),
                         children: [
-                          TextSpan(text: languageProvider.customerStrings.yourBookingWith),
+                          TextSpan(
+                              text: languageProvider
+                                  .customerStrings.yourBookingWith),
                           TextSpan(
                             text: 'Suresh Kumar',
                             style: GoogleFonts.inter(
                                 fontWeight: FontWeight.w700,
                                 color: const Color(0xFF111827)),
                           ),
-                          TextSpan(text: languageProvider.customerStrings.isConfirmed),
+                          TextSpan(
+                              text:
+                                  languageProvider.customerStrings.isConfirmed),
                         ],
                       ),
                     ),

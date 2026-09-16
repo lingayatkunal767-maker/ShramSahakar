@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:sih_app/core/widgets/voice_guide_wrapper.dart';
 import 'ai_recommended_workers_screen.dart';
 
 class AiWorkerMatchingScreen extends StatefulWidget {
@@ -95,6 +96,7 @@ class _AiWorkerMatchingScreenState extends State<AiWorkerMatchingScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const VoiceGuide(featureKey: 'ai_matching'),
             _buildProblemInput(),
             const SizedBox(height: 24),
             _buildPhotoSection(),
