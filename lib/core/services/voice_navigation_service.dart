@@ -10,6 +10,7 @@ class VoiceNavigationService extends ChangeNotifier {
   
   bool _isSpeaking = false;
   bool _isVoiceNavigationActive = false;
+  String _currentLocale = '';
 
   bool get isVoiceNavigationActive => _isVoiceNavigationActive;
   bool get isSpeaking => _isSpeaking;
@@ -19,7 +20,7 @@ class VoiceNavigationService extends ChangeNotifier {
     await _flutterTts.setVolume(1.0);
     // Slightly higher pitch generally sounds more female if the default is male
     await _flutterTts.setPitch(1.2); 
-    await _flutterTts.setSpeechRate(0.5);
+    await _flutterTts.setSpeechRate(0.55); // Slightly faster speech rate
     
     _flutterTts.setStartHandler(() {
       _isSpeaking = true;
@@ -81,8 +82,11 @@ class VoiceNavigationService extends ChangeNotifier {
       textToSpeak = _enStrings[featureKey] ?? 'Description for this feature is not available.';
     }
 
-    // Attempt to set a specific voice if available, otherwise fallback to locale + pitch
-    await _flutterTts.setLanguage(ttsLocale);
+    // Only set language if it changed to reduce start latency
+    if (_currentLocale != ttsLocale) {
+      await _flutterTts.setLanguage(ttsLocale);
+      _currentLocale = ttsLocale;
+    }
     await _flutterTts.speak(textToSpeak);
   }
 
@@ -112,6 +116,11 @@ class VoiceNavigationService extends ChangeNotifier {
     'worker_todays_summary': 'Today\'s Summary. This section shows your total earnings and jobs completed today.',
     'worker_current_job': 'Current Job. Shows the details of the service request you are currently working on.',
     'worker_new_request': 'New Service Request. You have a new booking request. Tap view request to see the details.',
+    'worker_home_tab': 'Home Tab. View your daily summary and new requests.',
+    'worker_jobs_tab': 'Jobs Tab. View your upcoming and completed jobs.',
+    'worker_earnings_tab': 'Earnings Tab. Track your income, dividends, and transactions.',
+    'worker_welfare_tab': 'Welfare Tab. Access benefits and financial schemes.',
+    'worker_profile_tab': 'Profile Tab. Manage your account and settings.',
   };
 
   static const Map<String, String> _hiStrings = {
@@ -138,6 +147,11 @@ class VoiceNavigationService extends ChangeNotifier {
     'worker_todays_summary': 'आज का सारांश। यह भाग आपकी आज की कुल कमाई और पूरे किए गए काम दिखाता है।',
     'worker_current_job': 'वर्तमान काम। उस सेवा अनुरोध का विवरण दिखाता है जिस पर आप वर्तमान में काम कर रहे हैं।',
     'worker_new_request': 'नया सेवा अनुरोध। आपके पास एक नया बुकिंग अनुरोध है। विवरण देखने के लिए अनुरोध देखें पर टैप करें।',
+    'worker_home_tab': 'होम टैब। अपना दैनिक सारांश और नए अनुरोध देखें।',
+    'worker_jobs_tab': 'जॉब्स टैब। अपनी आने वाली और पूरी हो चुकी नौकरियां देखें।',
+    'worker_earnings_tab': 'कमाई टैब। अपनी आय, लाभांश, और लेनदेन पर नज़र रखें।',
+    'worker_welfare_tab': 'कल्याण टैब। लाभों और वित्तीय योजनाओं तक पहुंचें।',
+    'worker_profile_tab': 'प्रोफ़ाइल टैब। अपना खाता और सेटिंग्स प्रबंधित करें।',
   };
 
   static const Map<String, String> _mrStrings = {
@@ -164,5 +178,10 @@ class VoiceNavigationService extends ChangeNotifier {
     'worker_todays_summary': 'आजचा सारांश. हा भाग तुमची आजची एकूण कमाई आणि पूर्ण झालेली कामे दाखवतो.',
     'worker_current_job': 'सध्याचे काम. तुम्ही सध्या ज्या सेवा विनंतीवर काम करत आहात त्याचे तपशील दाखवते.',
     'worker_new_request': 'नवीन सेवा विनंती. तुमच्याकडे नवीन बुकिंग विनंती आहे. तपशील पाहण्यासाठी विनंती पहा वर टॅप करा.',
+    'worker_home_tab': 'होम टॅब. तुमचा दैनंदिन सारांश आणि नवीन विनंत्या पहा.',
+    'worker_jobs_tab': 'जॉब्स टॅब. तुमची आगामी आणि पूर्ण झालेली कामे पहा.',
+    'worker_earnings_tab': 'कमाई टॅब. तुमचे उत्पन्न, लाभांश आणि व्यवहारांचा मागोवा घ्या.',
+    'worker_welfare_tab': 'कल्याण टॅब. लाभ आणि आर्थिक योजनांमध्ये प्रवेश करा.',
+    'worker_profile_tab': 'प्रोफाइल टॅब. तुमचे खाते आणि सेटिंग्ज व्यवस्थापित करा.',
   };
 }
