@@ -1,6 +1,7 @@
 import '../../../l10n/customer_strings.dart';
 import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:sih_app/core/services/voice_navigation_service.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'customer_home_screen.dart';
 import 'customer_my_bookings_screen.dart';
@@ -24,6 +25,9 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
   void initState() {
     super.initState();
     _currentIndex = widget.initialIndex;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      VoiceNavigationService.instance.speakFeature('main');
+    });
   }
 
 
@@ -52,17 +56,20 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
                       onBack: () => setState(() => _currentIndex = 0),
                     )
                   : screens[_currentIndex],
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // Voice search / navigation mock
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(c.listeningForVoiceCommands)),
+      floatingActionButton: ListenableBuilder(
+        listenable: VoiceNavigationService.instance,
+        builder: (context, _) {
+          final isActive = VoiceNavigationService.instance.isVoiceNavigationActive;
+          return FloatingActionButton(
+            onPressed: () {
+              VoiceNavigationService.instance.toggleVoiceNavigation('main');
+            },
+            backgroundColor: isActive ? Colors.green : const Color(0xFF3812A6), // Premium purple
+            elevation: 4,
+            shape: const CircleBorder(),
+            child: Icon(isActive ? Icons.record_voice_over : Icons.voice_over_off, color: Colors.white, size: 28),
           );
         },
-        backgroundColor: const Color(0xFF3812A6), // Premium purple
-        elevation: 4,
-        shape: const CircleBorder(),
-        child: const Icon(Icons.mic_rounded, color: Colors.white, size: 28),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: BottomAppBar(
@@ -131,6 +138,20 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
         setState(() {
           _currentIndex = index;
         });
+        
+        if (VoiceNavigationService.instance.isVoiceNavigationActive) {
+          String featureKey = 'home_tab';
+          switch (index) {
+            case 0: featureKey = 'home_tab'; break;
+            case 1: featureKey = 'bookings_tab'; break;
+            case 3: featureKey = 'payments_tab'; break;
+            case 4: featureKey = 'profile_tab'; break;
+          }
+          // We don't handle index 2 here since it's the Voice Navigation FAB itself
+          if (index != 2) {
+            VoiceNavigationService.instance.speakFeature(featureKey, force: true);
+          }
+        }
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,

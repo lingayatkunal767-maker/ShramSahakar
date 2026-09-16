@@ -90,6 +90,10 @@ class VoiceNavigationService extends ChangeNotifier {
 
   static const Map<String, String> _enStrings = {
     'main': 'Welcome to the dashboard. You can search for services, view active bookings, and explore categories. Tap on any service like Electrician or Plumber to proceed.',
+    'home_tab': 'Home screen. Here you can search for services and browse categories.',
+    'bookings_tab': 'My Bookings screen. Here you can view your active and past service requests.',
+    'payments_tab': 'Payments screen. View your transaction history and pending bills.',
+    'profile_tab': 'Profile screen. Manage your account settings, addresses, and preferences.',
     'booking_tracking': 'Live tracking screen. You can track your worker\'s live location on the map, and see the estimated time of arrival.',
     'chat': 'Chat screen. Here you can send text or voice messages to your worker. Type your message at the bottom and press send.',
     'estimate_review': 'Estimate review screen. Please review the service charges and materials estimated by the worker. You can approve it or request changes.',
@@ -103,6 +107,10 @@ class VoiceNavigationService extends ChangeNotifier {
 
   static const Map<String, String> _hiStrings = {
     'main': 'डैशबोर्ड में आपका स्वागत है। यहाँ आप सेवाएँ खोज सकते हैं, अपनी बुकिंग देख सकते हैं, और इलेक्ट्रीशियन या प्लंबर जैसी श्रेणियों को चुन सकते हैं।',
+    'home_tab': 'होम स्क्रीन। यहाँ आप सेवाओं की खोज कर सकते हैं और श्रेणियाँ ब्राउज़ कर सकते हैं।',
+    'bookings_tab': 'मेरी बुकिंग स्क्रीन। यहाँ आप अपने सक्रिय और पिछले सेवा अनुरोध देख सकते हैं।',
+    'payments_tab': 'भुगतान स्क्रीन। अपना लेन-देन इतिहास और लंबित बिल देखें।',
+    'profile_tab': 'प्रोफ़ाइल स्क्रीन। अपने खाता सेटिंग, पते और प्राथमिकताओं को प्रबंधित करें।',
     'booking_tracking': 'लाइव ट्रैकिंग स्क्रीन। यहाँ आप नक्शे पर अपने वर्कर की लाइव लोकेशन देख सकते हैं, और आने का अनुमानित समय जान सकते हैं।',
     'chat': 'चैट स्क्रीन। यहाँ आप अपने वर्कर को संदेश भेज सकते हैं। नीचे अपना संदेश टाइप करें और भेजें दबाएं।',
     'estimate_review': 'अनुमान समीक्षा स्क्रीन। कृपया वर्कर द्वारा अनुमानित सर्विस चार्ज और सामग्री की जांच करें। आप इसे मंजूर कर सकते हैं या बदलाव मांग सकते हैं।',
@@ -116,6 +124,10 @@ class VoiceNavigationService extends ChangeNotifier {
 
   static const Map<String, String> _mrStrings = {
     'main': 'डॅशबोर्डवर आपले स्वागत आहे. येथे आपण सेवा शोधू शकता, आपली सक्रिय बुकिंग पाहू शकता आणि इलेक्ट्रिशियन किंवा प्लंबर सारख्या श्रेणी निवडू शकता.',
+    'home_tab': 'होम स्क्रीन. येथे आपण सेवा शोधू शकता आणि श्रेणी ब्राउझ करू शकता.',
+    'bookings_tab': 'माझी बुकिंग स्क्रीन. येथे आपण आपले सक्रिय आणि मागील सेवा विनंत्या पाहू शकता.',
+    'payments_tab': 'पेमेंट स्क्रीन. आपला व्यवहार इतिहास आणि प्रलंबित बिले पहा.',
+    'profile_tab': 'प्रोफाइल स्क्रीन. आपले खाते सेटिंग्ज, पत्ते आणि प्राधान्ये व्यवस्थापित करा.',
     'booking_tracking': 'लाइव्ह ट्रॅकिंग स्क्रीन. येथे आपण नकाशावर आपल्या कामगाराचे थेट लोकेशन पाहू शकता आणि त्यांच्या येण्याची अंदाजित वेळ पाहू शकता.',
     'chat': 'चॅट स्क्रीन. येथे आपण आपल्या कामगाराला मेसेज पाठवू शकता. खाली आपला मेसेज टाइप करा आणि सेंड दाबा.',
     'estimate_review': 'अंदाज पुनरावलोकन स्क्रीन. कृपया कामगाराने दिलेल्या सर्व्हिस चार्ज आणि साहित्याच्या अंदाजाची तपासणी करा. आपण मंजूर करू शकता किंवा बदल सांगू शकता.',
