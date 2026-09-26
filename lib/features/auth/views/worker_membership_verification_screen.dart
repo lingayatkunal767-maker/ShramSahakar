@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
 import 'worker_login_screen.dart';
 import 'worker_personal_details_screen.dart';
 
@@ -26,8 +27,12 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
     const Color purpleColor = Color(0xFF6B21A8);
     const Color bgColor = Color(0xFFFAFAFC);
     
-    return Scaffold(
-      backgroundColor: bgColor,
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final strings = languageProvider.authStrings;
+        return Scaffold(
+          backgroundColor: bgColor,
       appBar: AppBar(
         backgroundColor: bgColor,
         elevation: 0,
@@ -48,7 +53,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
             ),
             const SizedBox(width: 8),
             Text(
-              'SERVICE',
+              strings.services,
               style: GoogleFonts.inter(
                 color: const Color(0xFF111827),
                 fontWeight: FontWeight.w800,
@@ -57,7 +62,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
               ),
             ),
             Text(
-              'PRO',
+              strings.servicePro.split(' ').last,
               style: GoogleFonts.inter(
                 color: purpleColor,
                 fontWeight: FontWeight.w800,
@@ -75,7 +80,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Verify Your Membership',
+                strings.verifyYourMembership,
                 style: GoogleFonts.ptSerif(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
@@ -84,7 +89,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
               ),
               const SizedBox(height: 12),
               Text(
-                'Enter your existing Cooperative Society membership details to create your worker account.',
+                strings.enterExistingMembership,
                 style: GoogleFonts.inter(
                   fontSize: 15,
                   color: const Color(0xFF4B5563),
@@ -117,7 +122,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
                       children: [
                         Expanded(
                           child: Text(
-                            'MEMBERSHIP DETAILS',
+                            strings.membershipDetails,
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -134,7 +139,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
-                            'OFFICIAL LEDGER',
+                            strings.officialLedger,
                             style: GoogleFonts.inter(
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
@@ -150,7 +155,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
                     // ID Field
                     RichText(
                       text: TextSpan(
-                        text: 'Membership / Registration ID ',
+                        text: strings.membershipId,
                         style: GoogleFonts.inter(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -191,7 +196,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
                     // Society Field
                     RichText(
                       text: TextSpan(
-                        text: 'Cooperative Society ',
+                        text: strings.cooperativeSociety,
                         style: GoogleFonts.inter(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -235,7 +240,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Your membership status will be directly matched with official Cooperative Registry databases.',
+                            strings.membershipMatched,
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               color: const Color(0xFF4B5563),
@@ -274,7 +279,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Verify Membership',
+                      strings.verifyMembership,
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -293,7 +298,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'Already have an account? ',
+                    strings.alreadyHaveAccountTitle,
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       color: const Color(0xFF6B7280),
@@ -307,7 +312,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
                       );
                     },
                     child: Text(
-                      'Log In',
+                      strings.login,
                       style: GoogleFonts.inter(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -327,7 +332,7 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
                   const Icon(Icons.help_outline, color: Color(0xFF6B7280), size: 16),
                   const SizedBox(width: 6),
                   Text(
-                    'Need help with your Membership ID?',
+                    strings.needHelpMembershipId,
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -340,6 +345,8 @@ class _WorkerMembershipVerificationScreenState extends State<WorkerMembershipVer
           ),
         ),
       ),
+    );
+      }
     );
   }
 }

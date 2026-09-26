@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
+import '../../home/views/worker_home_screen.dart';
+import '../../../l10n/language_provider.dart';
 
 
 class WorkerLoginOtpScreen extends StatefulWidget {
@@ -67,8 +69,13 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
     // Format phone number to match the design: +91 ••••••1234
     String displayPhone = '+91 ••••••${widget.mobileNumber.length >= 4 ? widget.mobileNumber.substring(widget.mobileNumber.length - 4) : "1234"}';
 
-    return Scaffold(
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final strings = languageProvider.authStrings;
+        return Scaffold(
       backgroundColor: bgColor,
+      resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: Column(
           children: [
@@ -107,7 +114,7 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'SERVICES',
+                            strings.services.toUpperCase(),
                             style: GoogleFonts.inter(
                               color: purpleColor,
                               fontWeight: FontWeight.w800,
@@ -116,7 +123,7 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
                             ),
                           ),
                           Text(
-                            'WORKER GUILD',
+                            strings.workerGuild,
                             style: GoogleFonts.inter(
                               color: const Color(0xFF6B7280),
                               fontWeight: FontWeight.w600,
@@ -159,7 +166,7 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
                           const Icon(Icons.lock_outline, color: purpleColor, size: 14),
                           const SizedBox(width: 6),
                           Text(
-                            'Worker Login Verification',
+                            strings.workerLoginVerification,
                             style: GoogleFonts.inter(
                               color: purpleColor,
                               fontSize: 12,
@@ -173,7 +180,7 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
 
                     // Header Text
                     Text(
-                      'Verify Your Login',
+                      strings.verifyYourLogin,
                       style: GoogleFonts.inter(
                         fontSize: 28,
                         fontWeight: FontWeight.w800,
@@ -182,7 +189,7 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Enter the 6-digit OTP sent to',
+                      strings.enter6DigitOtp,
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         color: const Color(0xFF4B5563),
@@ -296,7 +303,7 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    'Resend OTP',
+                                    strings.resendOtp,
                                     style: GoogleFonts.inter(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w700,
@@ -370,7 +377,13 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      context.go('/worker-home');
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const WorkerHomeScreen(),
+                        ),
+                        (route) => false,
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: purpleColor,
@@ -386,7 +399,7 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Verify & Login',
+                          strings.verifyAndLogin,
                           style: GoogleFonts.inter(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
@@ -415,7 +428,7 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'Cooperative Society Governance System • Ver. 2.4',
+                    strings.cooperativeSocietyVer,
                     style: GoogleFonts.inter(
                       fontSize: 11,
                       color: const Color(0xFF9CA3AF),
@@ -436,6 +449,8 @@ class _WorkerLoginOtpScreenState extends State<WorkerLoginOtpScreen> {
           ],
         ),
       ),
+    );
+      },
     );
   }
 }

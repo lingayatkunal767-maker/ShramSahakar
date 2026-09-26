@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'worker_strings.dart';
 import 'customer_strings.dart';
+import 'auth_strings.dart';
 
 /// Global singleton LanguageProvider.
 /// Use [languageProvider] anywhere — no BuildContext needed.
@@ -17,6 +18,8 @@ class LanguageProvider extends ChangeNotifier {
   WorkerStrings get strings => WorkerStrings.of(_lang);
 
   CustomerStrings get customerStrings => CustomerStrings.of(_lang);
+  
+  AuthStrings get authStrings => AuthStrings.of(_lang);
 
   /// Call this when the user picks a language on the Language Selection screen.
   void setLanguage(String lang) {

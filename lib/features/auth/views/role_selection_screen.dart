@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'signup_screen.dart';
-import 'worker_membership_verification_screen.dart';
+import 'login_screen.dart';
+import 'worker_login_screen.dart';
+import '../../../l10n/language_provider.dart';
 
 class RoleSelectionScreen extends StatelessWidget {
   const RoleSelectionScreen({super.key});
@@ -11,15 +13,19 @@ class RoleSelectionScreen extends StatelessWidget {
     const Color primaryPurple = Color(0xFF5B42DF);
     const Color primaryGreen = Color(0xFF0F8C58);
     const Color bgWhite = Color(0xFFFAFAFC);
-    
-    return Scaffold(
+
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final strings = languageProvider.authStrings;
+        return Scaffold(
       backgroundColor: bgWhite,
       body: SafeArea(
         bottom: false,
         child: Column(
           children: [
             const Spacer(flex: 1),
-            
+
             // Header Logo section
             Image.asset(
               'assets/images/shramsahakar_logo_new.png',
@@ -33,9 +39,9 @@ class RoleSelectionScreen extends StatelessWidget {
                 );
               },
             ),
-            
+
             const Spacer(flex: 1),
-            
+
             // Welcome Text
             Stack(
               alignment: Alignment.center,
@@ -46,7 +52,12 @@ class RoleSelectionScreen extends StatelessWidget {
                   top: -10,
                   child: Transform.rotate(
                     angle: -0.5,
-                    child: Container(width: 12, height: 4, decoration: BoxDecoration(color: primaryPurple.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2))),
+                    child: Container(
+                        width: 12,
+                        height: 4,
+                        decoration: BoxDecoration(
+                            color: primaryPurple.withValues(alpha: 0.4),
+                            borderRadius: BorderRadius.circular(2))),
                   ),
                 ),
                 Positioned(
@@ -54,11 +65,16 @@ class RoleSelectionScreen extends StatelessWidget {
                   top: -15,
                   child: Transform.rotate(
                     angle: 0.5,
-                    child: Container(width: 12, height: 4, decoration: BoxDecoration(color: primaryPurple.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2))),
+                    child: Container(
+                        width: 12,
+                        height: 4,
+                        decoration: BoxDecoration(
+                            color: primaryPurple.withValues(alpha: 0.4),
+                            borderRadius: BorderRadius.circular(2))),
                   ),
                 ),
                 Text(
-                  'Welcome! 👋',
+                  strings.welcomeGreeting,
                   style: GoogleFonts.inter(
                     fontSize: 28,
                     fontWeight: FontWeight.w800,
@@ -70,16 +86,16 @@ class RoleSelectionScreen extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Choose your role to get started',
+              strings.chooseRoleToGetStarted,
               style: GoogleFonts.inter(
                 fontSize: 15,
                 fontWeight: FontWeight.w500,
                 color: const Color(0xFF64748B),
               ),
             ),
-            
+
             const Spacer(flex: 2),
-            
+
             // Cards Section
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -88,21 +104,21 @@ class RoleSelectionScreen extends StatelessWidget {
                   // Customer Card
                   _buildPremiumRoleCard(
                     context,
-                    title: 'Customer',
-                    description: 'Book services and manage your needs easily',
+                    title: strings.customer,
+                    description: strings.customerRoleDesc,
                     icon: Icons.person_rounded,
                     primaryColor: primaryPurple,
                     lightColor: const Color(0xFFEEECFC),
                     role: 'customer',
                   ),
-                  
+
                   const SizedBox(height: 20),
-                  
+
                   // Worker Card
                   _buildPremiumRoleCard(
                     context,
-                    title: 'Worker',
-                    description: 'Find jobs, grow your skills, and earn better',
+                    title: strings.worker,
+                    description: strings.workerRoleDesc,
                     icon: Icons.home_repair_service_rounded,
                     primaryColor: primaryGreen,
                     lightColor: const Color(0xFFE8F6ED),
@@ -111,14 +127,15 @@ class RoleSelectionScreen extends StatelessWidget {
                 ],
               ),
             ),
-            
+
             const Spacer(flex: 2),
-            
+
             // Bottom Badges Section
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
@@ -135,18 +152,26 @@ class RoleSelectionScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Expanded(child: _buildFooterBadge(Icons.verified_rounded, 'Trusted\nPlatform', primaryPurple)),
-                    Container(width: 1, height: 28, color: const Color(0xFFE2E8F0)),
-                    Expanded(child: _buildFooterBadge(Icons.lock_rounded, 'Secure &\nSafe', primaryPurple)),
-                    Container(width: 1, height: 28, color: const Color(0xFFE2E8F0)),
-                    Expanded(child: _buildFooterBadge(Icons.groups_rounded, 'Community\nDriven', primaryPurple)),
+                    Expanded(
+                        child: _buildFooterBadge(Icons.verified_rounded,
+                            strings.trustedPlatform, primaryPurple)),
+                    Container(
+                        width: 1, height: 28, color: const Color(0xFFE2E8F0)),
+                    Expanded(
+                        child: _buildFooterBadge(Icons.lock_rounded,
+                            strings.secureSafe, primaryPurple)),
+                    Container(
+                        width: 1, height: 28, color: const Color(0xFFE2E8F0)),
+                    Expanded(
+                        child: _buildFooterBadge(Icons.groups_rounded,
+                            'Community\nDriven', primaryPurple)),
                   ],
                 ),
               ),
             ),
-            
+
             const Spacer(flex: 2),
-            
+
             // Bottom Wave
             SizedBox(
               height: 40,
@@ -158,6 +183,8 @@ class RoleSelectionScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+      },
     );
   }
 
@@ -176,14 +203,14 @@ class RoleSelectionScreen extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => const WorkerMembershipVerificationScreen(),
+              builder: (context) => const WorkerLoginScreen(),
             ),
           );
         } else {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => SignupScreen(selectedRole: role),
+              builder: (context) => const LoginScreen(),
             ),
           );
         }
@@ -192,7 +219,8 @@ class RoleSelectionScreen extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: lightColor.withValues(alpha: 0.5), width: 2),
+          border:
+              Border.all(color: lightColor.withValues(alpha: 0.5), width: 2),
           boxShadow: [
             BoxShadow(
               color: primaryColor.withValues(alpha: 0.08),
@@ -215,7 +243,7 @@ class RoleSelectionScreen extends StatelessWidget {
                 child: Icon(icon, color: primaryColor, size: 32),
               ),
               const SizedBox(width: 20),
-              
+
               // Text Content
               Expanded(
                 child: Column(
@@ -244,9 +272,9 @@ class RoleSelectionScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              
+
               const SizedBox(width: 12),
-              
+
               // Arrow Indicator
               Container(
                 padding: const EdgeInsets.all(10),
@@ -261,7 +289,8 @@ class RoleSelectionScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 20),
+                child: const Icon(Icons.arrow_forward_rounded,
+                    color: Colors.white, size: 20),
               ),
             ],
           ),
@@ -302,16 +331,12 @@ class BottomWavesPainter extends CustomPainter {
 
     final path = Path();
     path.moveTo(0, size.height * 0.5);
-    
+
     path.quadraticBezierTo(
-      size.width * 0.25, 0, 
-      size.width * 0.5, size.height * 0.3
-    );
+        size.width * 0.25, 0, size.width * 0.5, size.height * 0.3);
     path.quadraticBezierTo(
-      size.width * 0.75, size.height * 0.6, 
-      size.width, size.height * 0.1
-    );
-    
+        size.width * 0.75, size.height * 0.6, size.width, size.height * 0.1);
+
     path.lineTo(size.width, size.height);
     path.lineTo(0, size.height);
     path.close();

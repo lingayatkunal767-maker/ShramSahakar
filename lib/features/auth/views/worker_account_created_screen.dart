@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'login_screen.dart';
+import '../../../l10n/language_provider.dart';
 
 class WorkerAccountCreatedScreen extends StatelessWidget {
   const WorkerAccountCreatedScreen({super.key});
@@ -13,7 +14,11 @@ class WorkerAccountCreatedScreen extends StatelessWidget {
     const Color greenColor = Color(0xFF047857);
     const Color cyanColor = Color(0xFF6EE7B7);
 
-    return Scaffold(
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final strings = languageProvider.authStrings;
+        return Scaffold(
       backgroundColor: bgColor,
       body: SafeArea(
         child: SingleChildScrollView(
@@ -430,6 +435,8 @@ class WorkerAccountCreatedScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+      },
     );
   }
 

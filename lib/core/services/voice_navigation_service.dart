@@ -123,6 +123,7 @@ class VoiceNavigationService extends ChangeNotifier {
     'worker_profile_tab': 'Profile Tab. Manage your account and settings.',
     'worker_service_request_screen': 'Service Request screen. Here you can see the customer location, the problem description, and estimated payout. You can choose to Accept or Decline the request.',
     'worker_enroute_screen': 'Job Details screen. You are on the way to the customer. This screen shows the live map, distance, and customer contact options. Tap Mark as Arrived once you reach the location.',
+    'worker_job_details_screen': 'Job Details screen. Here you can see the customer location, the problem description, estimated payout, and mark the job as completed once finished.',
   };
 
   static const Map<String, String> _hiStrings = {
@@ -156,6 +157,7 @@ class VoiceNavigationService extends ChangeNotifier {
     'worker_profile_tab': 'प्रोफ़ाइल टैब। अपना खाता और सेटिंग्स प्रबंधित करें।',
     'worker_service_request_screen': 'सेवा अनुरोध स्क्रीन। यहाँ आप ग्राहक का स्थान, समस्या का विवरण और अनुमानित भुगतान देख सकते हैं। आप अनुरोध को स्वीकार या अस्वीकार कर सकते हैं।',
     'worker_enroute_screen': 'जॉब विवरण स्क्रीन। आप ग्राहक के रास्ते में हैं। यह स्क्रीन लाइव मैप, दूरी और ग्राहक संपर्क विकल्प दिखाती है। स्थान पर पहुंचने के बाद मार्क ऐज़ अराइव्ड पर टैप करें।',
+    'worker_job_details_screen': 'जॉब विवरण स्क्रीन। यहाँ आप ग्राहक का स्थान, समस्या का विवरण, अनुमानित भुगतान देख सकते हैं और काम पूरा होने के बाद उसे पूरा हुआ मार्क कर सकते हैं।',
   };
 
   static const Map<String, String> _mrStrings = {
@@ -189,5 +191,6 @@ class VoiceNavigationService extends ChangeNotifier {
     'worker_profile_tab': 'प्रोफाइल टॅब. तुमचे खाते आणि सेटिंग्ज व्यवस्थापित करा.',
     'worker_service_request_screen': 'सेवा विनंती स्क्रीन. येथे आपण ग्राहकाचे स्थान, समस्येचे वर्णन आणि अंदाजित पेआउट पाहू शकता. आपण विनंती स्वीकारू किंवा नाकारू शकता.',
     'worker_enroute_screen': 'जॉब तपशील स्क्रीन. आपण ग्राहकाच्या वाटेवर आहात. ही स्क्रीन थेट नकाशा, अंतर आणि ग्राहक संपर्क पर्याय दर्शवते. आपण स्थानावर पोहोचल्यावर मार्क अ‍ॅज अरायव्हड वर टॅप करा.',
+    'worker_job_details_screen': 'जॉब तपशील स्क्रीन. येथे आपण ग्राहकाचे स्थान, समस्येचे वर्णन, अंदाजित पेआउट पाहू शकता आणि काम पूर्ण झाल्यावर ते पूर्ण झाले म्हणून चिन्हांकित करू शकता.',
   };
 }

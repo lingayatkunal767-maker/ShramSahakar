@@ -74,8 +74,6 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 const SizedBox(height: 20),
                 _buildCurrentJobSection(s),
                 const SizedBox(height: 20),
-                _buildUpcomingBookingBanner(s),
-                const SizedBox(height: 20),
                 _buildNewServiceRequestSection(s),
                 const SizedBox(height: 28),
               ],
@@ -863,71 +861,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
     );
   }
 
-  // ── UPCOMING BOOKING BANNER ───────────────────────────────────────────────
-  Widget _buildUpcomingBookingBanner(s) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF6B21A8), Color(0xFF9333EA)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Icon(Icons.calendar_today_rounded,
-                color: Colors.white, size: 18),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  s.upcomingBooking,
-                  style: GoogleFonts.inter(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white),
-                ),
-                Text(
-                  s.electricalRepairToday,
-                  style: GoogleFonts.inter(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w400,
-                      color: Colors.white.withValues(alpha: 0.7)),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: tealBg,
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Text(s.oneNew,
-                style: GoogleFonts.inter(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF006F66))),
-          ),
-          const SizedBox(width: 6),
-          const Icon(Icons.chevron_right_rounded,
-              color: Colors.white54, size: 18),
-        ],
-      ),
-    );
-  }
+
 
   // ── NEW SERVICE REQUEST ───────────────────────────────────────────────────
   Widget _buildNewServiceRequestSection(s) {

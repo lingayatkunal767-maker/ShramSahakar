@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
 import 'worker_login_otp_screen.dart';
+import 'worker_membership_verification_screen.dart';
 
 class WorkerLoginScreen extends StatefulWidget {
   const WorkerLoginScreen({super.key});
@@ -22,8 +24,8 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
   void _handleLogin() {
     if (_mobileController.text.length != 10) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter a valid 10-digit mobile number'),
+        SnackBar(
+          content: Text(languageProvider.authStrings.enterValid10Digit),
           backgroundColor: Colors.red,
         ),
       );
@@ -58,9 +60,13 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
     const Color bgColor = Color(0xFFFAFAFC);
     const Color greenColor = Color(0xFF047857);
 
-    return Scaffold(
-      backgroundColor: bgColor,
-      body: SafeArea(
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final strings = languageProvider.authStrings;
+        return Scaffold(
+          backgroundColor: bgColor,
+          body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 32.0),
           child: Column(
@@ -99,7 +105,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'SERVICES',
+                    strings.services,
                     style: GoogleFonts.inter(
                       color: purpleColor,
                       fontWeight: FontWeight.w800,
@@ -115,7 +121,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
-                      'WORKER',
+                      strings.worker,
                       style: GoogleFonts.inter(
                         color: purpleColor,
                         fontSize: 10,
@@ -133,7 +139,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
-                      'Cooperative Worker Guild',
+                      strings.cooperativeWorkerGuild,
                       style: GoogleFonts.inter(
                         color: const Color(0xFF6B7280),
                         fontSize: 12,
@@ -149,7 +155,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
 
               // Welcome Text
               Text(
-                'Welcome Back',
+                strings.workerWelcomeBack,
                 textAlign: TextAlign.center,
                 style: GoogleFonts.inter(
                   fontSize: 28,
@@ -159,7 +165,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Login to your Worker Account',
+                strings.loginToWorkerAccount,
                 textAlign: TextAlign.center,
                 style: GoogleFonts.inter(
                   fontSize: 16,
@@ -211,7 +217,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Society-Approved Accounts Only',
+                              strings.societyApprovedOnly,
                               style: GoogleFonts.inter(
                                 color: greenColor,
                                 fontSize: 12,
@@ -230,7 +236,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                       children: [
                         Expanded(
                           child: Text(
-                            'REGISTERED MOBILE NUMBER',
+                            strings.registeredMobileNumber,
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -241,7 +247,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'Verified ID',
+                          strings.verifiedId,
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -295,7 +301,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                               ),
                               decoration: InputDecoration(
                                 counterText: '',
-                                hintText: 'Enter registered mobile\nnumber',
+                                hintText: strings.enterRegisteredMobile,
                                 hintStyle: GoogleFonts.inter(
                                   fontSize: 14,
                                   color: const Color(0xFF9CA3AF),
@@ -320,7 +326,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Use the mobile number registered with your Cooperative Society.',
+                            strings.useRegisteredMobile,
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               color: const Color(0xFF6B7280),
@@ -355,7 +361,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  'Continue',
+                                  strings.continueText,
                                   style: GoogleFonts.inter(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
@@ -377,7 +383,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                         const SizedBox(width: 6),
                         Flexible(
                           child: Text(
-                            'An OTP will be sent to verify your identity.',
+                            strings.otpSentToVerify,
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               color: const Color(0xFF6B7280),
@@ -414,7 +420,7 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                     const SizedBox(width: 16),
                     Expanded(
                       child: Text(
-                        'Your account is protected with OTP verification.',
+                        strings.accountProtected,
                         style: GoogleFonts.inter(
                           fontSize: 13,
                           color: const Color(0xFF4B5563),
@@ -426,11 +432,46 @@ class _WorkerLoginScreenState extends State<WorkerLoginScreen> {
                 ),
               ),
               
+              const SizedBox(height: 24),
+              
+              // Create Account Link
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    strings.dontHaveAccount,
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      color: const Color(0xFF6B7280),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const WorkerMembershipVerificationScreen(),
+                        ),
+                      );
+                    },
+                    child: Text(
+                      strings.createOne,
+                      style: GoogleFonts.inter(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: purpleColor,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: 20),
             ],
           ),
         ),
       ),
+    );
+      }
     );
   }
 }

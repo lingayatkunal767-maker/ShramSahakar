@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:provider/provider.dart';
 
 import 'app/app.dart';
+import 'package:sih_app/core/services/voice_navigation_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,6 +15,9 @@ void main() async {
     publishableKey: 'placeholder-anon-key',
   );
 
+  // Initialize TTS early for faster playback
+  await VoiceNavigationService.instance.init();
+  
   runApp(
     MultiProvider(
       providers: [
