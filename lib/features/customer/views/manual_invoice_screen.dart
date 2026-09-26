@@ -1,6 +1,8 @@
 import '../../../l10n/customer_strings.dart';
 import '../../../l10n/language_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:sih_app/core/widgets/voice_guide_wrapper.dart';
+import 'package:sih_app/core/services/voice_navigation_service.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
@@ -273,9 +275,21 @@ class ManualInvoiceScreen extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 10),
-      GestureDetector(
-        onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(c.openingBookingDetails))),
-        child: Text(c.viewBookingDetails, style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF4B2183), fontWeight: FontWeight.w600)),
+      SizedBox(
+        width: double.infinity,
+        child: OutlinedButton.icon(
+          onPressed: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          },
+          icon: const Icon(Icons.home_outlined, size: 18),
+          label: Text('Back to Home', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600)),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: const Color(0xFF4B2183),
+            side: const BorderSide(color: Color(0xFF4B2183)),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          ),
+        ),
       ),
     ]);
   }
@@ -324,7 +338,29 @@ class ManualInvoiceScreen extends StatelessWidget {
           children: [
             _navItem(Icons.home_outlined, c.home, false),
             _navItem(Icons.work_outline, c.services, false),
-            Container(padding: const EdgeInsets.all(14), decoration: const BoxDecoration(color: Color(0xFF4B2183), shape: BoxShape.circle), child: const Icon(Icons.mic, color: Colors.white, size: 24)),
+            ListenableBuilder(
+      listenable: VoiceNavigationService.instance,
+      builder: (context, _) {
+        final isActive = VoiceNavigationService.instance.isVoiceNavigationActive;
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const VoiceGuide(featureKey: 'manual_invoice'),
+            GestureDetector(
+              onTap: () => VoiceNavigationService.instance.toggleVoiceNavigation('manual_invoice'),
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: isActive ? Colors.green : const Color(0xFF4B2183), 
+                  shape: BoxShape.circle
+                ),
+                child: Icon(isActive ? Icons.record_voice_over : Icons.voice_over_off, color: Colors.white, size: 24),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
             _navItem(Icons.location_on_outlined, c.tracking, false),
             _navItem(Icons.person_outline, c.profile, false),
           ],

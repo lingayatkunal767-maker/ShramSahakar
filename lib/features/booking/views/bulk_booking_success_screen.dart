@@ -1,52 +1,63 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
+import 'final_estimation_screen.dart';
 
 class BulkBookingSuccessScreen extends StatelessWidget {
   const BulkBookingSuccessScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF111827)),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(
-          left: 16.0,
-          right: 16.0,
-          top: 8.0,
-          bottom: 32.0,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeader(),
-            const SizedBox(height: 32),
-            _buildSuccessMessage(),
-            const SizedBox(height: 24),
-            _buildWaitingCard(),
-            const SizedBox(height: 24),
-            _buildRequestSummary(),
-            const SizedBox(height: 32),
-            _buildWhatHappensNext(),
-            const SizedBox(height: 24),
-            _buildImportantNote(),
-            const SizedBox(height: 32),
-            _buildActionButtons(context),
-          ],
-        ),
-      ),
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final s = languageProvider.customerStrings;
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: AppBar(
+            backgroundColor: Colors.white,
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back, color: Color(0xFF111827)),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.only(
+              left: 16.0,
+              right: 16.0,
+              top: 8.0,
+              bottom: 32.0,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeader(s),
+                const SizedBox(height: 32),
+                _buildSuccessMessage(s),
+                const SizedBox(height: 24),
+                _buildWaitingCard(s),
+                const SizedBox(height: 24),
+                _buildRequestSummary(s),
+                const SizedBox(height: 32),
+                _buildWhatHappensNext(s),
+                const SizedBox(height: 24),
+                _buildImportantNote(s),
+                const SizedBox(height: 32),
+                _buildActionButtons(context, s),
+                const SizedBox(height: 32),
+                _buildDemoModeSection(context, s),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(CustomerStrings s) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -56,17 +67,17 @@ class BulkBookingSuccessScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Request Submitted',
+                s.requestSubmitted,
                 style: GoogleFonts.inter(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
-                  color: const Color(0xFF1C003D), // Deep Purple
+                  color: const Color(0xFF1C003D),
                   height: 1.2,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'Your bulk service request has been submitted successfully.',
+                s.requestSubmittedSubtitle,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF6B7280),
@@ -83,7 +94,6 @@ class BulkBookingSuccessScreen extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                // Simplified mock graphic
                 Container(
                   width: 60,
                   height: 80,
@@ -110,25 +120,25 @@ class BulkBookingSuccessScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSuccessMessage() {
+  Widget _buildSuccessMessage(CustomerStrings s) {
     return Center(
       child: Column(
         children: [
           Container(
             padding: const EdgeInsets.all(16),
             decoration: const BoxDecoration(
-              color: Color(0xFFD1FAE5), // Light Green
+              color: Color(0xFFD1FAE5),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.check,
-              color: Color(0xFF10B981), // Emerald
+              color: Color(0xFF10B981),
               size: 40,
             ),
           ),
           const SizedBox(height: 16),
           Text(
-            'Thank You!',
+            s.thankYou,
             style: GoogleFonts.inter(
               fontSize: 20,
               fontWeight: FontWeight.w700,
@@ -137,7 +147,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Your request has been sent to',
+            s.yourRequestSentTo,
             style: GoogleFonts.inter(
               fontSize: 14,
               color: const Color(0xFF6B7280),
@@ -145,7 +155,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Seva Shram Cooperative Society',
+            s.sevaShramSociety,
             style: GoogleFonts.inter(
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -158,11 +168,11 @@ class BulkBookingSuccessScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildWaitingCard() {
+  Widget _buildWaitingCard(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F3FF), // Light purple bg
+        color: const Color(0xFFF5F3FF),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFEDE9FE)),
       ),
@@ -183,7 +193,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Waiting for society estimation',
+                  s.waitingForSocietyEstimation,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -192,7 +202,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'The society manager will review your request and provide the final estimation soon.',
+                  s.societyWillReviewAndEstimate,
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     color: const Color(0xFF6B7280),
@@ -207,7 +217,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRequestSummary() {
+  Widget _buildRequestSummary(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -222,7 +232,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Request Summary',
+                s.requestSummary,
                 style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -230,11 +240,11 @@ class BulkBookingSuccessScreen extends StatelessWidget {
                 ),
               ),
               Text(
-                'View Details >',
+                s.viewDetails,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFF7E22CE), // Purple
+                  color: const Color(0xFF7E22CE),
                 ),
               ),
             ],
@@ -242,40 +252,40 @@ class BulkBookingSuccessScreen extends StatelessWidget {
           const SizedBox(height: 24),
           _buildSummaryItem(
             icon: Icons.business,
-            title: 'Cooperative\nSociety',
-            value: 'Seva Shram Cooperative\nSociety',
+            title: s.cooperativensociety,
+            value: s.sevaShramSociety,
           ),
           const SizedBox(height: 20),
           _buildSummaryItem(
             icon: Icons.home_rounded,
-            title: 'Work Purpose',
-            value: 'Household Work',
+            title: s.workPurpose,
+            value: s.purposeHouseholdWork,
           ),
           const SizedBox(height: 20),
           _buildSummaryItem(
             icon: Icons.business_center_outlined,
-            title: 'Services\nRequested',
+            title: s.servicesnrequested,
             value: 'Plumbing, Electrician,\nCarpenter',
-            subtitle: '3 Services',
+            subtitle: s.services3,
           ),
           const SizedBox(height: 20),
           _buildSummaryItem(
             icon: Icons.group_outlined,
-            title: 'Worker\nArrangement',
-            value: 'I will select the number of\nworkers',
-            subtitle: 'Total Workers: 18',
+            title: s.workernarrangement,
+            value: s.iWillSelectWorkers,
+            subtitle: s.totalWorkers18,
           ),
           const SizedBox(height: 20),
           _buildSummaryItem(
             icon: Icons.calendar_today_outlined,
-            title: 'Preferred Date &\nTime',
-            value: '20 May 2025, 10:00 AM –\n01:00 PM',
+            title: s.preferredDateNtime,
+            value: s.preferredDateValue,
           ),
           const SizedBox(height: 20),
           _buildSummaryItem(
             icon: Icons.location_on_outlined,
-            title: 'Work\nLocation',
-            value: '123, Shanti Nagar, Near Sai\nMandir, Pune, Maharashtra\n411002',
+            title: s.worknlocation,
+            value: s.workLocationAddress,
           ),
         ],
       ),
@@ -344,12 +354,12 @@ class BulkBookingSuccessScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildWhatHappensNext() {
+  Widget _buildWhatHappensNext(CustomerStrings s) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'What happens next?',
+          s.whatHappensNext,
           style: GoogleFonts.inter(
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -360,13 +370,13 @@ class BulkBookingSuccessScreen extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: _buildStepperStep(Icons.person_outline, '1. Review', 'Society manager will review your request.')),
+            Expanded(child: _buildStepperStep(Icons.person_outline, s.step1ReviewTitle, s.step1ReviewDesc)),
             _buildStepperDivider(),
-            Expanded(child: _buildStepperStep(Icons.description_outlined, '2. Estimation', 'They will prepare and send the final estimation.')),
+            Expanded(child: _buildStepperStep(Icons.description_outlined, s.step2EstimationTitle, s.step2EstimationDesc)),
             _buildStepperDivider(),
-            Expanded(child: _buildStepperStep(Icons.notifications_none, '3. Notification', 'You will get a notification once the estimation is ready.')),
+            Expanded(child: _buildStepperStep(Icons.account_balance_wallet_outlined, s.step3PaymentTitle, s.step3PaymentDesc)),
             _buildStepperDivider(),
-            Expanded(child: _buildStepperStep(Icons.check_circle_outline, '4. Your Decision', 'Review the estimation and confirm to proceed.')),
+            Expanded(child: _buildStepperStep(Icons.check_circle_outline, s.step4WorkTitle, s.step4WorkDesc)),
           ],
         ),
       ],
@@ -413,15 +423,15 @@ class BulkBookingSuccessScreen extends StatelessWidget {
       margin: const EdgeInsets.only(top: 24),
       width: 12,
       height: 1,
-      color: const Color(0xFFD1D5DB), // Simple solid line instead of dashed for simplicity
+      color: const Color(0xFFD1D5DB),
     );
   }
 
-  Widget _buildImportantNote() {
+  Widget _buildImportantNote(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F3FF), // Light purple bg
+        color: const Color(0xFFF5F3FF),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -430,7 +440,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: const BoxDecoration(
-              color: Color(0xFF1C003D), // Deep purple
+              color: Color(0xFF1C003D),
               shape: BoxShape.circle,
             ),
             child: const Text(
@@ -449,7 +459,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Important Note',
+                  s.importantNote,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -458,7 +468,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'No estimation is available at this stage. You will receive the final estimation from the society after reviewing your request.',
+                  s.noEstimationAvailable,
                   style: GoogleFonts.inter(
                     fontSize: 12,
                     color: const Color(0xFF6B7280),
@@ -469,7 +479,6 @@ class BulkBookingSuccessScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          // Small document icon with ruppe symbol mock
           Stack(
             alignment: Alignment.bottomRight,
             children: [
@@ -517,13 +526,12 @@ class BulkBookingSuccessScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildActionButtons(BuildContext context) {
+  Widget _buildActionButtons(BuildContext context, CustomerStrings s) {
     return Row(
       children: [
         Expanded(
           child: OutlinedButton(
             onPressed: () {
-              // Usually pop all the way back to home
               Navigator.of(context).popUntil((route) => route.isFirst);
             },
             style: OutlinedButton.styleFrom(
@@ -541,7 +549,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
                   const Icon(Icons.home_outlined, color: Color(0xFF1C003D), size: 18),
                   const SizedBox(width: 8),
                   Text(
-                    'Back to Home',
+                    s.backToHome,
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -556,9 +564,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
         const SizedBox(width: 16),
         Expanded(
           child: ElevatedButton(
-            onPressed: () {
-              // Navigate to my requests screen
-            },
+            onPressed: () {},
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF1C003D),
               padding: const EdgeInsets.symmetric(vertical: 16),
@@ -573,7 +579,7 @@ class BulkBookingSuccessScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'View My Requests',
+                    s.viewMyRequests,
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -588,6 +594,67 @@ class BulkBookingSuccessScreen extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildDemoModeSection(BuildContext context, CustomerStrings s) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.amber.shade50,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.amber.shade200, width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.build_circle, color: Colors.amber.shade800, size: 20),
+              const SizedBox(width: 8),
+              Text(
+                s.demoMode,
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.amber.shade900,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            s.simulateAdminEstimation,
+            style: GoogleFonts.inter(
+              fontSize: 13,
+              color: Colors.amber.shade900,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const FinalEstimationScreen()),
+                );
+              },
+              icon: const Icon(Icons.flash_on, size: 18),
+              label: Text(s.simulateAdminSendsEstimation, style: GoogleFonts.inter(fontWeight: FontWeight.w600)),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.amber.shade600,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                elevation: 0,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

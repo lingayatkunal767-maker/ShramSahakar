@@ -338,6 +338,11 @@ class _ManualFinalPaymentScreenState extends State<ManualFinalPaymentScreen> {
   }
 
   void _processPayment(BuildContext context) {
-    Navigator.push(context, MaterialPageRoute(builder: (_) => PaymentSuccessScreen(workerName: widget.workerName, service: widget.service ?? c.kitchenSinkRepair, paymentMethod: _selectedPayment)));
+    Navigator.push(context, MaterialPageRoute(builder: (_) => PaymentSuccessScreen(
+      workerName: widget.workerName,
+      service: widget.service ?? c.kitchenSinkRepair,
+      paymentMethod: _selectedPayment,
+      isFinalPayment: true,
+    )));
   }
 }

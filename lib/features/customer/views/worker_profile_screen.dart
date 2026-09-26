@@ -159,24 +159,6 @@ class WorkerProfileScreen extends StatelessWidget {
                   Text(languageProvider.customerStrings.plumber,
                     style: GoogleFonts.inter(fontSize: 14, color: const Color(0xFF4B5563)),
                   ),
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFDCFCE7),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.auto_awesome, color: Color(0xFF166534), size: 12),
-                        const SizedBox(width: 4),
-                        Text(languageProvider.customerStrings.aiRecommended,
-                          style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF166534)),
-                        ),
-                      ],
-                    ),
-                  ),
                 ],
               ),
               const SizedBox(height: 8),

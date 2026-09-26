@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'worker_otp_verification_screen.dart';
+import '../../../l10n/language_provider.dart';
 
 class WorkerPersonalDetailsScreen extends StatefulWidget {
   const WorkerPersonalDetailsScreen({super.key});
@@ -26,7 +27,11 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
     const Color bgColor = Color(0xFFFAFAFC);
     const Color greenColor = Color(0xFF047857);
     
-    return Scaffold(
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final strings = languageProvider.authStrings;
+        return Scaffold(
       backgroundColor: bgColor,
       appBar: AppBar(
         backgroundColor: bgColor,
@@ -110,7 +115,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'VERIFICATION FLOW',
+                    strings.verificationFlow,
                     style: GoogleFonts.inter(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
@@ -119,7 +124,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
                     ),
                   ),
                   Text(
-                    'Step 2 of 3',
+                    strings.step2Of3,
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -166,7 +171,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
               const SizedBox(height: 32),
               
               Text(
-                'Your Personal Details',
+                strings.yourPersonalDetails,
                 style: GoogleFonts.ptSerif(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
@@ -175,7 +180,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
               ),
               const SizedBox(height: 8),
               Text(
-                'Confirm your details to create your Worker account.',
+                strings.confirmDetailsToCreate,
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   color: const Color(0xFF4B5563),
@@ -213,7 +218,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
                                 const Icon(Icons.verified, color: greenColor, size: 14),
                                 const SizedBox(width: 4),
                                 Text(
-                                  'Membership Verified',
+                                  strings.membershipVerified,
                                   style: GoogleFonts.inter(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
@@ -225,7 +230,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            'Satara Labour Cooperative Society',
+                            strings.sataraLabourSociety,
                             style: GoogleFonts.ptSerif(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
@@ -234,7 +239,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Affiliated Unit #412',
+                            strings.affiliatedUnit412,
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               color: const Color(0xFF6B7280),
@@ -255,7 +260,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
                               const SizedBox(width: 4),
                               Flexible(
                                 child: Text(
-                                  'Official Registry',
+                                  strings.officialRegistry,
                                   style: GoogleFonts.inter(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
@@ -300,7 +305,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
               const SizedBox(height: 24),
               
               // Full Name Field
-              _buildFieldHeader('Full Name', rightIcon: Icons.lock_outline, rightText: 'Verified by Society', isVerified: true),
+              _buildFieldHeader(strings.fullName, rightIcon: Icons.lock_outline, rightText: 'Verified by Society', isVerified: true),
               _buildVerifiedField(Icons.person_outline, 'Ramesh Patil'),
               
               const SizedBox(height: 20),
@@ -325,7 +330,7 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
               
               // Email Field
               _buildFieldHeader('Email Address', rightText: 'Optional', isVerified: false),
-              _buildEditableField(icon: Icons.mail_outline, hintText: 'Enter your email address', controller: _emailController),
+              _buildEditableField(icon: Icons.mail_outline, hintText: strings.enterEmailAddress, controller: _emailController),
               
               const SizedBox(height: 32),
               
@@ -435,6 +440,8 @@ class _WorkerPersonalDetailsScreenState extends State<WorkerPersonalDetailsScree
           ),
         ),
       ),
+    );
+      },
     );
   }
 

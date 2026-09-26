@@ -2,6 +2,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../../l10n/language_provider.dart';
+import '../../../l10n/customer_strings.dart';
 
 // Since this is the final step according to the button "Submit Request",
 // we will route to the success screen.
@@ -32,9 +34,10 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
   }
 
   Future<void> _pickImage(ImageSource source) async {
+    final s = languageProvider.customerStrings;
     if (_photos.length >= 5) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('You can only upload up to 5 photos')),
+        SnackBar(content: Text(s.upToFivePhotos)),
       );
       return;
     }
@@ -55,28 +58,34 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       builder: (context) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.camera_alt, color: Color(0xFF1C003D)),
-                title: Text('Take a Photo', style: GoogleFonts.inter()),
-                onTap: () {
-                  Navigator.pop(context);
-                  _pickImage(ImageSource.camera);
-                },
+        return ListenableBuilder(
+          listenable: languageProvider,
+          builder: (context, _) {
+            final s = languageProvider.customerStrings;
+            return SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.camera_alt, color: Color(0xFF1C003D)),
+                    title: Text(s.takeAPhoto, style: GoogleFonts.inter()),
+                    onTap: () {
+                      Navigator.pop(context);
+                      _pickImage(ImageSource.camera);
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.photo_library, color: Color(0xFF1C003D)),
+                    title: Text(s.chooseFromGallery, style: GoogleFonts.inter()),
+                    onTap: () {
+                      Navigator.pop(context);
+                      _pickImage(ImageSource.gallery);
+                    },
+                  ),
+                ],
               ),
-              ListTile(
-                leading: const Icon(Icons.photo_library, color: Color(0xFF1C003D)),
-                title: Text('Choose from Gallery', style: GoogleFonts.inter()),
-                onTap: () {
-                  Navigator.pop(context);
-                  _pickImage(ImageSource.gallery);
-                },
-              ),
-            ],
-          ),
+            );
+          },
         );
       },
     );
@@ -90,60 +99,64 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: _buildAppBar(),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(
-          left: 16.0,
-          right: 16.0,
-          top: 16.0,
-          bottom: 24.0,
-        ),
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final s = languageProvider.customerStrings;
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: _buildAppBar(),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.only(
+              left: 16.0,
+              right: 16.0,
+              top: 16.0,
+              bottom: 24.0,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildHeader(),
+                _buildHeader(s),
                 const SizedBox(height: 24),
                 
-                _buildSectionTitle('1. Describe the Problem / Work Requirement', 'Provide details about the work you need to be done.'),
+                _buildSectionTitle(s.describeProblemTitle, null, s.describeProblemSubtitle),
                 const SizedBox(height: 12),
                 _buildTextField(
                   controller: _descController,
-                  hint: 'E.g. I need plumbing work for a new water pipeline in my house. The pipeline has to be installed from the overhead tank to the kitchen and bathroom.',
+                  hint: s.describeProblemHint,
                   maxLength: 500,
                   maxLines: 5,
                 ),
                 const SizedBox(height: 24),
 
-                _buildSectionTitle('2. Upload Photos', ' (Optional)', 'Add photos to help the society understand the work better.'),
+                _buildSectionTitle(s.uploadPhotosTitle, s.uploadPhotosOptional, s.uploadPhotosSubtitle),
                 const SizedBox(height: 12),
-                _buildPhotoUploader(),
+                _buildPhotoUploader(s),
                 const SizedBox(height: 8),
-                _buildInfoRow(Icons.image_outlined, 'You can upload up to 5 photos (JPG, PNG - Max 5MB each)'),
+                _buildInfoRow(Icons.image_outlined, s.uploadPhotosInfo),
                 const SizedBox(height: 24),
 
-                _buildSectionTitle('3. Location of Work', 'Where is the work to be done?'),
+                _buildSectionTitle(s.locationOfWorkTitle, null, s.locationOfWorkSubtitle),
                 const SizedBox(height: 12),
-                _buildLocationCard(),
+                _buildLocationCard(s),
                 const SizedBox(height: 24),
 
-                _buildSectionTitle('4. Preferred Date', 'Select the date you want the work to start.'),
+                _buildSectionTitle(s.preferredDateTitle, null, s.preferredDateSubtitle),
                 const SizedBox(height: 12),
-                _buildDropdownField(Icons.calendar_today_outlined, 'Select Date', _selectedDate),
+                _buildDropdownField(Icons.calendar_today_outlined, s.selectDate, _selectedDate),
                 const SizedBox(height: 24),
 
-                _buildSectionTitle('5. Additional Instructions', ' (Optional)', 'Any other information you want to share?'),
+                _buildSectionTitle(s.additionalInstructionsTitle, s.additionalInstructionsOptional, s.additionalInstructionsSubtitle),
                 const SizedBox(height: 12),
                 _buildTextField(
                   controller: _instructionsController,
-                  hint: 'E.g. Work should be completed within 3 days, need good quality materials, etc.',
+                  hint: s.additionalInstructionsHint,
                   maxLength: 300,
                   maxLines: 3,
                 ),
                 const SizedBox(height: 24),
 
-                _buildEstimationInfoCard(),
+                _buildEstimationInfoCard(s),
                 const SizedBox(height: 32),
                 SizedBox(
                   width: double.infinity,
@@ -157,7 +170,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1C003D), // Deep Purple
+                      backgroundColor: const Color(0xFF1C003D),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -168,7 +181,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'Submit Request',
+                          s.submitRequest,
                           style: GoogleFonts.inter(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -188,6 +201,8 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
               ],
             ),
           ),
+        );
+      },
     );
   }
 
@@ -203,7 +218,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(CustomerStrings s) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -212,7 +227,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Describe Your\nWork',
+                s.describeYourWork,
                 style: GoogleFonts.inter(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -222,7 +237,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Tell us more about the work you\nneed so the society can\nunderstand better.',
+                s.describeWorkSubtitle,
                 style: GoogleFonts.inter(
                   fontSize: 13,
                   color: const Color(0xFF6B7280),
@@ -241,7 +256,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
           ),
           child: const Center(
             child: Icon(
-              Icons.assignment, // Or a custom clipboard icon
+              Icons.assignment,
               size: 36,
               color: Color(0xFF1C003D),
             ),
@@ -299,7 +314,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFD8B4FE)), // Light purple border
+        border: Border.all(color: const Color(0xFFD8B4FE)),
       ),
       child: TextField(
         controller: controller,
@@ -324,12 +339,11 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
     );
   }
 
-  Widget _buildPhotoUploader() {
+  Widget _buildPhotoUploader(CustomerStrings s) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
-          // Add Photo Button
           GestureDetector(
             onTap: _showImageSourceDialog,
             child: Container(
@@ -350,7 +364,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
                   const Icon(Icons.camera_alt_outlined, color: Color(0xFF1C003D), size: 24),
                   const SizedBox(height: 4),
                   Text(
-                    'Add Photo',
+                    s.addPhoto,
                     style: GoogleFonts.inter(
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
@@ -362,7 +376,6 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
             ),
           ),
           const SizedBox(width: 12),
-          // Photos
           ..._photos.asMap().entries.map((entry) {
             int idx = entry.key;
             File file = entry.value;
@@ -432,7 +445,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
     );
   }
 
-  Widget _buildLocationCard() {
+  Widget _buildLocationCard(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -460,7 +473,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Work Location',
+                  s.workLocation,
                   style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -469,7 +482,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '123, Shanti Nagar, Near Sai Mandir, Pune, Maharashtra 411002',
+                  s.workLocationAddress,
                   style: GoogleFonts.inter(
                     fontSize: 12,
                     color: const Color(0xFF6B7280),
@@ -481,7 +494,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
           ),
           const SizedBox(width: 8),
           Text(
-            'Change',
+            s.changeLocation,
             style: GoogleFonts.inter(
               fontSize: 13,
               fontWeight: FontWeight.w700,
@@ -536,7 +549,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
     );
   }
 
-  Widget _buildEstimationInfoCard() {
+  Widget _buildEstimationInfoCard(CustomerStrings s) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -557,7 +570,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'No estimation is provided at this stage.',
+                  s.noEstimationAtThisStage,
                   style: GoogleFonts.inter(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -566,7 +579,7 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Your request will be reviewed by the society and they will share the final estimation.',
+                  s.requestReviewedBySociety,
                   style: GoogleFonts.inter(
                     fontSize: 12,
                     color: const Color(0xFF4B5563),
@@ -586,5 +599,4 @@ class _DescribeWorkScreenState extends State<DescribeWorkScreen> {
       ),
     );
   }
-
 }

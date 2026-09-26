@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:sih_app/core/widgets/voice_guide_wrapper.dart';
 import 'emergency_finding_workers_screen.dart';
 
 class EmergencyServiceScreen extends StatefulWidget {
@@ -146,6 +147,7 @@ class _EmergencyServiceScreenState extends State<EmergencyServiceScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            const VoiceGuide(featureKey: 'emergency_service'),
             _buildNeedHelpBanner(),
             const SizedBox(height: 12),
             _buildNoVisitingFeeBanner(),

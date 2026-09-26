@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/worker_strings.dart';
@@ -547,12 +549,10 @@ class _WorkerEmergencyRequestScreenState
         children: [
           // Location Header
           Padding(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               children: [
-                const Icon(Icons.location_on_rounded,
-                    color: Color(0xFFBA1A1A), size: 20),
+                const Icon(Icons.location_on_rounded, color: Color(0xFFBA1A1A), size: 20),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -560,161 +560,44 @@ class _WorkerEmergencyRequestScreenState
                     children: [
                       Text(
                         s.customerLocation,
-                        style: GoogleFonts.inter(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF0F172A)),
+                        style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: const Color(0xFF0F172A)),
                       ),
                       Text(
                         s.greenwoodHeightsOnly,
-                        style: GoogleFonts.inter(
-                            fontSize: 11, color: const Color(0xFF64748B)),
+                        style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF64748B)),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
                 ),
-                const Icon(Icons.chevron_right,
-                    color: Color(0xFF94A3B8), size: 20),
+                const Icon(Icons.chevron_right, color: Color(0xFF94A3B8), size: 20),
               ],
             ),
           ),
-          // Static map placeholder (teal/green map look)
-          Container(
+          // MapTiler Live Map
+          SizedBox(
             height: 180,
             width: double.infinity,
-            decoration: const BoxDecoration(
-              color: Color(0xFFD6E8D4),
-            ),
-            child: Stack(
+            child: FlutterMap(
+              options: const MapOptions(
+                initialCenter: LatLng(19.087, 74.739),
+                initialZoom: 15.0,
+                interactionOptions: InteractionOptions(flags: InteractiveFlag.none),
+              ),
               children: [
-                // Road
-                Positioned(
-                  top: 60,
-                  left: 0,
-                  right: 0,
-                  child: Container(
-                    height: 30,
-                    color: const Color(0xFFE8B960),
-                  ),
+                TileLayer(
+                  urlTemplate: 'https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=Mls35dXohsemHfInXx1P',
+                  userAgentPackageName: 'com.example.sih_app',
                 ),
-                Positioned(
-                  top: 0,
-                  bottom: 0,
-                  left: 110,
-                  child: Container(
-                    width: 22,
-                    color: const Color(0xFFC8D9C6),
-                  ),
-                ),
-                // Building blocks
-                Positioned(
-                  top: 10,
-                  left: 20,
-                  child: Container(
-                      width: 70,
+                const MarkerLayer(
+                  markers: [
+                    Marker(
+                      point: LatLng(19.087, 74.739),
+                      width: 40,
                       height: 40,
-                      decoration: BoxDecoration(
-                          color: const Color(0xFFB5CEBB),
-                          borderRadius: BorderRadius.circular(4))),
-                ),
-                Positioned(
-                  top: 100,
-                  right: 30,
-                  child: Container(
-                      width: 80,
-                      height: 50,
-                      decoration: BoxDecoration(
-                          color: const Color(0xFFB5CEBB),
-                          borderRadius: BorderRadius.circular(4))),
-                ),
-                // "City Hospital" label
-                Positioned(
-                  top: 10,
-                  right: 10,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(8),
+                      child: Icon(Icons.location_on, color: Color(0xFFBA1A1A), size: 40),
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.local_hospital,
-                            color: Color(0xFFBA1A1A), size: 12),
-                        const SizedBox(width: 4),
-                        Text(
-                          'City Hospital',
-                          style: GoogleFonts.inter(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFF0F172A)),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                // Pin
-                const Positioned(
-                  top: 60,
-                  left: 130,
-                  child: Icon(Icons.location_on,
-                      color: Color(0xFFBA1A1A), size: 40),
-                ),
-                // "Greenwood Heights" label
-                Positioned(
-                  top: 100,
-                  left: 140,
-                  child: Text(
-                    'Greenwood\nHeights',
-                    style: GoogleFonts.inter(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFF1E3A2F)),
-                  ),
-                ),
-                // Sector 12 label
-                Positioned(
-                  bottom: 10,
-                  left: 20,
-                  child: Text(
-                    'Sector 12',
-                    style: GoogleFonts.inter(
-                        fontSize: 10, color: const Color(0xFF475569)),
-                  ),
-                ),
-                // Locate me button
-                Positioned(
-                  bottom: 10,
-                  right: 10,
-                  child: Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.1),
-                          blurRadius: 6,
-                        )
-                      ],
-                    ),
-                    child: const Icon(Icons.my_location,
-                        color: Color(0xFF4338CA), size: 18),
-                  ),
-                ),
-                // Google branding
-                Positioned(
-                  bottom: 6,
-                  left: 6,
-                  child: Text(
-                    'Google',
-                    style: GoogleFonts.inter(
-                        fontSize: 10, color: const Color(0xFF64748B)),
-                  ),
+                  ],
                 ),
               ],
             ),

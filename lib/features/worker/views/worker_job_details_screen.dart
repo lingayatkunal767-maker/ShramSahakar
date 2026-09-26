@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/worker_strings.dart';
 import 'worker_job_success_screen.dart';
+import '../../../core/widgets/voice_guide_wrapper.dart';
 
 class WorkerJobDetailsScreen extends StatelessWidget {
   const WorkerJobDetailsScreen({super.key});
@@ -52,6 +53,7 @@ class WorkerJobDetailsScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const VoiceGuide(featureKey: 'worker_job_details_screen'),
               // Main Card containing Status, Service, Location, Customer
               Container(
                 padding: const EdgeInsets.all(16),

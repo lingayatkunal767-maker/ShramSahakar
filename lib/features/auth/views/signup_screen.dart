@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../../l10n/language_provider.dart';
 import 'login_screen.dart';
 import 'otp_verification_screen.dart';
 
@@ -81,8 +82,12 @@ class _SignupScreenState extends State<SignupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final strings = languageProvider.authStrings;
+        return Scaffold(
+          backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -96,7 +101,7 @@ class _SignupScreenState extends State<SignupScreen> {
             child: Row(
               children: [
                 Text(
-                  'Already have an account? ',
+                  strings.alreadyHaveAccountTitle,
                   style: GoogleFonts.inter(
                     color: const Color(0xFF6B7280),
                     fontSize: 13,
@@ -112,7 +117,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     );
                   },
                   child: Text(
-                    'Login',
+                    strings.login,
                     style: GoogleFonts.inter(
                       color: const Color(0xFF4B2183),
                       fontSize: 13,
@@ -132,7 +137,7 @@ class _SignupScreenState extends State<SignupScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Create Your Account',
+                strings.createAccount,
                 style: GoogleFonts.inter(
                   fontSize: 28,
                   fontWeight: FontWeight.w800,
@@ -142,7 +147,7 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Join CoopServe and get trusted services',
+                strings.signUpToGetStarted,
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   color: const Color(0xFF6B7280),
@@ -152,26 +157,26 @@ class _SignupScreenState extends State<SignupScreen> {
               const SizedBox(height: 24),
 
               // Full Name
-              _buildInputLabel('Full Name'),
+              _buildInputLabel(languageProvider.authStrings.fullName),
               _buildTextField(
                 controller: _nameController,
-                hintText: 'Enter your full name',
+                hintText: languageProvider.authStrings.enterFullName,
                 prefixIcon: Icons.person_outline_rounded,
               ),
 
               const SizedBox(height: 16),
 
               // Mobile Number
-              _buildInputLabel('Mobile Number'),
+              _buildInputLabel(languageProvider.authStrings.mobileNumber),
               _buildMobileField(),
 
               const SizedBox(height: 16),
 
               // Email Address
-              _buildInputLabel('Email Address (Optional)'),
+              _buildInputLabel(languageProvider.authStrings.emailAddressOptional),
               _buildTextField(
                 controller: _emailController,
-                hintText: 'Enter your email address',
+                hintText: languageProvider.authStrings.enterEmail,
                 prefixIcon: Icons.mail_outline_rounded,
                 keyboardType: TextInputType.emailAddress,
               ),
@@ -179,13 +184,13 @@ class _SignupScreenState extends State<SignupScreen> {
               const SizedBox(height: 16),
 
               // Location
-              _buildInputLabel('Location'),
+              _buildInputLabel(languageProvider.authStrings.location),
               _buildLocationField(),
 
               const SizedBox(height: 16),
 
               // Create Password
-              _buildInputLabel('Create Password'),
+              _buildInputLabel(languageProvider.authStrings.createPassword),
               _buildPasswordField(),
 
               const SizedBox(height: 10),
@@ -195,9 +200,9 @@ class _SignupScreenState extends State<SignupScreen> {
                 spacing: 8.0,
                 runSpacing: 8.0,
                 children: [
-                  _buildCriteriaBadge('Min 6 characters', _hasMinLength),
-                  _buildCriteriaBadge('1 Number', _hasNumber),
-                  _buildCriteriaBadge('1 Special Character', _hasSpecialChar),
+                  _buildCriteriaBadge(languageProvider.authStrings.min6Chars, _hasMinLength),
+                  _buildCriteriaBadge(languageProvider.authStrings.oneNumber, _hasNumber),
+                  _buildCriteriaBadge(languageProvider.authStrings.oneSpecialChar, _hasSpecialChar),
                 ],
               ),
 
@@ -231,17 +236,17 @@ class _SignupScreenState extends State<SignupScreen> {
                           color: const Color(0xFF4B5563),
                         ),
                         children: [
-                          const TextSpan(text: 'I agree to the '),
+                          TextSpan(text: languageProvider.authStrings.bySigningUp),
                           TextSpan(
-                            text: 'Terms & Conditions',
+                            text: languageProvider.authStrings.termsAndConditions,
                             style: GoogleFonts.inter(
                               color: const Color(0xFF4B2183),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          const TextSpan(text: ' and '),
+                          TextSpan(text: languageProvider.authStrings.and),
                           TextSpan(
-                            text: 'Privacy Policy',
+                            text: languageProvider.authStrings.privacyPolicy,
                             style: GoogleFonts.inter(
                               color: const Color(0xFF4B2183),
                               fontWeight: FontWeight.w600,
@@ -282,7 +287,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   elevation: 0,
                 ),
                 child: Text(
-                  'Continue',
+                  languageProvider.authStrings.continueText,
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -300,7 +305,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: Text(
-                      'or sign up with',
+                      languageProvider.authStrings.orSignUpWith,
                       style: GoogleFonts.inter(
                         fontSize: 13,
                         color: const Color(0xFF6B7280),
@@ -318,7 +323,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 children: [
                   Expanded(
                     child: _buildSocialButton(
-                      label: 'Google',
+                      label: languageProvider.authStrings.google,
                       svgContent: googleSvg,
                       onPressed: () {},
                     ),
@@ -326,7 +331,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: _buildSocialButton(
-                      label: 'Facebook',
+                      label: languageProvider.authStrings.facebook,
                       svgContent: facebookSvg,
                       onPressed: () {},
                     ),
@@ -356,7 +361,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Your information is safe with us.',
+                            languageProvider.authStrings.safeInfo,
                             style: GoogleFonts.inter(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
@@ -365,7 +370,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'We never share your data with anyone.',
+                            languageProvider.authStrings.neverShareData,
                             style: GoogleFonts.inter(
                               fontSize: 12,
                               color: const Color(0xFF4B5563),
@@ -382,6 +387,8 @@ class _SignupScreenState extends State<SignupScreen> {
           ),
         ),
       ),
+    );
+      },
     );
   }
 
@@ -471,7 +478,7 @@ class _SignupScreenState extends State<SignupScreen> {
               keyboardType: TextInputType.phone,
               style: GoogleFonts.inter(fontSize: 14),
               decoration: InputDecoration(
-                hintText: 'Enter your mobile number',
+                hintText: languageProvider.authStrings.enterMobileNumber,
                 hintStyle: GoogleFonts.inter(color: const Color(0xFF9CA3AF), fontSize: 14),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -488,13 +495,13 @@ class _SignupScreenState extends State<SignupScreen> {
       controller: _locationController,
       style: GoogleFonts.inter(fontSize: 14),
       decoration: InputDecoration(
-        hintText: 'Enter your location manually',
+        hintText: languageProvider.authStrings.enterLocation,
         hintStyle: GoogleFonts.inter(color: const Color(0xFF9CA3AF), fontSize: 14),
         prefixIcon: const Icon(Icons.location_on_outlined, color: Color(0xFF9CA3AF), size: 20),
         suffixIcon: IconButton(
           icon: const Icon(Icons.my_location_rounded, color: Color(0xFF4B2183), size: 20),
           onPressed: _fetchLocation,
-          tooltip: 'Use current location',
+          tooltip: languageProvider.authStrings.useCurrentLocation,
         ),
         filled: true,
         fillColor: Colors.white,
@@ -521,7 +528,7 @@ class _SignupScreenState extends State<SignupScreen> {
       obscureText: _obscurePassword,
       style: GoogleFonts.inter(fontSize: 14),
       decoration: InputDecoration(
-        hintText: 'Enter password',
+        hintText: languageProvider.authStrings.enterPassword,
         hintStyle: GoogleFonts.inter(color: const Color(0xFF9CA3AF), fontSize: 14),
         prefixIcon: const Icon(Icons.lock_outline_rounded, color: Color(0xFF9CA3AF), size: 20),
         suffixIcon: IconButton(

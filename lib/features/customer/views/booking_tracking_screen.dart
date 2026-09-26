@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:sih_app/core/widgets/voice_guide_wrapper.dart';
+import 'package:sih_app/core/services/voice_navigation_service.dart';
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 import 'inspection_in_progress_screen.dart';
 import 'chat_screen.dart';
 
@@ -17,10 +20,20 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
   static const LatLng _workerLocation = LatLng(19.0948, 74.7480);
   static const LatLng _customerLocation = LatLng(19.0800, 74.7300);
 
-  final Set<Marker> _markers = {
-    const Marker(markerId: MarkerId('worker'), position: _workerLocation, infoWindow: InfoWindow(title: 'Worker')),
-    const Marker(markerId: MarkerId('customer'), position: _customerLocation, infoWindow: InfoWindow(title: 'You')),
-  };
+    final List<Marker> _markers = [
+    Marker(
+      point: _workerLocation,
+      width: 40,
+      height: 40,
+      child: const Icon(Icons.location_on, color: Colors.blue, size: 40),
+    ),
+    Marker(
+      point: _customerLocation,
+      width: 40,
+      height: 40,
+      child: const Icon(Icons.location_on, color: Colors.green, size: 40),
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -134,11 +147,18 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
       height: 200,
       child: Stack(
         children: [
-          GoogleMap(
-            initialCameraPosition: const CameraPosition(target: LatLng(19.087, 74.739), zoom: 12),
-            markers: _markers,
-            myLocationButtonEnabled: false,
-            zoomControlsEnabled: false,
+          FlutterMap(
+            options: const MapOptions(
+              initialCenter: LatLng(19.087, 74.739),
+              initialZoom: 14.0,
+            ),
+            children: [
+              TileLayer(
+                urlTemplate: 'https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=Mls35dXohsemHfInXx1P',
+                userAgentPackageName: 'com.example.sih_app',
+              ),
+              MarkerLayer(markers: _markers),
+            ],
           ),
           Positioned(
             bottom: 12,
@@ -390,11 +410,29 @@ class _BookingTrackingScreenState extends State<BookingTrackingScreen> {
           children: [
             _navItem(Icons.home_outlined, 'Home', false),
             _navItem(Icons.calendar_today_outlined, 'Bookings', false),
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: const BoxDecoration(color: Color(0xFF4B2183), shape: BoxShape.circle),
-              child: const Icon(Icons.mic, color: Colors.white, size: 24),
+            ListenableBuilder(
+      listenable: VoiceNavigationService.instance,
+      builder: (context, _) {
+        final isActive = VoiceNavigationService.instance.isVoiceNavigationActive;
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const VoiceGuide(featureKey: 'booking_tracking'),
+            GestureDetector(
+              onTap: () => VoiceNavigationService.instance.toggleVoiceNavigation('booking_tracking'),
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: isActive ? Colors.green : const Color(0xFF4B2183), 
+                  shape: BoxShape.circle
+                ),
+                child: Icon(isActive ? Icons.record_voice_over : Icons.voice_over_off, color: Colors.white, size: 24),
+              ),
             ),
+          ],
+        );
+      },
+    ),
             _navItem(Icons.location_on_outlined, 'Tracking', true),
             _navItem(Icons.person_outline, 'Profile', false),
           ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../../l10n/language_provider.dart';
 import 'signup_screen.dart';
 import '../../customer/views/customer_main_screen.dart';
 
@@ -40,8 +41,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+    return ListenableBuilder(
+      listenable: languageProvider,
+      builder: (context, _) {
+        final strings = languageProvider.authStrings;
+        return Scaffold(
+          backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -55,7 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Row(
               children: [
                 Text(
-                  'Don\'t have an account? ',
+                  strings.dontHaveAccount,
                   style: GoogleFonts.inter(
                     color: const Color(0xFF6B7280),
                     fontSize: 13,
@@ -71,7 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     );
                   },
                   child: Text(
-                    'Sign up',
+                    strings.signUp,
                     style: GoogleFonts.inter(
                       color: const Color(0xFF4B2183),
                       fontSize: 13,
@@ -91,7 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Welcome Back!',
+                strings.welcomeBack,
                 style: GoogleFonts.inter(
                   fontSize: 28,
                   fontWeight: FontWeight.w800,
@@ -101,7 +106,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Login to your account to continue',
+                strings.loginToAccount,
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   color: const Color(0xFF6B7280),
@@ -110,14 +115,12 @@ class _LoginScreenState extends State<LoginScreen> {
               
               const SizedBox(height: 32),
 
-              // Mobile Number
-              _buildInputLabel('Mobile Number'),
+              _buildInputLabel(strings.mobileNumber),
               _buildMobileField(),
 
               const SizedBox(height: 16),
 
-              // Password
-              _buildInputLabel('Password'),
+              _buildInputLabel(strings.password),
               _buildPasswordField(),
 
               const SizedBox(height: 12),
@@ -135,7 +138,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   child: Text(
-                    'Forgot Password?',
+                    strings.forgotPassword,
                     style: GoogleFonts.inter(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -152,8 +155,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: () async {
                   if (_mobileController.text.isEmpty || _passwordController.text.isEmpty) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Please enter mobile number and password'),
+                      SnackBar(
+                        content: Text(languageProvider.authStrings.pleaseEnterMobileAndPassword),
                         backgroundColor: Colors.redAccent,
                       ),
                     );
@@ -193,7 +196,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   elevation: 0,
                 ),
                 child: Text(
-                  'Login',
+                  languageProvider.authStrings.login,
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -223,7 +226,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 child: Text(
-                  'Demo Login (Skip Auth)',
+                  languageProvider.authStrings.demoLogin,
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -241,7 +244,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: Text(
-                      'or log in with',
+                      languageProvider.authStrings.orLoginWith,
                       style: GoogleFonts.inter(
                         fontSize: 13,
                         color: const Color(0xFF6B7280),
@@ -259,7 +262,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   Expanded(
                     child: _buildSocialButton(
-                      label: 'Google',
+                      label: languageProvider.authStrings.google,
                       svgContent: googleSvg,
                       onPressed: () {},
                     ),
@@ -267,7 +270,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: _buildSocialButton(
-                      label: 'Facebook',
+                      label: languageProvider.authStrings.facebook,
                       svgContent: facebookSvg,
                       onPressed: () {},
                     ),
@@ -278,6 +281,8 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
       ),
+    );
+      },
     );
   }
 
@@ -334,7 +339,7 @@ class _LoginScreenState extends State<LoginScreen> {
               keyboardType: TextInputType.phone,
               style: GoogleFonts.inter(fontSize: 14),
               decoration: InputDecoration(
-                hintText: 'Enter your mobile number',
+                hintText: languageProvider.authStrings.enterMobileNumber,
                 hintStyle: GoogleFonts.inter(color: const Color(0xFF9CA3AF), fontSize: 14),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -352,7 +357,7 @@ class _LoginScreenState extends State<LoginScreen> {
       obscureText: _obscurePassword,
       style: GoogleFonts.inter(fontSize: 14),
       decoration: InputDecoration(
-        hintText: 'Enter password',
+        hintText: languageProvider.authStrings.enterPassword,
         hintStyle: GoogleFonts.inter(color: const Color(0xFF9CA3AF), fontSize: 14),
         prefixIcon: const Icon(Icons.lock_outline_rounded, color: Color(0xFF9CA3AF), size: 20),
         suffixIcon: IconButton(

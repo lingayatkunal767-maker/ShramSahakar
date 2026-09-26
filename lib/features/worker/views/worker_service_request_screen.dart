@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../home/views/worker_home_screen.dart';
 import 'worker_decline_request_screen.dart';
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/worker_strings.dart';
+import '../../../core/widgets/voice_guide_wrapper.dart';
 
 class WorkerServiceRequestScreen extends StatelessWidget {
   final Map<String, dynamic> worker;
@@ -57,6 +60,7 @@ class WorkerServiceRequestScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
+            const VoiceGuide(featureKey: 'worker_service_request_screen'),
             _buildAppBar(context),
             Expanded(
               child: SingleChildScrollView(
@@ -683,15 +687,32 @@ class WorkerServiceRequestScreen extends StatelessWidget {
                 ),
                 child: Stack(
                   children: [
-                    // A fallback layout map preview
+                                        // MapTiler Map Preview
                     Positioned.fill(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFD6E4E2),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: const Center(
-                          child: Icon(Icons.map_outlined, color: Colors.blueGrey, size: 32),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: FlutterMap(
+                          options: const MapOptions(
+                            initialCenter: LatLng(19.087, 74.739),
+                            initialZoom: 14.0,
+                            interactionOptions: InteractionOptions(flags: InteractiveFlag.none),
+                          ),
+                          children: [
+                            TileLayer(
+                              urlTemplate: 'https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=Mls35dXohsemHfInXx1P',
+                              userAgentPackageName: 'com.example.sih_app',
+                            ),
+                            const MarkerLayer(
+                              markers: [
+                                Marker(
+                                  point: LatLng(19.087, 74.739),
+                                  width: 40,
+                                  height: 40,
+                                  child: Icon(Icons.location_on, color: Color(0xFF006A61), size: 40),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
                     ),

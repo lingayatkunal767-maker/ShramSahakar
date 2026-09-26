@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:sih_app/core/widgets/voice_guide_wrapper.dart';
+import 'package:sih_app/core/services/voice_navigation_service.dart';
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -285,7 +287,29 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
           children: [
             _navItem(Icons.home_outlined, 'Home', false),
             _navItem(Icons.calendar_today_outlined, 'Bookings', true),
-            Container(padding: const EdgeInsets.all(14), decoration: const BoxDecoration(color: Color(0xFF4B2183), shape: BoxShape.circle), child: const Icon(Icons.mic, color: Colors.white, size: 24)),
+            ListenableBuilder(
+      listenable: VoiceNavigationService.instance,
+      builder: (context, _) {
+        final isActive = VoiceNavigationService.instance.isVoiceNavigationActive;
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const VoiceGuide(featureKey: 'rate_review'),
+            GestureDetector(
+              onTap: () => VoiceNavigationService.instance.toggleVoiceNavigation('rate_review'),
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: isActive ? Colors.green : const Color(0xFF4B2183), 
+                  shape: BoxShape.circle
+                ),
+                child: Icon(isActive ? Icons.record_voice_over : Icons.voice_over_off, color: Colors.white, size: 24),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
             _navItem(Icons.location_on_outlined, 'Tracking', false),
             _navItem(Icons.person_outline, 'Profile', false),
           ],

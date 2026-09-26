@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../l10n/language_provider.dart';
 import 'language_screen.dart';
 
 class WelcomeView extends StatelessWidget {
@@ -17,8 +18,12 @@ class WelcomeView extends StatelessWidget {
       backgroundColor: Colors.white,
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
+        child: ListenableBuilder(
+          listenable: languageProvider,
+          builder: (context, _) {
+            final strings = languageProvider.authStrings;
+            return Column(
+              children: [
             const Spacer(flex: 1),
             const Spacer(flex: 2),
             // New Logo
@@ -40,7 +45,7 @@ class WelcomeView extends StatelessWidget {
             
             // Title Text
             Text(
-              'Trusted Services.\nStronger Communities.',
+              strings.trustedServices,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 24,
@@ -56,7 +61,7 @@ class WelcomeView extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 40.0),
               child: Text(
-                'Connect with verified workers and\nget your household & community\nservices done with ease.',
+                strings.welcomeSubtitle,
                 textAlign: TextAlign.center,
                 style: GoogleFonts.inter(
                   fontSize: 14,
@@ -96,7 +101,7 @@ class WelcomeView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Get Started',
+                        strings.getStarted,
                         style: GoogleFonts.inter(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -121,9 +126,11 @@ class WelcomeView extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
+        );
+      },
+    ),
+  ),
+);
   }
 }
 

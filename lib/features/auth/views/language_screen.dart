@@ -32,6 +32,16 @@ class _LanguageScreenState extends State<LanguageScreen> {
     'Odia'
   ];
 
+  void _setLanguage(String lang) {
+    setState(() {
+      selectedLanguage = lang;
+    });
+    String code = 'en';
+    if (lang == 'हिन्दी') code = 'hi';
+    if (lang == 'मराठी') code = 'mr';
+    languageProvider.setLanguage(code);
+  }
+
   void _showOtherLanguagesBottomSheet() {
     showModalBottomSheet(
       context: context,
@@ -70,9 +80,9 @@ class _LanguageScreenState extends State<LanguageScreen> {
                           ),
                         ),
                         onTap: () {
+                          _setLanguage(lang);
                           setState(() {
                             selectedOtherLanguage = lang;
-                            selectedLanguage = lang;
                           });
                           Navigator.pop(context);
                         },
@@ -97,12 +107,16 @@ class _LanguageScreenState extends State<LanguageScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
+        child: ListenableBuilder(
+          listenable: languageProvider,
+          builder: (context, _) {
+            final strings = languageProvider.authStrings;
+            return SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                 const SizedBox(height: 24),
                 // Logo placeholder and Subtitle
                 Center(
@@ -125,7 +139,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                 const SizedBox(height: 32),
                 // Title
                 Text(
-                  'Choose your language',
+                  strings.chooseYourLanguage,
                   style: GoogleFonts.inter(
                     fontSize: 26,
                     fontWeight: FontWeight.w800,
@@ -136,7 +150,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                 const SizedBox(height: 6),
                 // Subtitle
                 Text(
-                  'Select your preferred language to continue.',
+                  strings.selectPreferredLanguage,
                   style: GoogleFonts.inter(
                     fontSize: 15,
                     color: const Color(0xFF4B5563),
@@ -159,9 +173,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                         if (isOtherOption) {
                           _showOtherLanguagesBottomSheet();
                         } else {
-                          setState(() {
-                            selectedLanguage = language;
-                          });
+                          _setLanguage(language);
                         }
                       },
                       child: AnimatedContainer(
@@ -279,7 +291,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Continue',
+                        strings.continueText,
                         style: GoogleFonts.inter(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -320,8 +332,10 @@ class _LanguageScreenState extends State<LanguageScreen> {
               ],
             ),
           ),
-        ),
-      ),
-    );
+        );
+      },
+    ),
+  ),
+);
   }
 }

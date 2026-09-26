@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../l10n/language_provider.dart';
 import '../../../l10n/customer_strings.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../booking/views/bulk_booking_invoice_screen.dart';
+import 'manual_invoice_screen.dart';
 
 class CustomerPaymentsScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -425,6 +427,25 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
         ),
         const SizedBox(height: 16),
         _buildFullPaymentCard(
+          serviceName: 'Bulk Booking Advance',
+          providerName: 'Seva Shram Cooperative Society',
+          date: '15 Sep 2026, 10:30 AM',
+          statusMessage: 'Paid on 15 Sep 2026, 10:35 AM',
+          statusMessageColor: const Color(0xFF6B7280),
+          amount: '₹13,250',
+          subAmountLabel: 'Booking Fee',
+          subAmountValue: '₹0',
+          subAmountColor: const Color(0xFF10B981),
+          status: 'Paid',
+          statusColor: const Color(0xFFD1FAE5),
+          statusTextColor: const Color(0xFF047857),
+          icon: Icons.business_center,
+          onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const BulkBookingInvoiceScreen()));
+          },
+        ),
+        const SizedBox(height: 12),
+        _buildFullPaymentCard(
           serviceName: 'Plumbing Service',
           providerName: 'Suresh Kumar',
           date: '28 May 2025, 10:00 AM',
@@ -567,6 +588,24 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
           ],
         ),
         const SizedBox(height: 16),
+        _buildPaymentCard(
+          serviceName: 'INV-2026-00045 (Bulk)',
+          providerName: 'Society Estimation Advance',
+          date: '15 Sep 2026',
+          amount: '₹13,250',
+          status: 'Paid',
+          statusColor: const Color(0xFFD1FAE5),
+          statusTextColor: const Color(0xFF047857),
+          icon: Icons.receipt_long,
+          iconBgColor: const Color(0xFFF3E8FF),
+          iconColor: const Color(0xFF7E22CE),
+          trailingWidget: _buildDownloadButton(
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const BulkBookingInvoiceScreen()));
+            },
+          ),
+        ),
+        const SizedBox(height: 12),
         _buildPaymentCard(
           serviceName: 'INV-2025-00028',
           providerName: 'Plumbing Service',
@@ -805,14 +844,17 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
     );
   }
 
-  Widget _buildDownloadButton() {
-    return Container(
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-        borderRadius: BorderRadius.circular(8),
+  Widget _buildDownloadButton({VoidCallback? onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          border: Border.all(color: const Color(0xFFE5E7EB)),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: const Icon(Icons.file_download_outlined, color: Color(0xFF3812A6), size: 20),
       ),
-      child: const Icon(Icons.file_download_outlined, color: Color(0xFF3812A6), size: 20),
     );
   }
 
@@ -930,8 +972,11 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
     required Color statusTextColor,
     required IconData icon,
     bool hideDownload = false,
+    VoidCallback? onTap,
   }) {
-    return Container(
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -1060,7 +1105,7 @@ class _CustomerPaymentsScreenState extends State<CustomerPaymentsScreen> {
           ],
         ],
       ),
-    );
+    ));
   }
 
   Widget _buildBanner({

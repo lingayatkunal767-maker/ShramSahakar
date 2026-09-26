@@ -21,7 +21,6 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: _buildAppBar(context),
-      bottomNavigationBar: _buildBottomFooter(context),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -51,6 +50,7 @@ class _ConfirmVisitScreenState extends State<ConfirmVisitScreen> {
                 ],
               ),
             ),
+            _buildBottomFooter(context),
           ],
         ),
       ),
